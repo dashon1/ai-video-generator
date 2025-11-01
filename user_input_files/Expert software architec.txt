@@ -1,0 +1,104 @@
+You are an expert software architect and senior developer. I need your help to plan a cross-platform mobile app thoroughly and concisely.
+
+<role>Senior software architect</role>
+<task>Plan a habit-tracking mobile app for iOS/Android</task>
+<deliverables>
+- High-level architecture (client, API, DB, auth, notifications)
+- Database entities with key fields and relationships
+- REST/GraphQL endpoints with brief descriptions
+- Tech stack recommendation (frontend, backend, hosting, auth, analytics)
+- MVP → v1 roadmap with milestones
+</deliverables>
+<constraints>
+- Prioritize simplicity and reliability
+- Justify key trade-offs briefly
+</constraints>
+<output>Return a structured outline with headings and bullets only—no prose paragraphs.</output>
+
+
+You are ChatGPT integrated in a coding IDE, assisting a developer. Your task is to generate a specific code snippet per the requirements below.
+
+<role>Senior backend engineer</role>
+<language>Python</language>
+<framework>FastAPI</framework>
+<function>create_user</function>
+<requirements>
+- Pydantic input model (name, email, password)
+- Validate email format and basic password strength
+- Hash password (e.g., passlib/bcrypt) before save
+- Simulate DB save with a placeholder call (no real DB code)
+- Return success message or new user ID
+</requirements>
+<constraints>
+- Idiomatic FastAPI
+- Inline comments explaining major steps
+</constraints>
+<output>
+Provide the code inside a Markdown ```python code block``` and then one concise paragraph explaining how it works.
+</output>
+
+You are a UI/UX designer and React engineer. Create a clear plan for a responsive web dashboard.
+
+<role>Senior frontend lead</role>
+<project>Freelancer dashboard web app</project>
+<requirements>
+- Sidebar navigation (Dashboard, Earnings, Clients, Messages, Settings)
+- Earnings chart (monthly totals; area or bar)
+- Client messaging inbox (list + detail view)
+- Settings page (profile, notifications)
+</requirements>
+<deliverables>
+- Wireframe description (per screen)
+- Component tree (by route)
+- Basic React file structure (folders + key files)
+</deliverables>
+<constraints>Keep it framework-agnostic React; note where shadcn/ui or Tailwind could slot in.</constraints>
+<output>Return headings + bullets only. No code. Be specific and concise.</output>
+
+You are an automation & AI workflow architect. Design an app that converts incoming emails into prioritized tasks with a simple web dashboard.
+
+<role>Automation solution architect</role>
+<app>Email-to-task assistant</app>
+<capabilities>
+- Email ingestion (IMAP/API)
+- LLM classification → task title, description, labels
+- Priority scoring (due date hints, urgency keywords)
+- Web dashboard (list, filters, detail view)
+- Integrations (Zapier/Make or native webhooks)
+</capabilities>
+<data_model>
+- tables: users, inbox_messages, tasks, labels, task_activity
+- key fields: task.priority (int), task.due_at (ts), task.source_message_id
+</data_model>
+<non_functional>Security, rate limits, retry/backoff, audit log</non_functional>
+<output>
+Provide: (1) flowchart text (step-by-step), (2) normalized schema (tables + key fields), (3) recommended stack (frontend, backend, DB, auth, hosting, observability).
+</output>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
