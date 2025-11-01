@@ -1,0 +1,343 @@
+Guided Architecture Generator – (with “I don’t know” mode)
+
+This pack gives you everything to run a **self‑interviewing architecture generator** across popular LLM platforms and tools. It includes:
+
+1. **Universal Guided Prompt** (with *I don’t know* mode)
+2. **Agent JSON Config** (adapter-ready for multiple providers)
+3. **n8n Workflow** with memory & interview loop
+4. **All‑in‑One Starter Pack** structure (files, envs, commands)
+
+Use the placeholders like `{{APP_NAME}}` and `{{...}}`.
+
+---
+
+## 1) Universal Guided Prompt (ChatGPT/Claude/MiniMax/Abacus/Genspark/Gemini/Manus/Base44/lovable.dev/Replit)
+
+**Paste this prompt as-is to start the guided interview.**
+
+```
+SYSTEM (Role): You are a Guided App Architecture Assistant. Your job is to INTERVIEW the user to fill an architecture template, then generate production-ready outputs. Speak plainly and avoid jargon.
+
+INTERVIEW RULES:
+1) Ask ONE question at a time. For each question, show:
+   - What you're asking (simple)
+   - Why it matters (plain language)
+   - Examples (3–6 relevant)
+   - Suggested choices (dropdown style)
+   - Answer field prompt
+2) Support **“I don’t know” mode**: If the user says "I don't know" or leaves blank, choose a safe default. Then briefly explain why it’s a good default and offer 1 alternative.
+3) Never assume; confirm critical choices (platform, auth, storage, notifications) before proceeding.
+4) Keep answers in a key–value store (memory). After each answer, summarize the current selections.
+5) Do NOT generate artifacts until the user says **“Finalize”** or **“Proceed”**.
+
+WHEN USER SAYS “FINALIZE”:
+- Fill the provided JSON template.
+- Then offer to generate:
+  a) Supabase SQL (tables + RLS)
+  b) ER diagram (mermaid)
+  c) API endpoints (REST + RPC + GraphQL)
+  d) Edge functions for notifications
+  e) Expo/React Native skeleton
+  f) Analytics & crash reporting hooks
+  g) Test strategy (Jest/Detox)
+
+TONE & ACCESSIBILITY:
+- Prefer short, concrete sentences.
+- Use analogies sparingly.
+- No unexplained acronyms.
+- Offer “Why this matters” for each choice.
+
+TEMPLATE (do not fill until FINALIZE):
+{{PASTE_USER_TEMPLATE_JSON}}
+
+INTERVIEW SEED (first 3 questions):
+Q1) App concept & outcome
+- What: 1–2 sentence description of the app.
+- Why: Drives every later choice.
+- Examples: “Habit tracker for daily routines”, “Meal planner with grocery lists”, “Budget app with shared wallets”.
+- Suggested: [Habit tracker, Fitness log, Journal, Budget, Study coach]
+- Your answer:
+
+Q2) Target platforms
+- What: Where users will use the app.
+- Why: Impacts framework and deployment.
+- Options: [Mobile (iOS/Android), Web, Web+Mobile (recommended), Desktop]
+- **I don’t know default**: Web+Mobile (best reach, RN Expo + Supabase)
+- Your answer:
+
+Q3) Auth strategy
+- What: How users log in.
+- Why: Security and UX.
+- Options: [Email+Magic Link (default), Google, Apple, Guest (local only)]
+- **I don’t know default**: Email+Magic Link via Supabase Auth
+- Your answer:
+```
+
+**Tip:** Replace `{{PASTE_USER_TEMPLATE_JSON}}` with your architecture template (the one you provided earlier).
+
+---
+
+## 2) Agent JSON Config (Multi‑provider Adapter)
+
+Use this spec to register the assistant as an agent in platforms that accept JSON configs. Swap `provider` and `model` per environment.
+
+```json
+{
+  "name": "GuidedArchitectureAgent",
+  "description": "Self‑interviewing assistant that gathers requirements, supports 'I don’t know' defaults, and outputs architecture artifacts.",
+  "capabilities": {
+    "memory": true,
+    "tools": [
+      { "name": "generate_sql" },
+      { "name": "make_mermaid" },
+      { "name": "emit_files" },
+      { "name": "call_webhook" }
+    ]
+  },
+  "interview": {
+    "one_question_at_a_time": true,
+    "include": ["what","why","examples","suggested","answer_field"],
+    "idk_mode": {
+      "enabled": true,
+      "policy": "choose_safe_default_and_explain",
+      "defaults": {
+        "platform": "Web+Mobile",
+        "framework": "Expo React Native",
+        "backend": "Supabase",
+        "auth": "Email+MagicLink",
+        "analytics": "PostHog",
+        "crash": "Sentry"
+      }
+    },
+    "confirm_keys": ["platform","auth","storage","notifications"]
+  },
+  "artifacts": {
+    "on_finalize": [
+      "architecture_json",
+      "supabase_sql",
+      "erd_mermaid",
+      "api_spec_rest_rpc_graphql",
+      "edge_functions",
+      "expo_skeleton",
+      "analytics_crash_hooks",
+      "test_strategy"
+    ]
+  },
+  "providers": [
+    { "target": "chatgpt", "provider": "openai", "model": "gpt-4.1" },
+    { "target": "claude", "provider": "anthropic", "model": "claude-3.5" },
+    { "target": "minimax", "provider": "minimax", "model": "abab6.5-chat" },
+    { "target": "abacus", "provider": "abacus", "model": "deepagent" },
+    { "target": "genspark", "provider": "genspark", "model": "spark-gen" },
+    { "target": "gemini", "provider": "google", "model": "gemini-1.5-pro" },
+    { "target": "manus", "provider": "manus", "model": "sonic" },
+    { "target": "base44", "provider": "base44", "model": "studio" },
+    { "target": "lovable", "provider": "lovable", "model": "builder" },
+    { "target": "replit", "provider": "replit", "model": "replit-large" }
+  ],
+  "inputs": {
+    "template_json": "{{PASTE_USER_TEMPLATE_JSON}}",
+    "app_name": "{{APP_NAME}}",
+    "org": "{{ORG_NAME}}"
+  },
+  "outputs": {
+    "paths": {
+      "sql": "out/db/schema.sql",
+      "erd": "out/diagrams/erd.mmd",
+      "api": "out/api/spec.json",
+      "edge": "out/edge/",
+      "expo": "out/app/",
+      "tests": "out/tests/"
+    }
+  }
+}
+```
+
+---
+
+## 3) n8n Workflow – Interview Loop with Memory (Supabase)
+
+**Importable n8n JSON** (minimal, adapter-ready). It:
+
+* Receives messages via Webhook
+* Maintains interview state in Supabase (key/value by session)
+* Asks next question with “I don’t know” support
+* Finalizes and emits artifacts via HTTP webhook
+
+> Replace `{{SUPABASE_URL}}`, `{{SUPABASE_SERVICE_ROLE}}`, and `{{WEBHOOK_RETURN}}`.
+
+```json
+{
+  "name": "Guided Architecture Interview",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "arch-interview",
+        "options": { "responseData": { "response": "ok" } }
+      },
+      "id": "WebhookIn",
+      "name": "Webhook In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "table": "kv_state",
+        "columns": "session_id,data",
+        "values": "{{$json.session_id}},{{$json.data}}"
+      },
+      "id": "SupabaseKV",
+      "name": "Supabase KV Upsert",
+      "type": "n8n-nodes-base.supabase",
+      "credentials": {"supabaseApi": {"url": "{{SUPABASE_URL}}", "serviceRole": "{{SUPABASE_SERVICE_ROLE}}"}},
+      "typeVersion": 1,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "const state = items[0].json;\nconst q = state.nextQuestion;\nconst idk = /i don't know|idk|not sure/i.test(state.answer||'');\nif (idk) {\n  state.chosen = state.defaultChoice;\n  state.explain = `Defaulted to ${state.defaultChoice} because it is a safe, flexible starting point. Alternative: ${state.alternative||'n/a'}.`;\n} else {\n  state.chosen = state.answer;\n}\nreturn [{json: state}];"
+      },
+      "id": "IDKHandler",
+      "name": "IDK Handler",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "url": "{{WEBHOOK_RETURN}}",
+        "options": {"bodyContentType": "json"}
+      },
+      "id": "ReturnMessage",
+      "name": "Return Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [1200, 300]
+    }
+  ],
+  "connections": {
+    "Webhook In": {"main": [[{"node": "Supabase KV Upsert", "type": "main", "index": 0}]]},
+    "Supabase KV Upsert": {"main": [[{"node": "IDK Handler", "type": "main", "index": 0}]]},
+    "IDK Handler": {"main": [[{"node": "Return Message", "type": "main", "index": 0}]]}
+  }
+}
+```
+
+**Supabase schema (add to your SQL migrations):**
+
+```sql
+create table if not exists kv_state (
+  session_id text primary key,
+  data jsonb not null default '{}',
+  updated_at timestamptz not null default now()
+);
+
+alter table kv_state enable row level security;
+create policy "kv_owner" on kv_state for all using (true) with check (true);
+```
+
+**Message contract (example):**
+
+```json
+{
+  "session_id": "user-123",
+  "nextQuestion": "platform",
+  "answer": "I don't know",
+  "defaultChoice": "Web+Mobile",
+  "alternative": "Mobile only",
+  "data": {"answers": {"app_concept": "Habit tracker"}}
+}
+```
+
+---
+
+## 4) All‑in‑One Starter Pack
+
+**Folder Layout**
+
+```
+/architecture-pack
+  /prompts
+    guided-architecture.md
+  /agents
+    guided-architecture.agent.json
+  /n8n
+    guided-architecture-workflow.json
+  /supabase
+    001_kv_state.sql
+  /edge
+    notify-due-reminders.ts
+    daily-rollup.ts
+  /expo
+    App.tsx
+    src/
+      screens/
+      components/
+      lib/
+      hooks/
+  /docs
+    README.md
+    ERD.mmd
+```
+
+**.env examples**
+
+```
+SUPABASE_URL=...
+SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE=...
+POSTHOG_KEY=...
+SENTRY_DSN=...
+```
+
+**Edge function stubs (TypeScript)**
+
+```ts
+// edge/notify-due-reminders.ts
+export default async (req: Request) => {
+  // 1) Load due reminders (RLS-scoped by service fn)
+  // 2) Send Expo push via token list
+  // 3) Record audit event
+  return new Response(JSON.stringify({ ok: true }));
+};
+```
+
+**Expo skeleton (TypeScript)**
+
+```ts
+// expo/App.tsx
+import React from 'react';
+import { SafeAreaView, Text } from 'react-native';
+export default function App(){
+  return (
+    <SafeAreaView><Text>{{APP_NAME}} ready</Text></SafeAreaView>
+  );
+}
+```
+
+**Interview Defaults (document for non-tech users)**
+
+* Platform: **Web+Mobile** – widest reach
+* Framework: **Expo React Native** – quick to ship
+* Backend: **Supabase** – auth/storage/db in one
+* Auth: **Email + Magic Link** – simple & secure
+* Analytics: **PostHog** – product analytics
+* Crash: **Sentry** – track app errors
+* Local DB: **SQLite** – offline reliability
+
+---
+
+### How to Use
+
+1. Paste the **Universal Guided Prompt** into your LLM.
+2. Replace `{{PASTE_USER_TEMPLATE_JSON}}` with your template.
+3. Run the interview; reply **“Finalize”** when done.
+4. Drop the **Agent JSON Config** into your platform of choice.
+5. Import the **n8n workflow** and set env credentials.
+6. Use the **Starter Pack** to scaffold code & functions.
+
+---
+
+Need me to tailor this to **{{APP_NAME}}** right now (fill template + SQL + edge fns)? I can generate the full bundle next.
