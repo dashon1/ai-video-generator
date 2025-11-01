@@ -1,0 +1,41 @@
+{
+  "todos": {
+    "Coordinator": {
+      "1": {
+        "id": "1",
+        "content": "Define app requirements and architecture using guided interview",
+        "details": "1. Conduct guided architecture interview with user to gather requirements\n2. Define app concept, target platforms, auth strategy, data storage, and key features\n3. Use the provided architecture template to capture decisions\n4. Support 'I don't know' mode with safe defaults",
+        "status": "pending",
+        "priority": "high"
+      },
+      "2": {
+        "id": "2",
+        "content": "Generate technical architecture artifacts",
+        "details": "1. Create Supabase database schema with tables and RLS policies\n2. Generate ER diagram (mermaid format)\n3. Design API endpoints (REST + RPC)\n4. Plan edge functions for business logic\n5. Define authentication and authorization flow",
+        "status": "pending",
+        "priority": "high"
+      },
+      "3": {
+        "id": "3",
+        "content": "Set up Supabase backend infrastructure",
+        "details": "1. Request Supabase credentials from user\n2. Create database tables and relationships\n3. Configure Row Level Security policies\n4. Set up authentication providers\n5. Create storage buckets if needed\n6. Deploy edge functions for backend logic",
+        "status": "pending",
+        "priority": "high"
+      },
+      "4": {
+        "id": "4",
+        "content": "Build full stack application",
+        "details": "1. Create React frontend with modern UI components\n2. Implement authentication flow\n3. Build main application screens and features\n4. Integrate with Supabase for data operations\n5. Add real-time functionality where needed\n6. Implement responsive design for mobile and web",
+        "status": "pending",
+        "priority": "high"
+      },
+      "5": {
+        "id": "5",
+        "content": "Deploy and test the application",
+        "details": "1. Deploy frontend application\n2. Test all functionality end-to-end\n3. Verify authentication and data flows\n4. Provide deployment instructions\n5. Create user documentation if needed",
+        "status": "pending",
+        "priority": "medium"
+      }
+    }
+  }
+}
