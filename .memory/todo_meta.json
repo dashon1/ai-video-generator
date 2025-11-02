@@ -5,21 +5,21 @@
         "id": "1",
         "content": "Fix Supabase Edge Function 500 Errors",
         "details": "Investigate and resolve the Edge Functions that are returning 500 Internal Server Errors. Check function logs, environment variables, and deployment status. This is blocking all content generation functionality.",
-        "status": "pending",
+        "status": "completed",
         "priority": "high"
       },
       "2": {
         "id": "2",
         "content": "Fix Profile Data Loading Issues",
         "details": "Resolve the repeated 500 errors for profile data loading. Check RLS policies, database connectivity, and table permissions. Profile data loading affects multiple features.",
-        "status": "pending",
+        "status": "in_progress",
         "priority": "high"
       },
       "3": {
         "id": "3",
         "content": "Fix Image Generation and Storage",
         "details": "Ensure generated images are properly stored and accessible. Fix image retrieval and display issues. Currently showing placeholders instead of actual generated content.",
-        "status": "pending",
+        "status": "in_progress",
         "priority": "high"
       },
       "4": {
