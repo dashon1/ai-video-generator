@@ -1,0 +1,248 @@
+erDiagram
+    %% ================================
+    %% Create DAT 4ME Content Production Pipeline ERD
+    %% ================================
+    
+    %% User Management Entities
+    USERS {
+        uuid user_id PK "Primary Key"
+        string email UK "Unique Email"
+        string username UK "Unique Username"
+        string full_name "User's Full Name"
+        enum role "Admin | Producer | Editor | Reviewer | Viewer"
+        string avatar_url "Profile Image URL"
+        timestamp created_at "Account Created"
+        timestamp updated_at "Last Updated"
+        boolean is_active "Account Status"
+        json preferences "User Preferences"
+    }
+
+    %% Project Management
+    PROJECTS {
+        uuid project_id PK "Primary Key"
+        string title "Project Title"
+        text description "Project Description"
+        enum status "Planning | In Progress | Review | Completed | Published"
+        uuid owner_id FK "Project Owner"
+        timestamp start_date "Project Start Date"
+        timestamp deadline "Project Deadline"
+        timestamp created_at "Created At"
+        timestamp updated_at "Updated At"
+        json metadata "Additional Project Data"
+        enum priority "Low | Medium | High | Critical"
+    }
+
+    %% Workflow Stage Management
+    WORKFLOW_STAGES {
+        uuid stage_id PK "Primary Key"
+        uuid project_id FK "Related Project"
+        enum stage_type "Pre-Production | Script | Location | Team | Review | Publishing"
+        string stage_name "Stage Display Name"
+        enum status "Not Started | In Progress | Completed | Skipped | Blocked"
+        int sequence_order "Stage Order (1-6)"
+        timestamp scheduled_start "Planned Start"
+        timestamp actual_start "Actual Start"
+        timestamp completed_at "Completion Time"
+        uuid assigned_to FK "Stage Assignee"
+        text notes "Stage Notes"
+        json stage_data "Stage-specific Data"
+    }
+
+    %% Assets and Media Files
+    ASSETS_MEDIA {
+        uuid asset_id PK "Primary Key"
+        uuid project_id FK "Related Project"
+        uuid uploaded_by FK "Uploader"
+        string filename "Original Filename"
+        string file_path "Storage Path"
+        enum file_type "Video | Audio | Image | Document | Script | Location_Photo"
+        int file_size "File Size in Bytes"
+        string mime_type "MIME Type"
+        int duration_seconds "Duration (for media)"
+        int width "Image Width"
+        int height "Image Height"
+        enum status "Uploaded | Processing | Ready | Archived"
+        timestamp uploaded_at "Upload Time"
+        json metadata "Asset Metadata"
+        string thumbnail_url "Thumbnail Path"
+    }
+
+    %% Team Collaboration
+    TEAM_COLLABORATIONS {
+        uuid collaboration_id PK "Primary Key"
+        uuid project_id FK "Related Project"
+        uuid user_id FK "Team Member"
+        enum collaboration_type "Owner | Producer | Writer | Director | Editor | Reviewer | Viewer"
+        enum status "Active | Invited | Removed"
+        timestamp invited_at "Invitation Date"
+        timestamp accepted_at "Acceptance Date"
+        uuid invited_by FK "Inviter"
+        text permissions "Permission Details"
+    }
+
+    %% Reviews and Feedback
+    REVIEWS_FEEDBACK {
+        uuid review_id PK "Primary Key"
+        uuid project_id FK "Related Project"
+        uuid reviewer_id FK "Reviewer"
+        uuid reviewed_item_id FK "Item Being Reviewed"
+        enum item_type "Project | Script | Asset | Stage"
+        enum review_type "Draft | Final | Approval | Feedback"
+        enum status "Pending | In Progress | Approved | Rejected"
+        text comments "Review Comments"
+        int rating "Rating (1-5)"
+        timestamp submitted_at "Submission Time"
+        timestamp reviewed_at "Review Time"
+        json review_data "Review-specific Data"
+    }
+
+    %% Publishing Schedule
+    PUBLISHING_SCHEDULE {
+        uuid schedule_id PK "Primary Key"
+        uuid project_id FK "Related Project"
+        enum platform "YouTube | Vimeo | Website | Social Media | Broadcast"
+        string channel_name "Platform Channel"
+        timestamp scheduled_publish "Planned Publish Date"
+        timestamp actual_publish "Actual Publish Date"
+        enum status "Scheduled | Published | Failed | Cancelled"
+        string publish_url "Published Content URL"
+        json platform_settings "Platform-specific Settings"
+        uuid scheduled_by FK "Scheduler"
+        timestamp created_at "Schedule Created"
+    }
+
+    %% Admin Settings
+    ADMIN_SETTINGS {
+        uuid setting_id PK "Primary Key"
+        string setting_category "Workflow | User | System | Integration"
+        string setting_key "Setting Identifier"
+        text setting_value "Setting Value"
+        string data_type "String | Number | Boolean | JSON"
+        text description "Setting Description"
+        boolean is_system "System vs User Setting"
+        uuid updated_by FK "Last Updated By"
+        timestamp updated_at "Last Updated"
+    }
+
+    %% ================================
+    %% RELATIONSHIPS
+    %% ================================
+
+    %% User-Project Relationships
+    USERS ||--o{ PROJECTS : "owns"
+    PROJECTS }o--|| USERS : "owned_by"
+    
+    USERS ||--o{ TEAM_COLLABORATIONS : "participates_in"
+    TEAM_COLLABORATIONS }o--|| USERS : "team_member"
+    
+    PROJECTS ||--o{ TEAM_COLLABORATIONS : "has_team"
+    TEAM_COLLABORATIONS }o--|| PROJECTS : "team_for_project"
+
+    %% Project-Workflow Relationships
+    PROJECTS ||--o{ WORKFLOW_STAGES : "has_stages"
+    WORKFLOW_STAGES }o--|| PROJECTS : "stage_of_project"
+    
+    USERS ||--o{ WORKFLOW_STAGES : "assigned_to"
+    WORKFLOW_STAGES }o--|| USERS : "assignee_for"
+
+    %% Project-Asset Relationships
+    PROJECTS ||--o{ ASSETS_MEDIA : "contains_assets"
+    ASSETS_MEDIA }o--|| PROJECTS : "asset_of_project"
+    
+    USERS ||--o{ ASSETS_MEDIA : "uploads"
+    ASSETS_MEDIA }o--|| USERS : "uploaded_by"
+
+    %% Review Relationships
+    PROJECTS ||--o{ REVIEWS_FEEDBACK : "receives_reviews"
+    REVIEWS_FEEDBACK }o--|| PROJECTS : "review_of_project"
+    
+    USERS ||--o{ REVIEWS_FEEDBACK : "reviews"
+    REVIEWS_FEEDBACK }o--|| USERS : "reviewer"
+    
+    WORKFLOW_STAGES ||--o{ REVIEWS_FEEDBACK : "may_review"
+    ASSETS_MEDIA ||--o{ REVIEWS_FEEDBACK : "may_review"
+    PROJECTS ||--o{ REVIEWS_FEEDBACK : "may_review"
+
+    %% Publishing Relationships
+    PROJECTS ||--o{ PUBLISHING_SCHEDULE : "scheduled_for"
+    PUBLISHING_SCHEDULE }o--|| PROJECTS : "schedule_for_project"
+    
+    USERS ||--o{ PUBLISHING_SCHEDULE : "schedules"
+    PUBLISHING_SCHEDULE }o--|| USERS : "scheduled_by"
+
+    %% Admin Relationships
+    USERS ||--o{ ADMIN_SETTINGS : "updates"
+    ADMIN_SETTINGS }o--|| USERS : "updated_by"
+
+%% ================================
+%% STYLING AND CLASSES
+%% ================================
+
+classDef userClass fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000
+classDef projectClass fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
+classDef workflowClass fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px,color:#000
+classDef assetClass fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
+classDef collaborationClass fill:#fce4ec,stroke:#880e4f,stroke-width:2px,color:#000
+classDef reviewClass fill:#e3f2fd,stroke:#0d47a1,stroke-width:2px,color:#000
+classDef publishClass fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#000
+classDef adminClass fill:#fff8e1,stroke:#f57f17,stroke-width:2px,color:#000
+
+class USERS userClass
+class PROJECTS projectClass
+class WORKFLOW_STAGES workflowClass
+class ASSETS_MEDIA assetClass
+class TEAM_COLLABORATIONS collaborationClass
+class REVIEWS_FEEDBACK reviewClass
+class PUBLISHING_SCHEDULE publishClass
+class ADMIN_SETTINGS adminClass
+
+%% ================================
+%% LEGEND AND DOCUMENTATION
+%% ================================
+
+---
+
+## Create DAT 4ME Content Production Pipeline - ERD
+
+### Entity Color Coding:
+- 🔵 **USERS (Blue)** - User management and authentication
+- 🟣 **PROJECTS (Purple)** - Core project management
+- 🟢 **WORKFLOW_STAGES (Green)** - 6-stage workflow progression
+- 🟠 **ASSETS_MEDIA (Orange)** - Media files and resources
+- 🌸 **TEAM_COLLABORATIONS (Pink)** - Team member relationships
+- 🔷 **REVIEWS_FEEDBACK (Light Blue)** - Review and approval system
+- 🟨 **PUBLISHING_SCHEDULE (Light Green)** - Multi-platform publishing
+- 🟡 **ADMIN_SETTINGS (Yellow)** - System configuration
+
+### Key Features:
+- **6-Stage Workflow**: Pre-Production → Script → Location → Team → Review → Publishing
+- **Multi-Platform Publishing**: YouTube, Vimeo, Website, Social Media, Broadcast
+- **Role-Based Access**: Admin, Producer, Editor, Reviewer, Viewer roles
+- **Comprehensive Review System**: Draft, Final, Approval, and Feedback cycles
+- **Asset Management**: Support for Video, Audio, Image, Document, Script, Location Photos
+- **Team Collaboration**: Flexible team structures with permission management
+
+### Cardinality Notation:
+- `||--o{` = One-to-Many relationship
+- `o--||` = Many-to-One relationship  
+- `||--||` = One-to-One relationship
+- `o--o{` = Many-to-Many relationship
+
+### Primary Components:
+1. **User Management** - Complete user lifecycle with roles and permissions
+2. **Project Lifecycle** - From planning through publishing
+3. **Workflow Automation** - Structured 6-stage progression
+4. **Asset Pipeline** - Media file management with metadata
+5. **Review Cycles** - Multi-level approval and feedback system
+6. **Publishing Orchestration** - Multi-platform scheduling and tracking
+7. **Administrative Control** - System-wide settings and configuration
+
+### Workflow Stages:
+1. **Pre-Production** - Initial planning and concept development
+2. **Script** - Script writing and content creation
+3. **Location** - Location scouting and setup
+4. **Team** - Team assembly and role assignment
+5. **Review** - Content review and approval cycles
+6. **Publishing** - Final deployment to target platforms
+
+This ERD provides a comprehensive foundation for building a scalable content production management system.
