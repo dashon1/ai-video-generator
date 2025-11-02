@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Sparkles, Image, Video, Music, Wand2, Download, RefreshCw, AlertCircle } from 'lucide-react';
+import { Sparkles, Image, Video, Music, Wand2, Download, RefreshCw, AlertCircle, Eye } from 'lucide-react';
 import { generateImage, generateVideo, generateAudio, getRecentContent, type Asset } from '../../lib/aiService';
 import { VoiceInput, TextToSpeechButton, AudioPlayer } from '../voice/VoiceComponents';
+import ImagePreviewModal from '../ImagePreviewModal';
 
 interface GenerationRequest {
   type: 'image' | 'video' | 'audio';
@@ -18,6 +19,7 @@ export default function AIContentGenerator() {
   const [error, setError] = useState<string | null>(null);
   const [style, setStyle] = useState<'cinematic' | 'artistic' | 'realistic'>('cinematic');
   const [quality, setQuality] = useState<'draft' | 'standard' | 'high'>('standard');
+  const [previewImage, setPreviewImage] = useState<{url: string; name: string; createdAt: string} | null>(null);
 
   // Load recent content on mount
   useEffect(() => {
@@ -262,7 +264,7 @@ export default function AIContentGenerator() {
             {generatedItems.slice(0, activeTab === 'audio' ? 6 : 4).map((item) => (
               <div
                 key={item.id}
-                className={`group relative bg-gray-50 dark:bg-slate-700/50 rounded-lg overflow-hidden ${
+                className={`group relative bg-gray-50 dark:bg-slate-700/50 rounded-lg overflow-hidden cursor-pointer ${
                   item.asset_type === 'audio' ? 'p-3' : ''
                 }`}
               >
@@ -289,6 +291,14 @@ export default function AIContentGenerator() {
                               })
                             );
                           }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setPreviewImage({
+                              url: `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
+                              name: item.name,
+                              createdAt: item.created_at
+                            });
+                          }}
                         />
                       )}
                       {item.asset_type === 'video' && <Video className="h-12 w-12 text-indigo-400" />}
@@ -307,13 +317,30 @@ export default function AIContentGenerator() {
                         iconOnly
                       />
                       <button 
-                        onClick={() => handleDownload(
-                          `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
-                          item.original_filename || item.name
-                        )}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDownload(
+                            `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
+                            item.original_filename || item.name
+                          );
+                        }}
                         className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:scale-110 transition-transform"
                       >
                         <Download className="h-4 w-4 text-gray-700 dark:text-gray-300" />
+                      </button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setPreviewImage({
+                            url: `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
+                            name: item.name,
+                            createdAt: item.created_at
+                          });
+                        }}
+                        className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:scale-110 transition-transform"
+                        title="Preview Image"
+                      >
+                        <Eye className="h-4 w-4 text-gray-700 dark:text-gray-300" />
                       </button>
                     </div>
                   </>
@@ -341,6 +368,21 @@ export default function AIContentGenerator() {
             </div>
           </div>
         </div>
+      )}
+      
+      {/* Image Preview Modal */}
+      {previewImage && (
+        <ImagePreviewModal
+          isOpen={!!previewImage}
+          onClose={() => setPreviewImage(null)}
+          imageUrl={previewImage.url}
+          imageName={previewImage.name}
+          createdAt={previewImage.createdAt}
+          onDownload={() => {
+            handleDownload(previewImage.url, previewImage.name);
+            setPreviewImage(null);
+          }}
+        />
       )}
     </div>
   );
