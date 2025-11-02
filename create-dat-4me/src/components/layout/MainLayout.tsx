@@ -133,13 +133,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
         </nav>
 
         <div className="absolute bottom-4 left-4 right-4 space-y-2">
-          <Link
-            to="/settings"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
-          >
-            <Settings className="h-5 w-5 flex-shrink-0" />
-            {sidebarOpen && <span className="font-medium">Settings</span>}
-          </Link>
           <button
             onClick={handleSignOut}
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
