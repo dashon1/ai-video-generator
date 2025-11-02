@@ -6,7 +6,7 @@ import {
   Edit2, Trash2, Eye, Clapperboard, Users, Image as ImageIcon, Video,
   ArrowRight, Clock, CheckCircle2, XCircle
 } from 'lucide-react';
-import { supabase } from '../lib/aiService';
+import { supabase } from '../lib/supabase';
 import { TextToSpeechButton } from '../components/voice/VoiceComponents';
 
 interface Scene {

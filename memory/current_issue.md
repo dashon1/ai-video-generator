@@ -7,7 +7,8 @@
 - Images were generated but not displaying
 
 ## Platform Details
-- URL: https://a9fcs7kg8bsu.space.minimax.io
+- OLD URL: https://a9fcs7kg8bsu.space.minimax.io
+- NEW URL (UPDATED): https://n12s1zqw9rem.space.minimax.io
 - Test Account: dashonmcfarlanemarketing@gmail.com
 - Supabase URL: https://kcnczikreywcnyxjsriu.supabase.co
 
@@ -24,8 +25,24 @@
 4. **Actual demo images** exist in create-dat-4me/public/ai-content/ and dist/ai-content/
 5. Frontend displays broken images because storage paths are wrong/files missing
 
-## Solution Plan
-1. Upload demo images from public/ai-content/ to Supabase Storage bucket "images"
-2. Verify storage bucket "images" is public and accessible
-3. Test image display after upload
-4. [Optional] Implement real AI image generation service integration
+## Previous Issue - RESOLVED
+- Demo images successfully uploaded to Supabase Storage (1.4MB - 1.9MB each)
+
+## NEW ISSUE - Console Errors
+From screenshot, browser console shows:
+1. WebSocket connection failures to agent.minimax.io
+2. VNC/RFB constructor errors
+3. Scrollbar test TypeError (cannot read 'appendChild' of null)
+4. Multiple GoTrueClient instances warning (Supabase auth)
+5. Interceptor injection messages
+
+## Fixes Applied
+1. ✅ Consolidated Supabase client - removed duplicate from aiService.ts
+2. ✅ Fixed import in MovieProduction.tsx  
+3. ✅ Rebuilt application successfully
+4. ✅ Deployed updated version to new URL: https://n12s1zqw9rem.space.minimax.io
+5. ✅ Demo images already uploaded to Supabase Storage
+
+## Remaining Issues
+- WebSocket/VNC errors appear to be from browser dev tools, not the app
+- User needs to test the new deployment URL
