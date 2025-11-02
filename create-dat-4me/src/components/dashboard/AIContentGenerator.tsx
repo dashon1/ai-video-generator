@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Sparkles, Image, Video, Music, Wand2, Download, RefreshCw, AlertCircle } from 'lucide-react';
-import { generateImage, generateVideo, getRecentContent, type Asset } from '../../lib/aiService';
+import { generateImage, generateVideo, generateAudio, getRecentContent, type Asset } from '../../lib/aiService';
+import { VoiceInput, TextToSpeechButton, AudioPlayer } from '../voice/VoiceComponents';
 
 interface GenerationRequest {
   type: 'image' | 'video' | 'audio';
@@ -53,11 +54,12 @@ export default function AIContentGenerator() {
           prompt,
           duration: 5
         });
-      } else {
-        // Audio generation not implemented yet
-        setError('Audio generation coming soon!');
-        setGenerating(false);
-        return;
+      } else if (activeTab === 'audio') {
+        result = await generateAudio({
+          text: prompt,
+          voice: 'alloy',
+          type: 'voiceover'
+        });
       }
 
       // Reload content after successful generation
@@ -114,6 +116,10 @@ export default function AIContentGenerator() {
     document.body.removeChild(link);
   };
 
+  const handleVoiceTranscript = (transcript: string) => {
+    setPrompt(transcript);
+  };
+
   return (
     <div className="bg-white dark:bg-slate-800 rounded-xl shadow-md p-6">
       <div className="mb-6">
@@ -159,20 +165,25 @@ export default function AIContentGenerator() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={`E.g., "${suggestions[activeTab][0]}"`}
-            className="w-full px-4 py-3 pr-12 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white resize-none"
+            className="w-full px-4 py-3 pr-24 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white resize-none"
             rows={3}
           />
-          <button
-            onClick={handleGenerate}
-            disabled={!prompt.trim() || generating}
-            className="absolute right-2 bottom-2 p-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 text-white rounded-lg transition-colors"
-          >
-            {generating ? (
-              <RefreshCw className="h-5 w-5 animate-spin" />
-            ) : (
-              <Wand2 className="h-5 w-5" />
-            )}
-          </button>
+          <div className="absolute right-2 bottom-2 flex items-center gap-2">
+            <VoiceInput 
+              onTranscriptChange={handleVoiceTranscript}
+            />
+            <button
+              onClick={handleGenerate}
+              disabled={!prompt.trim() || generating}
+              className="p-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 text-white rounded-lg transition-colors"
+            >
+              {generating ? (
+                <RefreshCw className="h-5 w-5 animate-spin" />
+              ) : (
+                <Wand2 className="h-5 w-5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -240,52 +251,66 @@ export default function AIContentGenerator() {
           <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
             Recently Generated
           </h3>
-          <div className="grid grid-cols-2 gap-3 max-h-64 overflow-y-auto">
-            {generatedItems.slice(0, 4).map((item) => (
+          <div className={`grid ${activeTab === 'audio' ? 'grid-cols-1' : 'grid-cols-2'} gap-3 max-h-96 overflow-y-auto`}>
+            {generatedItems.slice(0, activeTab === 'audio' ? 6 : 4).map((item) => (
               <div
                 key={item.id}
-                className="group relative bg-gray-50 dark:bg-slate-700/50 rounded-lg overflow-hidden"
+                className={`group relative bg-gray-50 dark:bg-slate-700/50 rounded-lg overflow-hidden ${
+                  item.asset_type === 'audio' ? 'p-3' : ''
+                }`}
               >
-                <div className="aspect-video bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 flex items-center justify-center">
-                  {item.asset_type === 'image' && (
-                    <img 
-                      src={`https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.style.display = 'none';
-                        target.parentElement?.appendChild(
-                          Object.assign(document.createElement('div'), {
-                            className: 'flex items-center justify-center w-full h-full',
-                            innerHTML: '<svg class="h-12 w-12 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>'
-                          })
-                        );
-                      }}
-                    />
-                  )}
-                  {item.asset_type === 'video' && <Video className="h-12 w-12 text-indigo-400" />}
-                  {item.asset_type === 'audio' && <Music className="h-12 w-12 text-indigo-400" />}
-                </div>
-                <div className="p-2">
-                  <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
-                    {item.name}
-                  </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-500">
-                    {new Date(item.created_at).toLocaleDateString()}
-                  </p>
-                </div>
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                  <button 
-                    onClick={() => handleDownload(
-                      `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
-                      item.original_filename || item.name
-                    )}
-                    className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:scale-110 transition-transform"
-                  >
-                    <Download className="h-4 w-4 text-gray-700 dark:text-gray-300" />
-                  </button>
-                </div>
+                {item.asset_type === 'audio' ? (
+                  <AudioPlayer
+                    audioUrl={`https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`}
+                    title={item.name}
+                  />
+                ) : (
+                  <>
+                    <div className="aspect-video bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 flex items-center justify-center">
+                      {item.asset_type === 'image' && (
+                        <img 
+                          src={`https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'none';
+                            target.parentElement?.appendChild(
+                              Object.assign(document.createElement('div'), {
+                                className: 'flex items-center justify-center w-full h-full',
+                                innerHTML: '<svg class="h-12 w-12 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>'
+                              })
+                            );
+                          }}
+                        />
+                      )}
+                      {item.asset_type === 'video' && <Video className="h-12 w-12 text-indigo-400" />}
+                    </div>
+                    <div className="p-2">
+                      <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                        {item.name}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-500">
+                        {new Date(item.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                      <TextToSpeechButton 
+                        text={`${item.name}. Created on ${new Date(item.created_at).toLocaleDateString()}`}
+                        iconOnly
+                      />
+                      <button 
+                        onClick={() => handleDownload(
+                          `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
+                          item.original_filename || item.name
+                        )}
+                        className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:scale-110 transition-transform"
+                      >
+                        <Download className="h-4 w-4 text-gray-700 dark:text-gray-300" />
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             ))}
           </div>

@@ -7,6 +7,7 @@ import {
   ArrowRight, Clock, CheckCircle2, XCircle
 } from 'lucide-react';
 import { supabase } from '../lib/aiService';
+import { TextToSpeechButton } from '../components/voice/VoiceComponents';
 
 interface Scene {
   id: string;
@@ -226,15 +227,27 @@ export default function MovieProduction() {
                         {scene.title}
                       </h3>
                       
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
-                        {scene.description}
-                      </p>
+                      <div className="flex items-start gap-2 mb-4">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 flex-1">
+                          {scene.description}
+                        </p>
+                        <TextToSpeechButton 
+                          text={`${scene.title}. ${scene.description}`}
+                          iconOnly
+                        />
+                      </div>
                       
                       {scene.script_text && (
                         <div className="mb-4 p-3 bg-gray-50 dark:bg-slate-700/50 rounded-lg">
-                          <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 italic">
-                            "{scene.script_text}"
-                          </p>
+                          <div className="flex items-start gap-2">
+                            <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 italic flex-1">
+                              "{scene.script_text}"
+                            </p>
+                            <TextToSpeechButton 
+                              text={scene.script_text}
+                              iconOnly
+                            />
+                          </div>
                         </div>
                       )}
                       
@@ -342,9 +355,15 @@ export default function MovieProduction() {
                         {character.name}
                       </h3>
                       
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                        {character.description}
-                      </p>
+                      <div className="flex items-start gap-2 mb-3">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 flex-1">
+                          {character.description}
+                        </p>
+                        <TextToSpeechButton 
+                          text={`${character.name}. ${character.description}. Appearance: ${character.appearance_description}`}
+                          iconOnly
+                        />
+                      </div>
                       
                       <div className="p-3 bg-gray-50 dark:bg-slate-700/50 rounded-lg">
                         <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
