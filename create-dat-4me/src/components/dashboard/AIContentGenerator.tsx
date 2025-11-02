@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Sparkles, Image, Video, Music, Wand2, Download, RefreshCw } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Sparkles, Image, Video, Music, Wand2, Download, RefreshCw, AlertCircle } from 'lucide-react';
+import { generateImage, generateVideo, getRecentContent, type Asset } from '../../lib/aiService';
 
 interface GenerationRequest {
   type: 'image' | 'video' | 'audio';
@@ -12,23 +13,62 @@ export default function AIContentGenerator() {
   const [activeTab, setActiveTab] = useState<'image' | 'video' | 'audio'>('image');
   const [prompt, setPrompt] = useState('');
   const [generating, setGenerating] = useState(false);
-  const [generatedItems, setGeneratedItems] = useState<any[]>([]);
+  const [generatedItems, setGeneratedItems] = useState<Asset[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [style, setStyle] = useState<'cinematic' | 'artistic' | 'realistic'>('cinematic');
+  const [quality, setQuality] = useState<'draft' | 'standard' | 'high'>('standard');
+
+  // Load recent content on mount
+  useEffect(() => {
+    loadRecentContent();
+  }, [activeTab]);
+
+  const loadRecentContent = async () => {
+    try {
+      const content = await getRecentContent({
+        assetType: activeTab === 'audio' ? undefined : activeTab,
+        limit: 8
+      });
+      setGeneratedItems(content || []);
+    } catch (err) {
+      console.error('Failed to load recent content:', err);
+    }
+  };
 
   const handleGenerate = async () => {
     setGenerating(true);
-    // Simulate AI generation
-    setTimeout(() => {
-      const newItem = {
-        id: Date.now(),
-        type: activeTab,
-        prompt: prompt,
-        url: `https://via.placeholder.com/400x300?text=${activeTab}+generated`,
-        timestamp: new Date().toISOString()
-      };
-      setGeneratedItems([newItem, ...generatedItems]);
-      setGenerating(false);
+    setError(null);
+
+    try {
+      let result;
+
+      if (activeTab === 'image') {
+        result = await generateImage({
+          prompt,
+          style,
+          quality
+        });
+      } else if (activeTab === 'video') {
+        result = await generateVideo({
+          prompt,
+          duration: 5
+        });
+      } else {
+        // Audio generation not implemented yet
+        setError('Audio generation coming soon!');
+        setGenerating(false);
+        return;
+      }
+
+      // Reload content after successful generation
+      await loadRecentContent();
       setPrompt('');
-    }, 3000);
+    } catch (err: any) {
+      console.error('Generation error:', err);
+      setError(err.message || 'Failed to generate content');
+    } finally {
+      setGenerating(false);
+    }
   };
 
   const tabs = [
@@ -38,9 +78,40 @@ export default function AIContentGenerator() {
   ];
 
   const suggestions = {
-    image: ['Professional headshot', 'Modern logo design', 'Abstract background', 'Product mockup'],
-    video: ['Intro animation', 'Product showcase', 'Transition effects', 'Social media clip'],
+    image: [
+      'AI robot awakening in a futuristic lab',
+      'Neural network visualization',
+      'Digital consciousness emerging',
+      'Cyborg character portrait'
+    ],
+    video: [
+      'AI entity coming to life',
+      'Digital transformation sequence',
+      'Consciousness awakening',
+      'Futuristic AI interface'
+    ],
     audio: ['Background music', 'Voiceover', 'Sound effects', 'Podcast intro'],
+  };
+
+  const styles = [
+    { value: 'cinematic' as const, label: 'Cinematic' },
+    { value: 'artistic' as const, label: 'Artistic' },
+    { value: 'realistic' as const, label: 'Realistic' }
+  ];
+
+  const qualities = [
+    { value: 'draft' as const, label: 'Draft' },
+    { value: 'standard' as const, label: 'Standard' },
+    { value: 'high' as const, label: 'High Quality' }
+  ];
+
+  const handleDownload = (url: string, filename: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -105,6 +176,48 @@ export default function AIContentGenerator() {
         </div>
       </div>
 
+      {/* Style and Quality Controls for Image */}
+      {activeTab === 'image' && (
+        <div className="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Style
+            </label>
+            <select
+              value={style}
+              onChange={(e) => setStyle(e.target.value as any)}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white"
+            >
+              {styles.map((s) => (
+                <option key={s.value} value={s.value}>{s.label}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Quality
+            </label>
+            <select
+              value={quality}
+              onChange={(e) => setQuality(e.target.value as any)}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white"
+            >
+              {qualities.map((q) => (
+                <option key={q.value} value={q.value}>{q.label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
+
+      {/* Error Display */}
+      {error && (
+        <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-2">
+          <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        </div>
+      )}
+
       {/* Suggestions */}
       <div className="mb-6">
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Quick suggestions:</p>
@@ -134,17 +247,42 @@ export default function AIContentGenerator() {
                 className="group relative bg-gray-50 dark:bg-slate-700/50 rounded-lg overflow-hidden"
               >
                 <div className="aspect-video bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 flex items-center justify-center">
-                  {activeTab === 'image' && <Image className="h-12 w-12 text-indigo-400" />}
-                  {activeTab === 'video' && <Video className="h-12 w-12 text-indigo-400" />}
-                  {activeTab === 'audio' && <Music className="h-12 w-12 text-indigo-400" />}
+                  {item.asset_type === 'image' && (
+                    <img 
+                      src={`https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`}
+                      alt={item.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.style.display = 'none';
+                        target.parentElement?.appendChild(
+                          Object.assign(document.createElement('div'), {
+                            className: 'flex items-center justify-center w-full h-full',
+                            innerHTML: '<svg class="h-12 w-12 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>'
+                          })
+                        );
+                      }}
+                    />
+                  )}
+                  {item.asset_type === 'video' && <Video className="h-12 w-12 text-indigo-400" />}
+                  {item.asset_type === 'audio' && <Music className="h-12 w-12 text-indigo-400" />}
                 </div>
                 <div className="p-2">
                   <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
-                    {item.prompt}
+                    {item.name}
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-gray-500">
+                    {new Date(item.created_at).toLocaleDateString()}
                   </p>
                 </div>
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                  <button className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:scale-110 transition-transform">
+                  <button 
+                    onClick={() => handleDownload(
+                      `https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/${item.file_path}`,
+                      item.original_filename || item.name
+                    )}
+                    className="p-2 bg-white dark:bg-slate-800 rounded-lg hover:scale-110 transition-transform"
+                  >
                     <Download className="h-4 w-4 text-gray-700 dark:text-gray-300" />
                   </button>
                 </div>

@@ -10,6 +10,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import Assets from './pages/Assets';
 import Team from './pages/Team';
 import Analytics from './pages/Analytics';
+import MovieProduction from './pages/MovieProduction';
 import './index.css';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -96,6 +97,16 @@ function App() {
               <Route path="/analytics" element={
                 <ProtectedRoute>
                   <Analytics />
+                </ProtectedRoute>
+              } />
+              <Route path="/movie-production" element={
+                <ProtectedRoute>
+                  <MovieProduction />
+                </ProtectedRoute>
+              } />
+              <Route path="/movie-production/:id" element={
+                <ProtectedRoute>
+                  <MovieProduction />
                 </ProtectedRoute>
               } />
 

@@ -14,7 +14,8 @@ import {
   Sun,
   Moon,
   Menu,
-  X
+  X,
+  Film
 } from 'lucide-react';
 
 interface MainLayoutProps {
@@ -33,6 +34,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Projects', href: '/projects', icon: FolderKanban },
+    { name: 'Movie Production', href: '/movie-production', icon: Film },
     { name: 'Assets', href: '/assets', icon: Image },
     { name: 'Team', href: '/team', icon: Users },
     { name: 'Analytics', href: '/analytics', icon: BarChart3 },
