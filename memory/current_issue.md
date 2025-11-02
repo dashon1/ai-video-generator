@@ -7,8 +7,8 @@
 - Images were generated but not displaying
 
 ## Platform Details
-- OLD URL: https://a9fcs7kg8bsu.space.minimax.io
-- NEW URL (UPDATED): https://n12s1zqw9rem.space.minimax.io
+- OLD IMAGE TEST URL: https://n12s1zqw9rem.space.minimax.io (working - 4 demo images)
+- ENHANCED PLATFORM URL: https://p0n8v8uy1uzy.space.minimax.io (LATEST - with Script Writing, Pre-Planning, AI Assistant)
 - Test Account: dashonmcfarlanemarketing@gmail.com
 - Supabase URL: https://kcnczikreywcnyxjsriu.supabase.co
 
