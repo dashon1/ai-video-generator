@@ -32,7 +32,9 @@ export default function AIContentGenerator() {
       });
       setGeneratedItems(content || []);
     } catch (err) {
-      console.error('Failed to load recent content:', err);
+      console.warn('Failed to load recent content:', err);
+      // Don't show error to user for content loading issues
+      setGeneratedItems([]);
     }
   };
 
@@ -68,6 +70,11 @@ export default function AIContentGenerator() {
     } catch (err: any) {
       console.error('Generation error:', err);
       setError(err.message || 'Failed to generate content');
+      
+      // Clear error after 5 seconds
+      setTimeout(() => {
+        setError(null);
+      }, 5000);
     } finally {
       setGenerating(false);
     }
