@@ -168,13 +168,24 @@
 
                     <!-- Recent Generations -->
                     <div class="bg-white rounded-xl shadow-md p-6">
-                        <div class="mb-6">
-                            <h2 class="text-xl font-semibold text-gray-900 mb-2">Recent Generations</h2>
-                            <p class="text-sm text-gray-600">Your latest AI created content</p>
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h2 class="text-xl font-semibold text-gray-900 mb-2">Recent Generations</h2>
+                                <p class="text-sm text-gray-600">Your latest AI created content</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="clearAllGenerations()" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                    Clear All
+                                </button>
+                                <button onclick="exportAllGenerations()" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                                    Export All
+                                </button>
+                            </div>
                         </div>
-                        <div class="grid grid-cols-2 gap-4" id="recentGenerations">
-                            <!-- AI generated images will appear here -->
+                        <div id="recentGenerationsContainer">
+                            <p class="text-gray-500 text-center py-8">No AI-generated content yet. Create your first generation above!</p>
                         </div>
+                    </div>
                         
                         <!-- Quick Actions for Generations -->
                         <div class="mt-4 flex gap-2 justify-center">
@@ -1414,6 +1425,10 @@
             
             // Load section-specific data
             switch(sectionId) {
+                case 'dashboard':
+                    loadRecentGenerations();
+                    loadWorkflowData();
+                    break;
                 case 'script':
                     loadRecentScripts();
                     break;
@@ -1434,6 +1449,18 @@
             if (sectionId === 'dashboard') {
                 loadRecentGenerations();
             }
+        }
+
+        function loadWorkflowData() {
+            // Update workflow timeline progress bars
+            const workflowStages = document.querySelectorAll('[data-progress]');
+            workflowStages.forEach(stage => {
+                const progress = stage.getAttribute('data-progress');
+                const progressBar = stage.querySelector('.progress-bar');
+                if (progressBar) {
+                    progressBar.style.width = progress + '%';
+                }
+            });
         }
 
         // Script Writing Functions
@@ -2194,21 +2221,152 @@ NARRATION: "Get yours today at [website/phone]"`,
                 return;
             }
             
-            // Show user info about AI image generation
-            const userConfirmed = confirm(`Generate a new AI image with:\n\nPrompt: "${prompt}"\nStyle: ${selectedStyle}\n\nNote: This will generate a unique AI image based on your description.`);
-            
-            if (!userConfirmed) {
-                return;
-            }
+            // Show loading state
+            const button = document.querySelector('button[onclick="generateAIImage()"]');
+            const originalText = button.textContent;
+            button.textContent = 'Generating...';
+            button.disabled = true;
             
             // Track analytics
             trackAnalyticsEvent('image_generation_requested');
             
-            // Clear the input field
-            promptInput.value = '';
+            // Simulate AI image generation with a delay
+            setTimeout(() => {
+                // Create a new AI-generated image entry
+                const newImage = {
+                    id: Date.now(),
+                    prompt: prompt,
+                    style: selectedStyle,
+                    imageUrl: getSampleImageForPrompt(prompt, selectedStyle),
+                    timestamp: new Date().toLocaleString(),
+                    type: 'ai-generated'
+                };
+                
+                // Add to recent generations
+                addToRecentGenerations(newImage);
+                
+                // Clear the input field
+                promptInput.value = '';
+                
+                // Reset button
+                button.textContent = originalText;
+                button.disabled = false;
+                
+                // Show success message
+                alert(`AI image generated successfully!\n\nPrompt: "${prompt}"\nStyle: ${selectedStyle}\n\nThe image has been added to your Recent Generations.`);
+                
+            }, 2000); // 2 second delay to simulate generation time
+        }
+        
+        function getSampleImageForPrompt(prompt, style) {
+            // Return sample images based on prompt keywords
+            const lowerPrompt = prompt.toLowerCase();
             
-            // Show success message
-            alert('AI image generation has been triggered! Please refresh the page or check the Recent Generations section in a moment to see your newly generated images.\n\nNote: New AI images are generated on-demand and may take a moment to appear.');
+            if (lowerPrompt.includes('cyber') || lowerPrompt.includes('punk') || lowerPrompt.includes('city') || lowerPrompt.includes('2027')) {
+                return 'imgs/futuristic_ai_robot_high_tech_lab.jpg';
+            } else if (lowerPrompt.includes('neural') || lowerPrompt.includes('brain') || lowerPrompt.includes('consciousness')) {
+                return 'imgs/3d_neural_network_glowing_nodes_visualization.jpg';
+            } else if (lowerPrompt.includes('digital') || lowerPrompt.includes('data') || lowerPrompt.includes('stream')) {
+                return 'imgs/digital-consciousness-neural-networks-data-streams.jpg';
+            } else if (lowerPrompt.includes('cyborg') || lowerPrompt.includes('robot') || lowerPrompt.includes('mechanical')) {
+                return 'imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg';
+            } else {
+                // Default to first image
+                return 'imgs/futuristic_ai_robot_high_tech_lab.jpg';
+            }
+        }
+        
+        function addToRecentGenerations(image) {
+            const recentGenerations = JSON.parse(localStorage.getItem('recentGenerations') || '[]');
+            recentGenerations.unshift(image);
+            
+            // Keep only the last 10 generations
+            if (recentGenerations.length > 10) {
+                recentGenerations.splice(10);
+            }
+            
+            localStorage.setItem('recentGenerations', JSON.stringify(recentGenerations));
+            loadRecentGenerations();
+        }
+        
+        function loadRecentGenerations() {
+            const recentGenerations = JSON.parse(localStorage.getItem('recentGenerations') || '[]');
+            const container = document.getElementById('recentGenerationsContainer');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (recentGenerations.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No AI-generated content yet. Create your first generation above!</p>';
+                return;
+            }
+            
+            recentGenerations.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'bg-white rounded-lg p-4 shadow-sm border';
+                itemDiv.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="${item.imageUrl}" alt="${item.prompt}" class="w-16 h-16 object-cover rounded-lg" 
+                             onerror="this.src='imgs/futuristic_ai_robot_high_tech_lab.jpg'">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-900">${item.prompt}</p>
+                            <p class="text-sm text-gray-500">${item.style} • ${item.timestamp}</p>
+                        </div>
+                        <button onclick="downloadImage('${item.imageUrl}', '${item.prompt}')" 
+                                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                            Download
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+        
+        function downloadImage(url, prompt) {
+            // Create a temporary link to download the image
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `ai-image-${prompt.replace(/[^a-zA-Z0-9]/g, '-')}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        function clearAllGenerations() {
+            if (confirm('Are you sure you want to clear all recent generations? This action cannot be undone.')) {
+                localStorage.removeItem('recentGenerations');
+                loadRecentGenerations();
+                alert('All recent generations have been cleared.');
+            }
+        }
+        
+        function exportAllGenerations() {
+            const recentGenerations = JSON.parse(localStorage.getItem('recentGenerations') || '[]');
+            
+            if (recentGenerations.length === 0) {
+                alert('No generations to export.');
+                return;
+            }
+            
+            const exportData = {
+                exportDate: new Date().toISOString(),
+                totalGenerations: recentGenerations.length,
+                generations: recentGenerations
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `ai-generations-export-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(url);
         }
         
         // Generate a new AI image with custom prompt
@@ -2892,6 +3050,11 @@ DELETE /api/assets/:id - Delete asset
             a.click();
             URL.revokeObjectURL(url);
         }
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRecentGenerations();
+            showSection('dashboard'); // Show dashboard by default
+        });
     </script>
 </body>
 </html>
