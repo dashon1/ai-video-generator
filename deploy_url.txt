@@ -1,16 +1,16 @@
-🎯 FRESH START DEPLOYMENT
+🎯 COLLAPSIBLE DEBUG DEPLOYMENT
 
-Website deployed to online address: https://o6hwtgndc47k.space.minimax.io
+Website deployed to online address: https://729svziahumg.space.minimax.io
 
-✅ COMPLETELY REBUILT FROM SCRATCH
-✅ All navigation buttons working (Dashboard, Script, Pre-Planning, Assets, Analytics)
-✅ "Generate with AI" button functional in Script section
-✅ "Clear All" and "Export All" buttons working in Assets section
-✅ Download and regenerate buttons working for each asset
-✅ Analytics refresh button working
-✅ Real-time debug panel showing all function calls
-✅ Comprehensive error handling and visual feedback
-✅ All buttons have proper event handlers and user feedback
+✅ DEBUG PANEL ISSUE FIXED!
+✅ Debug panel now collapsible and positioned at bottom-left
+✅ Won't block your view of the application content
+✅ Click the arrow (▼/▲) to expand/collapse debug panel
+✅ All buttons still working with debug logging
 
-STATUS: Fresh deployment ready for testing!
-This is a completely clean build with no previous issues.
+HOW TO USE:
+🔧 Small debug panel appears at bottom-left corner
+📱 Click "▼" to expand logs, "▲" to collapse
+🚀 All functionality preserved - navigation, Generate AI, Assets, Analytics
+
+STATUS: Fixed! Debug panel no longer obstructs content.
