@@ -177,8 +177,8 @@
         const SUPABASE_URL = "https://kcnczikreywcnyxjsriu.supabase.co";
         
         // Global variables for image loading tracking
-        let loadedCount = 0;
-        let failedCount = 0;
+        window.loadedCount = 0;
+        window.failedCount = 0;
 
         function showStatus(message, type = 'success') {
             const statusDiv = document.getElementById('status');
@@ -191,8 +191,8 @@
         function loadImages() {
             const container = document.getElementById('images-container');
             // Reset global counters
-            loadedCount = 0;
-            failedCount = 0;
+            window.loadedCount = 0;
+            window.failedCount = 0;
 
             demoImages.forEach(image => {
                 const card = document.createElement('div');
@@ -216,22 +216,22 @@
         }
 
         function imageLoaded(id) {
-            loadedCount++;
+            window.loadedCount++;
             checkLoadStatus();
         }
 
         function imageFailed(id) {
-            failedCount++;
+            window.failedCount++;
             checkLoadStatus();
         }
 
         function checkLoadStatus() {
             const total = demoImages.length;
-            if (loadedCount + failedCount === total) {
-                if (failedCount === 0) {
+            if (window.loadedCount + window.failedCount === total) {
+                if (window.failedCount === 0) {
                     showStatus(`✅ ALL ${total} IMAGES LOADED SUCCESSFULLY! Click any image to view it full-size.`);
                 } else {
-                    showStatus(`⚠️  ${loadedCount}/${total} images loaded. ${failedCount} images failed.`, 'error');
+                    showStatus(`⚠️  ${window.loadedCount}/${total} images loaded. ${window.failedCount} images failed.`, 'error');
                 }
             }
         }
