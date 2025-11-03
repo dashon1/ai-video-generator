@@ -1,1 +1,15 @@
-Website deployed to online address: https://h3qk5ugy45fa.space.minimax.io
+Website deployed to online address: https://lhzrp47hmrxt.space.minimax.io
+
+DEPLOYMENT HISTORY:
+- 2025-11-04: Fixed database schema mismatches and added comprehensive console logging
+  * Fixed asset_type column references in API calls and TypeScript interfaces
+  * Added extensive console.log statements for user interactions:
+    - Navigation tracking with route changes
+    - Button click events (navigation, tabs, actions)
+    - Asset loading and API call tracking
+    - App initialization logging
+  * Updated multiple components: Sidebar, Assets, Header, App, Projects, Analytics
+  * Build successful and deployed to new URL
+
+Previous deployments:
+- https://h3qk5ugy45fa.space.minimax.io (database errors fixed)

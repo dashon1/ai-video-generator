@@ -21,6 +21,7 @@ export function Analytics() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    console.log('Analytics: Component mounted')
     loadAnalyticsData()
   }, [])
 

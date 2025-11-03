@@ -16,6 +16,7 @@ export function Dashboard() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    console.log('Dashboard: Component mounted')
     loadMetrics()
   }, [])
 

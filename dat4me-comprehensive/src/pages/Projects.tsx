@@ -1,4 +1,10 @@
+import { useEffect } from 'react'
+
 export function Projects() {
+  useEffect(() => {
+    console.log('Projects: Component mounted')
+  }, [])
+  
   return (
     <div className="p-8 space-y-8">
       <div>

@@ -7,14 +7,17 @@ interface HeaderProps {
 
 export function Header({ darkMode, onToggleDarkMode }: HeaderProps) {
   const handleRefresh = () => {
+    console.log('Refresh button clicked')
     window.location.reload()
   }
 
   const handleNotifications = () => {
+    console.log('Notifications button clicked')
     alert('Notifications feature coming soon!')
   }
 
   const handleGetStarted = () => {
+    console.log('Get Started button clicked')
     // Could open a modal, navigate to setup, etc.
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -33,7 +36,10 @@ export function Header({ darkMode, onToggleDarkMode }: HeaderProps) {
 
         <div className="flex items-center space-x-4">
           <button
-            onClick={onToggleDarkMode}
+            onClick={() => {
+              console.log('Dark mode toggle clicked')
+              onToggleDarkMode()
+            }}
             className={`p-2 rounded-lg transition-colors ${
               darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'
             }`}

@@ -27,6 +27,7 @@ export function Sidebar({ darkMode }: SidebarProps) {
           <NavLink
             key={item.path}
             to={item.path}
+            onClick={() => console.log(`Navigation clicked: ${item.name} -> ${item.path}`)}
             className={({ isActive }) =>
               `flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
@@ -46,6 +47,7 @@ export function Sidebar({ darkMode }: SidebarProps) {
       <div className="p-4 space-y-2 border-t border-gray-200 dark:border-gray-700">
         <NavLink
           to="/settings"
+          onClick={() => console.log('Navigation clicked: Settings -> /settings')}
           className={({ isActive }) =>
             `flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
               isActive
@@ -61,6 +63,7 @@ export function Sidebar({ darkMode }: SidebarProps) {
         </NavLink>
         <button
           onClick={() => {
+            console.log('Sign out button clicked')
             // Clear any stored auth data
             localStorage.removeItem('auth-token')
             // Redirect to login or refresh page

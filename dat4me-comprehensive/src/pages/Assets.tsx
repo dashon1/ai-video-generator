@@ -10,19 +10,24 @@ export function Assets() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    console.log(`Assets: Loading assets for tab: ${activeTab}`)
     loadAssets()
   }, [activeTab])
 
   async function loadAssets() {
     setLoading(true)
+    console.log(`Assets: Starting to load assets with filter: ${activeTab === 'all' ? 'none' : activeTab.slice(0, -1)}`)
     try {
       const typeFilter = activeTab === 'all' ? undefined : activeTab.slice(0, -1) as 'image' | 'video' | 'audio' | 'document'
+      console.log('Assets: Calling api.getAssets with filter:', typeFilter)
       const data = await api.getAssets(typeFilter)
+      console.log(`Assets: Successfully loaded ${data.length} assets:`, data)
       setAssets(data)
     } catch (error) {
       console.error('Failed to load assets:', error)
     } finally {
       setLoading(false)
+      console.log('Assets: Finished loading assets')
     }
   }
 
@@ -59,7 +64,13 @@ export function Assets() {
             Manage your media files and documents
           </p>
         </div>
-        <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors flex items-center space-x-2">
+        <button 
+          onClick={() => {
+            console.log('Upload button clicked')
+            // TODO: Implement upload functionality
+          }}
+          className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors flex items-center space-x-2"
+        >
           <Upload className="w-5 h-5" />
           <span className="font-medium">Upload Files</span>
         </button>
@@ -68,7 +79,10 @@ export function Assets() {
       {/* Tabs */}
       <div className="flex space-x-2 border-b border-gray-200 dark:border-gray-700">
         <button
-          onClick={() => setActiveTab('all')}
+          onClick={() => {
+            console.log('Tab clicked: All Assets')
+            setActiveTab('all')
+          }}
           className={`flex items-center space-x-2 px-4 py-3 border-b-2 transition-colors ${
             activeTab === 'all'
               ? 'border-indigo-600 text-indigo-600'
@@ -78,7 +92,10 @@ export function Assets() {
           <span className="font-medium">All Assets</span>
         </button>
         <button
-          onClick={() => setActiveTab('images')}
+          onClick={() => {
+            console.log('Tab clicked: Images')
+            setActiveTab('images')
+          }}
           className={`flex items-center space-x-2 px-4 py-3 border-b-2 transition-colors ${
             activeTab === 'images'
               ? 'border-indigo-600 text-indigo-600'
@@ -89,7 +106,10 @@ export function Assets() {
           <span className="font-medium">Images</span>
         </button>
         <button
-          onClick={() => setActiveTab('videos')}
+          onClick={() => {
+            console.log('Tab clicked: Videos')
+            setActiveTab('videos')
+          }}
           className={`flex items-center space-x-2 px-4 py-3 border-b-2 transition-colors ${
             activeTab === 'videos'
               ? 'border-indigo-600 text-indigo-600'
@@ -100,7 +120,10 @@ export function Assets() {
           <span className="font-medium">Videos</span>
         </button>
         <button
-          onClick={() => setActiveTab('audio')}
+          onClick={() => {
+            console.log('Tab clicked: Audio')
+            setActiveTab('audio')
+          }}
           className={`flex items-center space-x-2 px-4 py-3 border-b-2 transition-colors ${
             activeTab === 'audio'
               ? 'border-indigo-600 text-indigo-600'
@@ -111,7 +134,10 @@ export function Assets() {
           <span className="font-medium">Audio</span>
         </button>
         <button
-          onClick={() => setActiveTab('documents')}
+          onClick={() => {
+            console.log('Tab clicked: Documents')
+            setActiveTab('documents')
+          }}
           className={`flex items-center space-x-2 px-4 py-3 border-b-2 transition-colors ${
             activeTab === 'documents'
               ? 'border-indigo-600 text-indigo-600'
