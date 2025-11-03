@@ -148,33 +148,37 @@
                 id: 1,
                 name: "AI Awakening - Robot Vision",
                 description: "AI robot awakening in a futuristic lab",
-                file_path: "ai-generated/ai-awakening-1.png",
+                file_path: "imgs/futuristic_ai_robot_high_tech_lab.jpg",
                 created_at: "2025-11-02T10:00:00.000Z"
             },
             {
                 id: 2,
                 name: "Neural Consciousness - Data View",
                 description: "Neural network visualization",
-                file_path: "ai-generated/neural-consciousness-1.png",
+                file_path: "imgs/3d_neural_network_glowing_nodes_visualization.jpg",
                 created_at: "2025-11-02T11:00:00.000Z"
             },
             {
                 id: 3,
                 name: "Digital Consciousness - AI Mind",
                 description: "Digital consciousness emerging",
-                file_path: "ai-generated/digital-consciousness-1.png",
+                file_path: "imgs/digital-consciousness-neural-networks-data-streams.jpg",
                 created_at: "2025-11-02T12:00:00.000Z"
             },
             {
                 id: 4,
                 name: "Cyborg Portrait - Human Interface",
                 description: "Cyborg character portrait",
-                file_path: "ai-generated/cyborg-portrait-1.png",
+                file_path: "imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg",
                 created_at: "2025-11-02T13:00:00.000Z"
             }
         ];
 
         const SUPABASE_URL = "https://kcnczikreywcnyxjsriu.supabase.co";
+        
+        // Global variables for image loading tracking
+        let loadedCount = 0;
+        let failedCount = 0;
 
         function showStatus(message, type = 'success') {
             const statusDiv = document.getElementById('status');
@@ -186,14 +190,15 @@
 
         function loadImages() {
             const container = document.getElementById('images-container');
-            let loadedCount = 0;
-            let failedCount = 0;
+            // Reset global counters
+            loadedCount = 0;
+            failedCount = 0;
 
             demoImages.forEach(image => {
                 const card = document.createElement('div');
                 card.className = 'image-card';
                 
-                const imgUrl = `${SUPABASE_URL}/storage/v1/object/public/images/${image.file_path}`;
+                const imgUrl = image.file_path;
                 
                 card.innerHTML = `
                     <img src="${imgUrl}" alt="${image.name}" 
