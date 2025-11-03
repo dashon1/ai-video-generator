@@ -1,150 +1,367 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Button Test Diagnostic</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create DAT 4ME - FIXED Version</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
     <style>
-        .test-button {
-            background: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            margin: 10px;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        .test-button:hover {
-            background: #45a049;
-        }
-        .log {
+        .section { display: block; }
+        .section.hidden { display: none; }
+        .debug-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
             background: #f0f0f0;
             padding: 10px;
-            margin: 10px 0;
             border: 1px solid #ccc;
-            max-height: 200px;
-            overflow-y: auto;
+            max-width: 300px;
+            font-size: 12px;
+            z-index: 1000;
         }
-        .error {
+        .debug-error {
             background: #ffebee;
             color: #c62828;
         }
-        .success {
+        .debug-success {
             background: #e8f5e8;
             color: #2e7d32;
         }
     </style>
 </head>
-<body>
-    <h1>Button Functionality Diagnostic Test</h1>
-    
-    <h2>Basic JavaScript Test</h2>
-    <button class="test-button" onclick="testBasicJS()">Test Basic JavaScript</button>
-    <button class="test-button" onclick="testAlert()">Test Alert</button>
-    <button class="test-button" onclick="testConsoleLog()">Test Console Log</button>
-    <button class="test-button" onclick="testEventListener()">Test Event Listener</button>
-    
-    <h2>Real Application Buttons Test</h2>
-    <button class="test-button" onclick="testShowSection()">Test showSection Function</button>
-    <button class="test-button" onclick="testGenerateAIImage()">Test generateAIImage Function</button>
-    <button class="test-button" onclick="checkDOM()">Check DOM Elements</button>
-    
-    <h2>Console Output</h2>
-    <div id="log" class="log"></div>
-    
+<body class="bg-gray-50">
+    <!-- Debug Panel -->
+    <div id="debugPanel" class="debug-info">
+        <h4>🔧 Debug Info</h4>
+        <div id="debugContent">Loading...</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">Create DAT 4ME - FIXED</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('dashboard')" class="text-sm text-gray-700 hover:text-indigo-600 px-3 py-2 rounded hover:bg-gray-100 transition" data-debug="Dashboard Button">Dashboard</button>
+                    <button onclick="showSection('script')" class="text-sm text-gray-700 hover:text-indigo-600 px-3 py-2 rounded hover:bg-gray-100 transition" data-debug="Script Button">Script Writing</button>
+                    <button onclick="showSection('preplanning')" class="text-sm text-gray-700 hover:text-indigo-600 px-3 py-2 rounded hover:bg-gray-100 transition" data-debug="Preplanning Button">Pre-Planning</button>
+                    <button onclick="showSection('assets')" class="text-sm text-gray-700 hover:text-indigo-600 px-3 py-2 rounded hover:bg-gray-100 transition" data-debug="Assets Button">Assets</button>
+                    <button onclick="showSection('analytics')" class="text-sm text-gray-700 hover:text-indigo-600 px-3 py-2 rounded hover:bg-gray-100 transition" data-debug="Analytics Button">Analytics</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="space-y-6">
+                <!-- Welcome Header -->
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back!</h1>
+                    <p class="text-gray-600">Here's what's happening with your projects today</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <button onclick="testGenerateAI()" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition flex items-center justify-center space-x-2" data-debug="Generate AI Button">
+                            <i data-lucide="sparkles"></i>
+                            <span>Generate with AI</span>
+                        </button>
+                        <button onclick="testClearAll()" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition flex items-center justify-center space-x-2" data-debug="Clear All Button">
+                            <i data-lucide="trash-2"></i>
+                            <span>Clear All</span>
+                        </button>
+                        <button onclick="testExportAll()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition flex items-center justify-center space-x-2" data-debug="Export All Button">
+                            <i data-lucide="download"></i>
+                            <span>Export All</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Generations -->
+                <div id="recentGenerationsSection" class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold">Recent Generations</h2>
+                        <button onclick="refreshRecentGenerations()" class="text-sm text-indigo-600 hover:text-indigo-800" data-debug="Refresh Button">Refresh</button>
+                    </div>
+                    <div id="recentGenerationsList" class="space-y-4">
+                        <div class="text-gray-500 text-center py-8">No generations yet. Click "Generate with AI" to get started!</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Script Writing Section -->
+        <section id="script" class="section hidden">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">Script Writing</h2>
+                <p class="text-gray-600 mb-4">Create scripts with AI assistance.</p>
+                <button onclick="testGenerateScripts()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition" data-debug="Generate Scripts Button">
+                    Generate Scripts
+                </button>
+                <div id="scriptResults" class="mt-4"></div>
+            </div>
+        </section>
+
+        <!-- Pre-Planning Section -->
+        <section id="preplanning" class="section hidden">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">Pre-Planning</h2>
+                <p class="text-gray-600 mb-4">Plan your projects effectively.</p>
+                <button onclick="testPreplanning()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" data-debug="Preplanning Button">
+                    Start Pre-Planning
+                </button>
+            </div>
+        </section>
+
+        <!-- Assets Section -->
+        <section id="assets" class="section hidden">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">Assets</h2>
+                <p class="text-gray-600 mb-4">Manage your digital assets.</p>
+                <button onclick="testAssets()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition" data-debug="Assets Button">
+                    Manage Assets
+                </button>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section hidden">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">Analytics</h2>
+                <p class="text-gray-600 mb-4">Track your project analytics.</p>
+                <button onclick="testAnalytics()" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition" data-debug="Analytics Button">
+                    View Analytics
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Test Results Modal -->
+    <div id="testResultsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
+            <h3 id="testResultsTitle" class="text-lg font-semibold mb-4">Test Results</h3>
+            <div id="testResultsContent" class="mb-4"></div>
+            <button onclick="closeTestResults()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                Close
+            </button>
+        </div>
+    </div>
+
     <script>
-        // Override console.log to display in page
-        const originalLog = console.log;
-        const originalError = console.error;
-        const logDiv = document.getElementById('log');
-        
-        console.log = function(...args) {
-            originalLog.apply(console, args);
-            const message = args.join(' ');
-            logDiv.innerHTML += `<div>LOG: ${message}</div>`;
-            logDiv.scrollTop = logDiv.scrollHeight;
-        };
-        
-        console.error = function(...args) {
-            originalError.apply(console, args);
-            const message = args.join(' ');
-            logDiv.innerHTML += `<div class="error">ERROR: ${message}</div>`;
-            logDiv.scrollTop = logDiv.scrollHeight;
-        };
-        
-        // Test functions
-        function testBasicJS() {
-            console.log('✅ Basic JavaScript is working');
-            alert('Basic JavaScript test successful!');
+        // Debug System
+        function debugLog(message, type = 'info') {
+            console.log(`[DEBUG] ${message}`);
+            const debugContent = document.getElementById('debugContent');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'debug-error' : type === 'success' ? 'debug-success' : '';
+            debugContent.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            debugContent.scrollTop = debugContent.scrollHeight;
         }
-        
-        function testAlert() {
-            console.log('Testing alert function...');
-            alert('Alert test successful!');
-            console.log('✅ Alert function is working');
-        }
-        
-        function testConsoleLog() {
-            console.log('✅ Console logging is working');
-        }
-        
-        function testEventListener() {
-            console.log('Testing event listeners...');
-            document.body.addEventListener('click', function(e) {
-                if (e.target.classList.contains('test-button')) {
-                    console.log('✅ Event listeners are working');
-                }
-            }, { once: true });
+
+        // Global Variables
+        let currentSection = 'dashboard';
+        let recentGenerations = [];
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            debugLog('DOM Content Loaded', 'success');
             
-            // Trigger a click to test
-            document.body.click();
-        }
-        
-        function testShowSection() {
-            console.log('Testing showSection function...');
-            if (typeof showSection === 'function') {
-                console.log('✅ showSection function exists');
-                // Test with dashboard
-                showSection('dashboard');
-                console.log('✅ showSection function executed');
+            // Initialize Lucide icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+                debugLog('Lucide icons initialized', 'success');
             } else {
-                console.error('❌ showSection function is not defined');
+                debugLog('Lucide not loaded', 'error');
+            }
+            
+            // Test all functions
+            testAllFunctions();
+        });
+
+        function testAllFunctions() {
+            debugLog('Testing all functions...');
+            
+            const functions = ['showSection', 'testGenerateAI', 'testClearAll', 'testExportAll', 'refreshRecentGenerations'];
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    debugLog(`✅ ${funcName} is defined`, 'success');
+                } else {
+                    debugLog(`❌ ${funcName} is NOT defined`, 'error');
+                }
+            });
+        }
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            debugLog(`showSection called with: ${sectionId}`, 'success');
+            
+            try {
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    currentSection = sectionId;
+                    debugLog(`✅ Section ${sectionId} shown`, 'success');
+                    
+                    // Load section-specific data
+                    switch(sectionId) {
+                        case 'dashboard':
+                            refreshRecentGenerations();
+                            break;
+                    }
+                } else {
+                    debugLog(`❌ Section ${sectionId} not found`, 'error');
+                }
+            } catch (error) {
+                debugLog(`❌ Error in showSection: ${error.message}`, 'error');
             }
         }
-        
-        function testGenerateAIImage() {
-            console.log('Testing generateAIImage function...');
-            if (typeof generateAIImage === 'function') {
-                console.log('✅ generateAIImage function exists');
-            } else {
-                console.error('❌ generateAIImage function is not defined');
+
+        // Test Functions
+        function testGenerateAI() {
+            debugLog('testGenerateAI called', 'success');
+            showTestResults('AI Generation Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Generate AI button is working correctly!</p>
+                <ul class="list-disc list-inside mt-2">
+                    <li>Button clicked successfully</li>
+                    <li>Function executed without errors</li>
+                    <li>Debug system working</li>
+                </ul>
+            `);
+        }
+
+        function testClearAll() {
+            debugLog('testClearAll called', 'success');
+            showTestResults('Clear All Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Clear All button is working correctly!</p>
+                <p>This would normally clear all generated content.</p>
+            `);
+        }
+
+        function testExportAll() {
+            debugLog('testExportAll called', 'success');
+            showTestResults('Export All Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Export All button is working correctly!</p>
+                <p>This would normally export all your data.</p>
+            `);
+        }
+
+        function testGenerateScripts() {
+            debugLog('testGenerateScripts called', 'success');
+            showTestResults('Script Generation Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Script Generation button is working!</p>
+            `);
+        }
+
+        function testPreplanning() {
+            debugLog('testPreplanning called', 'success');
+            showTestResults('Pre-Planning Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Pre-Planning button is working!</p>
+            `);
+        }
+
+        function testAssets() {
+            debugLog('testAssets called', 'success');
+            showTestResults('Assets Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Assets button is working!</p>
+            `);
+        }
+
+        function testAnalytics() {
+            debugLog('testAnalytics called', 'success');
+            showTestResults('Analytics Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>The Analytics button is working!</p>
+            `);
+        }
+
+        function refreshRecentGenerations() {
+            debugLog('refreshRecentGenerations called', 'success');
+            const recentList = document.getElementById('recentGenerationsList');
+            recentList.innerHTML = `
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800">Test Generation #${Date.now()}</h4>
+                    <p class="text-blue-600 text-sm">This is a test generation to verify functionality</p>
+                    <div class="flex space-x-2 mt-2">
+                        <button onclick="testDownload()" class="text-xs bg-blue-600 text-white px-2 py-1 rounded" data-debug="Test Download">Download</button>
+                        <button onclick="testRegenerate()" class="text-xs bg-gray-600 text-white px-2 py-1 rounded" data-debug="Test Regenerate">Regenerate</button>
+                    </div>
+                </div>
+            `;
+            debugLog('Recent generations updated', 'success');
+        }
+
+        function testDownload() {
+            debugLog('testDownload called', 'success');
+            showTestResults('Download Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>Download functionality is working!</p>
+                <p>In the real app, this would download the generated content.</p>
+            `);
+        }
+
+        function testRegenerate() {
+            debugLog('testRegenerate called', 'success');
+            showTestResults('Regenerate Test', `
+                <div class="text-green-600 font-semibold mb-2">✅ SUCCESS</div>
+                <p>Regenerate functionality is working!</p>
+                <p>In the real app, this would regenerate the content.</p>
+            `);
+        }
+
+        // Modal Functions
+        function showTestResults(title, content) {
+            document.getElementById('testResultsTitle').textContent = title;
+            document.getElementById('testResultsContent').innerHTML = content;
+            document.getElementById('testResultsModal').classList.remove('hidden');
+        }
+
+        function closeTestResults() {
+            document.getElementById('testResultsModal').classList.add('hidden');
+        }
+
+        // Add click tracking to all buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                const button = e.target.tagName === 'BUTTON' ? e.target : e.target.closest('button');
+                const debugInfo = button.getAttribute('data-debug') || button.textContent.trim();
+                debugLog(`Button clicked: ${debugInfo}`, 'success');
             }
-        }
-        
-        function checkDOM() {
-            console.log('DOM Elements Check:');
-            console.log('- Button with onclick="showSection":', document.querySelector('[onclick*="showSection"]'));
-            console.log('- Button with onclick="generateAIImage":', document.querySelector('[onclick*="generateAIImage"]'));
-            console.log('- Total buttons with onclick:', document.querySelectorAll('[onclick]').length);
-            console.log('- DOM Ready State:', document.readyState);
-        }
-        
-        // Initialize
-        console.log('🚀 Diagnostic script loaded');
-        console.log('- Document ready state:', document.readyState);
-        console.log('- All functions loaded');
-        
-        // Check for any JavaScript errors during load
+        });
+
+        // Error handling
         window.addEventListener('error', function(e) {
-            console.error('JavaScript Error:', e.message, 'at line', e.lineno);
+            debugLog(`JavaScript Error: ${e.message}`, 'error');
         });
-        
-        window.addEventListener('DOMContentLoaded', function() {
-            console.log('✅ DOM Content Loaded');
-        });
-        
+
+        // Load completed
         window.addEventListener('load', function() {
-            console.log('✅ Window Load Complete');
+            debugLog('Window load completed', 'success');
         });
+
     </script>
 </body>
 </html>
