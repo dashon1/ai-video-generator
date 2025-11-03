@@ -41,6 +41,14 @@ export function Assets() {
     }
   }
 
+  const formatFileSize = (bytes: number | null): string => {
+    if (!bytes) return 'Unknown'
+    const sizes = ['Bytes', 'KB', 'MB', 'GB']
+    if (bytes === 0) return '0 Bytes'
+    const i = Math.floor(Math.log(bytes) / Math.log(1024))
+    return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i]
+  }
+
   return (
     <div className="p-8 space-y-8">
       {/* Header */}
@@ -136,14 +144,15 @@ export function Assets() {
               <div className="flex flex-col items-center text-center">
                 {/* Icon */}
                 <div className="mb-4 bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
-                  {getIcon(asset.type)}
+                  {getIcon(asset.asset_type)}
                 </div>
 
                 {/* File Info */}
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 truncate w-full">
                   {asset.name}
                 </h3>
-                <p className="text-xs text-gray-500 mb-1">{asset.size}</p>
+                <p className="text-xs text-gray-500 mb-1">{formatFileSize(asset.file_size)}</p>
+                <p className="text-xs text-gray-400">{asset.mime_type}</p>
                 <p className="text-xs text-gray-400">{new Date(asset.created_at).toLocaleDateString()}</p>
               </div>
             </div>
