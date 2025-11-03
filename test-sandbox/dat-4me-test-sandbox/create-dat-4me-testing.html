@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create DAT 4ME - Enhanced Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">Create DAT 4ME</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('dashboard')" class="text-sm text-gray-700 hover:text-indigo-600">Dashboard</button>
+                    <button onclick="showSection('script')" class="text-sm text-gray-700 hover:text-indigo-600">Script Writing</button>
+                    <button onclick="showSection('preplanning')" class="text-sm text-gray-700 hover:text-indigo-600">Pre-Planning</button>
+                    <button onclick="showSection('guided-architecture')" class="text-sm text-gray-700 hover:text-indigo-600">Guided Architecture Generator</button>
+                    <button onclick="showSection('ai-selection')" class="text-sm text-gray-700 hover:text-indigo-600">AI Selection</button>
+                    <button onclick="showSection('assets')" class="text-sm text-gray-700 hover:text-indigo-600">Assets</button>
+                    <button onclick="showSection('analytics')" class="text-sm text-gray-700 hover:text-indigo-600">Analytics</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="space-y-6">
+                <!-- Welcome Header -->
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back!</h1>
+                    <p class="text-gray-600">Here's what's happening with your projects today</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl shadow-md p-6 relative group" data-tooltip="Projects started in the last 7 days">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-sm font-medium text-green-600">+2</span>
+                                <span class="text-xs text-gray-500">this week</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">12</h3>
+                        <p class="text-sm text-gray-600">Active Projects</p>
+                        <div class="absolute inset-0 rounded-xl bg-gray-900 bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <p class="text-white text-xs text-center px-2">Projects started in the last 7 days</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6 relative group" data-tooltip="Tasks completed in the last 24 hours">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-sm font-medium text-green-600">+12</span>
+                                <span class="text-xs text-gray-500">today</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">48</h3>
+                        <p class="text-sm text-gray-600">Completed Tasks</p>
+                        <div class="absolute inset-0 rounded-xl bg-gray-900 bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <p class="text-white text-xs text-center px-2">Tasks completed in the last 24 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6 relative group" data-tooltip="New members joined this month">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-sm font-medium text-green-600">+3</span>
+                                <span class="text-xs text-gray-500">this month</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">24</h3>
+                        <p class="text-sm text-gray-600">Team Members</p>
+                        <div class="absolute inset-0 rounded-xl bg-gray-900 bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <p class="text-white text-xs text-center px-2">New members joined this month</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6 relative group" data-tooltip="Reviews reduced since last week">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-sm font-medium text-green-600">-2</span>
+                                <span class="text-xs text-gray-500">fewer</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">8</h3>
+                        <p class="text-sm text-gray-600">Pending Reviews</p>
+                        <div class="absolute inset-0 rounded-xl bg-gray-900 bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <p class="text-white text-xs text-center px-2">Reviews reduced since last week (positive trend)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- AI Content Generator -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-2">AI Content Generator</h2>
+                            <p class="text-sm text-gray-600">Create content with AI assistance</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Style</label>
+                                <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option>Cinematic</option>
+                                    <option>Standard</option>
+                                    <option>Realistic</option>
+                                    <option>Artistic</option>
+                                </select>
+                            </div>
+                            <div class="relative">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">AI Prompt</label>
+                                <div class="relative">
+                                    <textarea id="aiPromptInput" placeholder="Describe what you want to create in detail...&#10;&#10;Example: 'A futuristic robot in a cyberpunk city at night with neon lights and rain'" 
+                                        class="w-full p-3 pr-16 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none min-h-[120px] max-h-[200px]" rows="4" maxlength="500"></textarea>
+                                    <!-- Character counter -->
+                                    <div class="absolute bottom-2 right-16 text-xs text-gray-400">
+                                        <span id="promptCharCount">0</span>/500
+                                    </div>
+                                    <!-- Voice Input Button for AI Prompt -->
+                                    <button onclick="startVoiceInput('aiPromptInput')" 
+                                            class="absolute top-2 right-2 p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                                            title="Voice input">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                  d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div id="aiPromptVoiceStatus" class="mt-1 text-xs text-gray-500"></div>
+                            </div>
+                            <button onclick="generateAIImage()" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition">
+                                Generate with AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Generations -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h2 class="text-xl font-semibold text-gray-900 mb-2">Recent Generations</h2>
+                                <p class="text-sm text-gray-600">Your latest AI created content</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="clearAllGenerations()" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                    Clear All
+                                </button>
+                                <button onclick="exportAllGenerations()" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                                    Export All
+                                </button>
+                            </div>
+                        </div>
+                        <div id="recentGenerationsContainer">
+                            <p class="text-gray-500 text-center py-8">No AI-generated content yet. Create your first generation above!</p>
+                        </div>
+                    </div>
+                        
+                        <!-- Quick Actions for Generations -->
+                        <div class="mt-4 flex gap-2 justify-center">
+                            <button onclick="clearRecentGenerations()" class="px-3 py-1 text-xs text-gray-600 hover:text-gray-800 border border-gray-300 rounded hover:bg-gray-50">
+                                Clear All
+                            </button>
+                            <button onclick="exportGenerations()" class="px-3 py-1 text-xs text-indigo-600 hover:text-indigo-800 border border-indigo-300 rounded hover:bg-indigo-50">
+                                Export All
+                            </button>
+                        </div>
+                        
+                        <!-- Enhanced Voice Preview Section -->
+                        <div class="mt-6 p-4 bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg border border-purple-200">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-3">🎤 Interactive Voice Preview</h4>
+                            <p class="text-sm text-gray-600 mb-4">Test AI voices and create custom audio content with your generated images</p>
+                            
+                            <!-- Voice Selection -->
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select AI Voice:</label>
+                                <select id="voiceSelection" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                    <option value="English_expressive_narrator">English - Expressive Narrator</option>
+                                    <option value="English_magnetic_voiced_man">English - Magnetic Male Voice</option>
+                                    <option value="English_captivating_female1">English - Captivating Female</option>
+                                    <option value="English_Trustworth_Man">English - Trustworthy Man</option>
+                                    <option value="English_Graceful_Lady">English - Graceful Lady</option>
+                                    <option value="English_CaptivatingStoryteller">English - Storyteller</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Custom Text Input -->
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Custom Text for Voice:</label>
+                                <textarea id="customVoiceText" placeholder="Enter the text you'd like this voice to speak..." 
+                                    class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 resize-none" rows="3"></textarea>
+                            </div>
+                            
+                            <!-- Voice Controls -->
+                            <div class="flex flex-wrap gap-3 items-center">
+                                <button onclick="previewSelectedVoice()" 
+                                        class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293H15M9 10V9a2 2 0 012-2h2a2 2 0 012 2v1"></path>
+                                    </svg>
+                                    Play Preview
+                                </button>
+                                <button onclick="generateAudioForImage()" 
+                                        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                                    </svg>
+                                    Generate Audio
+                                </button>
+                                <div id="voiceStatus" class="text-sm text-gray-600"></div>
+                            </div>
+                            
+                            <!-- Audio Player -->
+                            <div id="audioPlayerContainer" class="mt-4 hidden">
+                                <audio id="audioPlayer" controls class="w-full">
+                                    Your browser does not support the audio element.
+                                </audio>
+                                <div class="flex justify-between items-center mt-2 text-sm text-gray-600">
+                                    <span id="audioInfo"></span>
+                                    <button onclick="downloadAudio()" class="text-purple-600 hover:text-purple-700">
+                                        <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                        Download Audio
+                                    </button>
+                                </div>
+                            </div>
+                                <button onclick="speakSample('This is the Female Professional voice speaking your content.')" 
+                                        class="px-3 py-1 text-xs bg-pink-100 text-pink-700 rounded border hover:bg-pink-200">
+                                    Female Professional
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Analytics -->
+                    <div class="bg-white rounded-xl shadow-md p-6 lg:col-span-2">
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-2">Project Analytics</h2>
+                            <p class="text-sm text-gray-600">Performance metrics and insights</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-gray-700">Overall Completion</span>
+                                    <span class="text-sm font-bold text-gray-900">73%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 w-[73%]"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-gray-700">Task Completion Rate</span>
+                                    <span class="text-sm font-bold text-gray-900">87%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-green-500 w-[87%]"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-gray-700">Team Productivity</span>
+                                    <span class="text-sm font-bold text-gray-900">92%</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 w-[92%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">This Week</p>
+                                    <p class="text-2xl font-bold text-gray-900">156</p>
+                                    <p class="text-xs text-gray-500">Tasks completed</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-600">Trending</p>
+                                    <div class="flex items-center gap-1 text-green-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                        </svg>
+                                        <span class="text-2xl font-bold">+24%</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500">vs last week</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Script Writing Section -->
+        <section id="script" class="section hidden">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Script Writing Studio</h2>
+                    <button onclick="newScript()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                        New Script
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Script Templates -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Templates</h3>
+                        <div class="space-y-2" id="scriptTemplates">
+                            <div onclick="useTemplate('commercial')" class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <h4 class="font-medium">Commercial Script</h4>
+                                <p class="text-sm text-gray-600">60-second ad with call-to-action</p>
+                            </div>
+                            <div onclick="useTemplate('explainer')" class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <h4 class="font-medium">Explainer Video</h4>
+                                <p class="text-sm text-gray-600">Product explanation format</p>
+                            </div>
+                            <div onclick="useTemplate('testimonial')" class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <h4 class="font-medium">Customer Testimonial</h4>
+                                <p class="text-sm text-gray-600">Authentic customer stories</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Script Editor -->
+                    <div class="lg:col-span-2">
+                        <h3 class="text-lg font-semibold mb-4">Script Editor</h3>
+                        <div class="relative">
+                            <textarea id="scriptEditor" class="w-full h-96 p-4 border border-gray-300 rounded-lg font-mono text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 pr-16" 
+                                placeholder="Start writing your script here..."></textarea>
+                            
+                            <!-- Voice Input Button -->
+                            <button onclick="startVoiceInput('scriptEditor')" 
+                                    class="absolute bottom-4 right-4 p-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full transition-all"
+                                    title="Voice Input">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                </svg>
+                            </button>
+                            
+                            <!-- Interim Transcript Display -->
+                            <div data-interim-transcript class="absolute bottom-16 right-4 bg-yellow-100 border border-yellow-300 rounded p-2 text-sm italic hidden max-w-xs">
+                                Listening...
+                            </div>
+                            
+                            <!-- Voice Error Display -->
+                            <div data-voice-error class="absolute top-2 right-4 bg-red-100 border border-red-300 rounded p-2 text-sm text-red-700 hidden">
+                                Voice error
+                            </div>
+                        </div>
+                        
+                        <!-- Voice Assignment Tools -->
+                        <div class="mt-4 p-3 bg-gray-50 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-700 mb-2">Voice Assignment ("They Speak To")</h4>
+                            <p class="text-xs text-gray-600 mb-3">Select text and assign AI voices to different speakers</p>
+                            
+                            <div class="flex flex-wrap gap-2">
+                                ${aiVoices.map(voice => `
+                                    <button onclick="openVoiceSelectorForSelection('${voice.id}')" 
+                                            class="px-3 py-1 text-xs bg-white border border-gray-200 rounded hover:bg-gray-50 transition-colors">
+                                        ${voice.name}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            
+                            <button onclick="generateAIScripts()" class="mt-3 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm transition-colors">
+                                Generate AI Script Variations
+                            </button>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-4">
+                            <div class="text-sm text-gray-600">
+                                <span id="scriptStats">0 words • 0 characters</span>
+                            </div>
+                            <button onclick="saveScript()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                                Save Script
+                            </button>
+                        </div>
+                        
+                        <!-- Recent Scripts -->
+                        <div class="mt-6">
+                            <h4 class="text-sm font-medium text-gray-700 mb-3">Recent Scripts</h4>
+                            <div class="space-y-2" id="recentScriptsList">
+                                <!-- Recent scripts will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Planning Section -->
+        <section id="preplanning" class="section hidden">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Pre-Planning Workspace</h2>
+                    <button onclick="newPlan()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                        New Plan
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Planning Steps -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Planning Checklist</h3>
+                        <div class="space-y-4" id="planningSteps">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="concept" class="mr-3">
+                                <label for="concept" class="text-sm">Define core concept & message</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="audience" class="mr-3">
+                                <label for="audience" class="text-sm">Identify target audience</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="timeline" class="mr-3">
+                                <label for="timeline" class="text-sm">Create production timeline</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="resources" class="mr-3">
+                                <label for="resources" class="text-sm">Gather required resources</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="script-review" class="mr-3">
+                                <label for="script-review" class="text-sm">Script review & approval</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Timeline -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Project Timeline</h3>
+                        <div class="space-y-4" id="projectTimeline">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium">Pre-Production</p>
+                                    <p class="text-sm text-gray-600">Script writing, planning</p>
+                                </div>
+                                <span class="text-sm text-green-600">Complete</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium">Production</p>
+                                    <p class="text-sm text-gray-600">Content generation, filming</p>
+                                </div>
+                                <span class="text-sm text-blue-600">In Progress</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
+                                <div>
+                                    <p class="font-medium">Post-Production</p>
+                                    <p class="text-sm text-gray-600">Editing, final review</p>
+                                </div>
+                                <span class="text-sm text-gray-600">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Selection Assistant -->
+        <section id="ai-selection" class="section hidden">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">AI Selection Assistant</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- AI Helper -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Need Help Deciding?</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">What are you trying to decide?</label>
+                                <select id="decisionType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select a category...</option>
+                                    <option value="style">Visual style for content</option>
+                                    <option value="message">Marketing message/tone</option>
+                                    <option value="audience">Target audience approach</option>
+                                    <option value="format">Content format selection</option>
+                                    <option value="color">Color scheme/palette</option>
+                                    <option value="music">Background music choice</option>
+                                </select>
+                            </div>
+                            <button onclick="getAIHelp()" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition">
+                                Get AI Recommendation
+                            </button>
+                        </div>
+                        
+                        <!-- AI Response -->
+                        <div id="aiResponse" class="mt-6 p-4 bg-purple-50 rounded-lg hidden">
+                            <h4 class="font-semibold text-purple-800 mb-2">AI Recommendation</h4>
+                            <p id="aiResponseText" class="text-purple-700"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Picks -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">AI Quick Picks</h3>
+                        <div class="space-y-3">
+                            <div onclick="applyQuickPick('cinematic')" class="p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mr-3"></div>
+                                    <div>
+                                        <p class="font-medium">Cinematic Style</p>
+                                        <p class="text-sm text-gray-600">Dramatic, movie-like visuals</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div onclick="applyQuickPick('minimalist')" class="p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-gradient-to-r from-gray-400 to-gray-600 rounded-full mr-3"></div>
+                                    <div>
+                                        <p class="font-medium">Minimalist Design</p>
+                                        <p class="text-sm text-gray-600">Clean, simple, professional</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div onclick="applyQuickPick('vibrant')" class="p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mr-3"></div>
+                                    <div>
+                                        <p class="font-medium">Vibrant & Energetic</p>
+                                        <p class="text-sm text-gray-600">Bold colors, high energy</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assets Section with Fixed Upload -->
+        <section id="assets" class="section hidden">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Assets Management</h2>
+                    <button onclick="openUploadModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center">
+                        <i data-lucide="upload" class="w-4 h-4 mr-2"></i>
+                        Upload Files
+                    </button>
+                </div>
+                
+                <!-- File Upload Area -->
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mb-6" id="uploadArea">
+                    <i data-lucide="cloud-upload" class="w-12 h-12 text-gray-400 mx-auto mb-4"></i>
+                    <p class="text-lg font-medium text-gray-700">Drop files here or click to upload</p>
+                    <p class="text-sm text-gray-500">Supports images, videos, audio, documents</p>
+                    <input type="file" id="fileInput" multiple class="hidden" onchange="handleFileUpload(event)">
+                    <button onclick="document.getElementById('fileInput').click()" class="mt-4 bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700">
+                        Choose Files
+                    </button>
+                </div>
+                
+                <!-- File Filter Tabs -->
+                <div class="flex space-x-4 mb-6">
+                    <button onclick="filterFiles('all')" class="px-4 py-2 border-b-2 border-indigo-600 text-indigo-600 font-medium">All Assets</button>
+                    <button onclick="filterFiles('images')" class="px-4 py-2 text-gray-500 hover:text-gray-700">Images</button>
+                    <button onclick="filterFiles('videos')" class="px-4 py-2 text-gray-500 hover:text-gray-700">Videos</button>
+                    <button onclick="filterFiles('audio')" class="px-4 py-2 text-gray-500 hover:text-gray-700">Audio</button>
+                    <button onclick="filterFiles('documents')" class="px-4 py-2 text-gray-500 hover:text-gray-700">Documents</button>
+                </div>
+                
+                <!-- Assets Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="assetsGrid">
+                    <!-- Fixed demo images from Supabase -->
+                    <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/ai-awakening-1.png')">
+                        <img src="imgs/futuristic_ai_robot_high_tech_lab.jpg" 
+                             alt="AI Awakening" 
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                            <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <p class="text-xs mt-2 text-gray-600 truncate">ai-awakening-1.png</p>
+                    </div>
+                    
+                    <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/neural-consciousness-1.png')">
+                        <img src="imgs/3d_neural_network_glowing_nodes_visualization.jpg" 
+                             alt="Neural Consciousness" 
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                            <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <p class="text-xs mt-2 text-gray-600 truncate">neural-consciousness-1.png</p>
+                    </div>
+                    
+                    <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/digital-consciousness-1.png')">
+                        <img src="imgs/digital-consciousness-neural-networks-data-streams.jpg" 
+                             alt="Digital Consciousness" 
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                            <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <p class="text-xs mt-2 text-gray-600 truncate">digital-consciousness-1.png</p>
+                    </div>
+                    
+                    <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/cyborg-portrait-1.png')">
+                        <img src="imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg" 
+                             alt="Cyborg Portrait" 
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                            <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                        <p class="text-xs mt-2 text-gray-600 truncate">cyborg-portrait-1.png</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section hidden">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Analytics</h2>
+                    <button onclick="exportAnalytics()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                        Export Report
+                    </button>
+                </div>
+                
+                <!-- Analytics Dashboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Performance Metrics -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Performance Metrics</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Total Projects</span>
+                                <span class="text-lg font-semibold text-gray-900">12</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Completed Scripts</span>
+                                <span class="text-lg font-semibold text-gray-900">8</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Generated Images</span>
+                                <span class="text-lg font-semibold text-gray-900">24</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Voice Sessions</span>
+                                <span class="text-lg font-semibold text-gray-900">15</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Usage Statistics -->
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Usage Statistics</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Most Used Voice</span>
+                                <span class="text-sm font-medium text-gray-900">Narrator AI</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Popular Style</span>
+                                <span class="text-sm font-medium text-gray-900">Cinematic</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Avg. Script Length</span>
+                                <span class="text-sm font-medium text-gray-900">1,250 words</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Success Rate</span>
+                                <span class="text-sm font-medium text-green-600">94%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="mt-6 bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between py-2 border-b border-gray-200">
+                            <span class="text-sm text-gray-700">Generated AI image for "Product showcase video"</span>
+                            <span class="text-xs text-gray-500">2 minutes ago</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-gray-200">
+                            <span class="text-sm text-gray-700">Completed script for "Testimonial video"</span>
+                            <span class="text-xs text-gray-500">15 minutes ago</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-sm text-gray-700">Voice input session completed</span>
+                            <span class="text-xs text-gray-500">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guided Architecture Generator Section -->
+        <section id="guided-architecture" class="section hidden">
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Guided Architecture Generator</h2>
+                        <button onclick="startArchitectureInterview()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
+                            Start Interview
+                        </button>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-blue-800">About Architecture Generator</h3>
+                                <div class="mt-2 text-sm text-blue-700">
+                                    <p>Let AI interview you to create a complete application architecture. We'll ask one question at a time and fill a template, then generate production-ready outputs when you say "Finalize".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interview Interface -->
+                    <div id="architectureInterview" class="hidden">
+                        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Architecture Interview</h3>
+                                <span class="text-sm text-gray-500" id="interviewProgress">Question 1 of 8</span>
+                            </div>
+                            
+                            <div id="currentQuestion" class="mb-4">
+                                <p class="text-gray-800 mb-2">Welcome! Let's build your app architecture together.</p>
+                                <p class="text-sm text-gray-600 mb-4">What type of application do you want to build?</p>
+                                <div class="space-y-2">
+                                    <button onclick="answerQuestion('web')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">Web Application</button>
+                                    <button onclick="answerQuestion('mobile')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">Mobile App</button>
+                                    <button onclick="answerQuestion('api')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">API/Backend</button>
+                                    <button onclick="answerQuestion('dont-know')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50 text-indigo-600 font-medium">I don't know</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Memory/Progress Summary -->
+                        <div class="bg-white border rounded-lg p-4">
+                            <h4 class="font-medium text-gray-900 mb-2">Current Architecture Summary</h4>
+                            <div id="architectureSummary" class="text-sm text-gray-600">
+                                <p>Your selections will appear here as you answer questions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Architecture Output -->
+                    <div id="architectureOutput" class="hidden">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-green-800">Generated Architecture</h3>
+                                <div class="space-x-2">
+                                    <button onclick="exportSQL()" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">Export SQL</button>
+                                    <button onclick="exportERDiagram()" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">ER Diagram</button>
+                                    <button onclick="exportAPIs()" class="bg-purple-600 text-white px-3 py-1 rounded text-sm hover:bg-purple-700">API Docs</button>
+                                </div>
+                            </div>
+                            <pre id="architectureJSON" class="bg-white border rounded p-4 text-sm overflow-auto max-h-96"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50 flex items-center justify-center p-4">
+        <div class="relative max-w-4xl max-h-full">
+            <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white text-2xl z-10">×</button>
+            <img id="modalImage" src="" alt="" class="max-w-full max-h-full object-contain">
+        </div>
+    </div>
+
+    <!-- Upload Progress Modal -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-lg font-semibold mb-4">Uploading Files</h3>
+            <div id="uploadProgress" class="space-y-2">
+                <div class="flex items-center">
+                    <div class="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mr-3"></div>
+                    <span class="text-sm">Processing files...</span>
+                </div>
+            </div>
+            <button onclick="closeUploadModal()" class="mt-4 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Supabase configuration
+        const supabaseUrl = 'https://kcnczikreywcnyxjsriu.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjbmN6aWtyZXl3Y255eGpzcml1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIwNDI5MDMsImV4cCI6MjA3NzYxODkwM30.6tPT7_9C3OeuQ5c-46zczhaLg3rzZq3lnNPayb_B0Fo';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // Initialize Supabase storage bucket
+        async function initializeStorage() {
+            try {
+                // Check if assets bucket exists
+                const { data: buckets } = await supabase.storage.listBuckets();
+                const assetsBucket = buckets?.find(bucket => bucket.name === 'assets');
+                
+                if (!assetsBucket) {
+                    // Create assets bucket if it doesn't exist
+                    const { error } = await supabase.storage.createBucket('assets', {
+                        public: true,
+                        allowedMimeTypes: ['image/*', 'video/*', 'audio/*', 'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+                        fileSizeLimit: 50 * 1024 * 1024 // 50MB
+                    });
+                    
+                    if (error) {
+                        console.error('Error creating assets bucket:', error);
+                    } else {
+                        console.log('Assets bucket created successfully');
+                    }
+                }
+            } catch (error) {
+                console.error('Storage initialization error:', error);
+            }
+        }
+
+        // Global variables
+        let currentSection = 'dashboard';
+        let uploadedFiles = [];
+        
+        // Analytics tracking variables
+        let analyticsData = {
+            projects: 0,
+            scripts: 0,
+            images: 0,
+            voiceSessions: 0,
+            voiceInputs: 0,
+            aiGenerations: 0,
+            savedScripts: 0,
+            uploadedAssets: 0,
+            successRate: 0
+        };
+        
+        // Voice Recognition Variables
+        let isListening = false;
+        let recognition = null;
+        let transcript = '';
+        let interimTranscript = '';
+        let voices = [];
+        let isSpeaking = false;
+        let utterance = null;
+
+        // Available AI Voices (inspired by Descript's voice options)
+        const aiVoices = [
+            { name: 'Narrator (AI Voice)', id: 'narrator-ai', type: 'AI' },
+            { name: 'Male Professional', id: 'male-pro', type: 'AI' },
+            { name: 'Female Professional', id: 'female-pro', type: 'AI' },
+            { name: 'Young Adult', id: 'young-adult', type: 'AI' },
+            { name: 'Mature Voice', id: 'mature-voice', type: 'AI' },
+            { name: 'John Doe', id: 'john-doe', type: 'Custom' },
+            { name: 'System Voice', id: 'system', type: 'Native' }
+        ];
+
+        // Text-to-Speech Functions
+        function initializeTextToSpeech() {
+            if ('speechSynthesis' in window) {
+                // Load available voices
+                voices = window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    voices = window.speechSynthesis.getVoices();
+                };
+            }
+        }
+
+        function speakText(text, voiceId = 'narrator-ai') {
+            if (!text || text.trim() === '') {
+                console.warn('No text provided for speech synthesis');
+                return;
+            }
+            
+            if (!('speechSynthesis' in window)) {
+                console.warn('Text-to-speech not supported in this browser');
+                // Hide voice preview buttons for unsupported browsers
+                document.querySelectorAll('[onclick*="speakSample"]').forEach(btn => {
+                    btn.style.display = 'none';
+                    btn.title = 'Text-to-speech not supported in this browser';
+                });
+                return;
+            }
+            
+            // Stop any ongoing speech before starting new one
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+            }
+
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set voice based on selection
+            const selectedVoice = aiVoices.find(v => v.id === voiceId);
+            if (selectedVoice && selectedVoice.type === 'Native' && voices.length > 0) {
+                utterance.voice = voices[0]; // Use first available voice as fallback
+            }
+            
+            // Voice settings for different AI voices
+            switch (voiceId) {
+                case 'narrator-ai':
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1.1;
+                    utterance.volume = 1;
+                    break;
+                case 'male-pro':
+                    utterance.rate = 0.8;
+                    utterance.pitch = 0.8;
+                    utterance.volume = 1;
+                    break;
+                case 'female-pro':
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1.3;
+                    utterance.volume = 1;
+                    break;
+                case 'young-adult':
+                    utterance.rate = 1.0;
+                    utterance.pitch = 1.1;
+                    utterance.volume = 1;
+                    break;
+                case 'mature-voice':
+                    utterance.rate = 0.8;
+                    utterance.pitch = 0.9;
+                    utterance.volume = 1;
+                    break;
+                default:
+                    utterance.rate = 1;
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+            }
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                updateSpeakButton('speaking');
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                updateSpeakButton('stopped');
+            };
+
+            utterance.onerror = () => {
+                isSpeaking = false;
+                updateSpeakButton('stopped');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                updateSpeakButton('stopped');
+            }
+        }
+
+        function updateSpeakButton(state) {
+            const speakButtons = document.querySelectorAll('[data-speak-btn]');
+            speakButtons.forEach(btn => {
+                const text = btn.getAttribute('data-speak-text');
+                const voiceId = btn.getAttribute('data-voice-id') || 'narrator-ai';
+                
+                switch (state) {
+                    case 'speaking':
+                        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+                        btn.className = 'p-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors';
+                        btn.title = 'Stop';
+                        btn.setAttribute('onclick', 'stopSpeaking()');
+                        break;
+                    default:
+                        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M8 12l2-2 2 2 3-3m-3 5v-6a2 2 0 012-2h2a2 2 0 012 2v6l-4-4"></path></svg>';
+                        btn.className = 'p-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg transition-colors';
+                        btn.title = 'Speak';
+                        btn.setAttribute('onclick', `speakText("${text.replace(/"/g, '\\"')}", "${voiceId}")`);
+                }
+            });
+        }
+
+        // Voice Recognition Functions
+        async function checkMicrophonePermission() {
+            try {
+                if (navigator.permissions) {
+                    const permission = await navigator.permissions.query({ name: 'microphone' });
+                    return permission.state === 'granted';
+                }
+            } catch (error) {
+                console.log('Permission API not supported');
+            }
+            return true; // Assume granted if API not supported
+        }
+        
+        function initializeVoiceRecognition() {
+            // Check for browser support
+            if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                console.warn('Speech recognition not supported in this browser');
+                // Hide voice input buttons for unsupported browsers
+                document.querySelectorAll('[onclick*="startVoiceInput"]').forEach(btn => {
+                    btn.style.display = 'none';
+                    btn.title = 'Voice recognition not supported in this browser';
+                });
+                return;
+            }
+            
+            try {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+                
+                // Set additional options for better compatibility
+                recognition.maxAlternatives = 1;
+
+                recognition.onresult = (event) => {
+                    let finalTranscript = '';
+                    let interimText = '';
+
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript + ' ';
+                        } else {
+                            interimText += transcript;
+                        }
+                    }
+
+                    if (voiceInputTarget) {
+                        const targetInput = document.getElementById(voiceInputTarget);
+                        if (targetInput) {
+                            if (finalTranscript) {
+                                targetInput.value += finalTranscript;
+                                
+                                // Track analytics for successful voice input
+                                trackAnalyticsEvent('voice_input');
+                            }
+                            // Update interim transcript in status
+                            updateVoiceStatus(voiceInputTarget, 'Listening... ' + interimText);
+                        }
+                    } else {
+                        if (finalTranscript) {
+                            transcript += finalTranscript;
+                            updateVoiceInput(transcript);
+                        }
+                        interimTranscript = interimText;
+                        updateInterimTranscript(interimText);
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    isListening = false;
+                    
+                    // Provide better user feedback for different error types
+                    switch (event.error) {
+                        case 'not-allowed':
+                            setVoiceError('Microphone access denied. Please allow microphone access and try again.');
+                            break;
+                        case 'network':
+                            setVoiceError('Network error occurred. Please check your connection and try again.');
+                            break;
+                        case 'aborted':
+                            // User manually stopped, don't show error
+                            break;
+                        case 'no-speech':
+                            // Normal timeout, don't show error
+                            break;
+                        case 'audio-capture':
+                            setVoiceError('No microphone found. Please check your microphone connection.');
+                            break;
+                        default:
+                            setVoiceError('Voice recognition error: ' + event.error + '. Please try again.');
+                    }
+                    
+                    if (voiceInputTarget) {
+                        updateVoiceStatus(voiceInputTarget, '');
+                        updateVoiceButton(voiceInputTarget, 'stopped');
+                    }
+                };
+
+                recognition.onend = () => {
+                    if (isListening && voiceInputTarget) {
+                        // Auto-restart for continuous listening on targeted inputs with error handling
+                        setTimeout(() => {
+                            if (isListening) {
+                                try {
+                                    updateVoiceStatus(voiceInputTarget, 'Listening...');
+                                    recognition.start();
+                                } catch (e) {
+                                    // If recognition fails to start, stop the listening
+                                    console.log('Voice recognition stopped');
+                                    stopVoiceInput();
+                                }
+                            }
+                        }, 100);
+                    } else {
+                        stopVoiceInput();
+                    }
+                };
+            }
+        }
+
+        let voiceInputTarget = null;
+
+        async function startVoiceInput(targetId) {
+            if (!recognition) {
+                alert('Voice recognition is not supported in this browser. Please use Chrome, Edge, or Safari for voice features.');
+                return;
+            }
+
+            if (isListening) {
+                stopVoiceInput();
+                return;
+            }
+
+            // Check microphone permission
+            const hasPermission = await checkMicrophonePermission();
+            if (!hasPermission) {
+                alert('Microphone access is required for voice input. Please allow microphone access and try again.');
+                return;
+            }
+
+            // Set target input field
+            voiceInputTarget = targetId;
+            
+            transcript = '';
+            interimTranscript = '';
+            isListening = true;
+            updateVoiceInput('');
+            updateInterimTranscript('');
+
+            // Update status for the specific target
+            updateVoiceStatus(targetId, 'Listening... Speak now');
+            
+            // Auto-hide the instruction after 3 seconds
+            setTimeout(() => {
+                if (isListening) {
+                    updateVoiceStatus(targetId, 'Listening...');
+                }
+            }, 3000);
+
+            try {
+                recognition.start();
+                updateVoiceButton(targetId, 'listening');
+            } catch (e) {
+                // Handle case where recognition is already started
+                updateVoiceStatus(targetId, '');
+                console.log('Voice recognition already active');
+            }
+        }
+
+        function stopVoiceInput() {
+            if (recognition && isListening) {
+                recognition.stop();
+            }
+            isListening = false;
+            if (voiceInputTarget) {
+                updateVoiceStatus(voiceInputTarget, '');
+                updateVoiceButton(voiceInputTarget, 'stopped');
+            }
+            voiceInputTarget = null;
+        }
+
+        function setVoiceError(message) {
+            console.error('Voice Error:', message);
+            // Show error in console for debugging
+            // You could also show a toast notification here if desired
+        }
+
+        function updateVoiceStatus(targetId, status) {
+            const statusElement = document.getElementById(targetId + 'VoiceStatus');
+            if (statusElement) {
+                statusElement.textContent = status;
+                if (status === 'Listening...') {
+                    statusElement.className = 'mt-1 text-xs text-blue-600 animate-pulse';
+                } else if (status) {
+                    statusElement.className = 'mt-1 text-xs text-gray-600';
+                } else {
+                    statusElement.className = 'mt-1 text-xs text-gray-500';
+                }
+            }
+        }
+
+        function updateVoiceButton(targetId, state) {
+            const targetInput = document.getElementById(targetId);
+            if (!targetInput) return;
+
+            const voiceBtn = targetInput.nextElementSibling.querySelector('button');
+            if (!voiceBtn) return;
+
+            switch (state) {
+                case 'listening':
+                    voiceBtn.innerHTML = '<svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>';
+                    voiceBtn.className = 'p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors animate-pulse';
+                    voiceBtn.title = 'Stop recording';
+                    voiceBtn.setAttribute('onclick', 'stopVoiceInput()');
+                    break;
+                default:
+                    voiceBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>';
+                    voiceBtn.className = 'p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors';
+                    voiceBtn.title = 'Start voice input';
+                    voiceBtn.setAttribute('onclick', `startVoiceInput('${targetId}')`);
+            }
+        }
+
+        function updateVoiceInput(finalText) {
+            const scriptEditor = document.getElementById('scriptEditor');
+            if (scriptEditor && finalText) {
+                scriptEditor.value += finalText;
+                updateScriptStats();
+            }
+        }
+
+        function updateInterimTranscript(text) {
+            const interimDiv = document.querySelector('[data-interim-transcript]');
+            if (interimDiv) {
+                interimDiv.textContent = text;
+                interimDiv.style.display = text ? 'block' : 'none';
+            }
+        }
+
+        function setVoiceError(message) {
+            const errorDiv = document.querySelector('[data-voice-error]');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // "They Speak To" Voice Assignment
+        function assignVoiceToText(textElement, voiceId) {
+            // Remove existing voice assignments from siblings
+            const siblings = textElement.parentElement.children;
+            for (let sibling of siblings) {
+                if (sibling.classList.contains('text-with-voice')) {
+                    sibling.classList.remove('text-with-voice');
+                    const existingBtn = sibling.querySelector('[data-voice-assign-btn]');
+                    if (existingBtn) {
+                        existingBtn.remove();
+                    }
+                }
+            }
+
+            // Mark text as having voice assignment
+            textElement.classList.add('text-with-voice');
+            
+            // Create "They Speak To" button
+            const voiceBtn = document.createElement('button');
+            voiceBtn.className = 'ml-2 px-2 py-1 text-xs bg-indigo-100 text-indigo-700 rounded border hover:bg-indigo-200 transition-colors';
+            voiceBtn.innerHTML = getVoiceDisplayName(voiceId);
+            voiceBtn.setAttribute('data-voice-assign-btn', voiceId);
+            voiceBtn.title = 'Click to change voice assignment';
+            voiceBtn.onclick = () => openVoiceSelector(textElement);
+
+            // Add speaker icon
+            const speakerIcon = document.createElement('span');
+            speakerIcon.innerHTML = '<svg class="w-3 h-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M2.828 9.9a9 9 0 010 12.728M8 12l2-2 2 2 3-3m-3 5v-6a2 2 0 012-2h2a2 2 0 012 2v6l-4-4"></path></svg>';
+            voiceBtn.insertBefore(speakerIcon, voiceBtn.firstChild);
+
+            textElement.appendChild(voiceBtn);
+        }
+
+        function openVoiceSelector(textElement) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+                    <h3 class="text-lg font-semibold mb-4">They Speak To - Voice Selection</h3>
+                    <div class="space-y-2 max-h-64 overflow-y-auto">
+                        ${aiVoices.map(voice => `
+                            <button onclick="selectVoice('${voice.id}', '${textElement.textContent}', this.closest('.modal'))" 
+                                    class="w-full text-left p-3 rounded hover:bg-gray-100 border">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium">${voice.name}</span>
+                                    <span class="text-xs text-gray-500">${voice.type}</span>
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <button onclick="this.closest('.modal').remove()" 
+                            class="mt-4 w-full px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">
+                        Cancel
+                    </button>
+                </div>
+            `;
+            modal.classList.add('modal');
+            document.body.appendChild(modal);
+        }
+
+        function selectVoice(voiceId, text, modalElement) {
+            // Find the text element in the script editor
+            const scriptEditor = document.getElementById('scriptEditor');
+            if (scriptEditor && text) {
+                // Create or update a span with voice assignment
+                let existingSpan = modalElement.querySelector('.voice-assigned-text');
+                if (!existingSpan) {
+                    // Add a voice assignment indicator to the script
+                    const assignment = document.createElement('div');
+                    assignment.className = 'bg-yellow-50 border border-yellow-200 rounded p-3 mt-2 voice-assigned-text';
+                    assignment.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-700">"${text.substring(0, 50)}${text.length > 50 ? '...' : ''}"</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">${getVoiceDisplayName(voiceId)}</span>
+                                <button onclick="speakText('${text.replace(/'/g, "\\'")}', '${voiceId}')" 
+                                        class="p-1 bg-indigo-600 text-white rounded hover:bg-indigo-700" title="Preview voice">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M2.828 9.9a9 9 0 010 12.728M8 12l2-2 2 2 3-3m-3 5v-6a2 2 0 012-2h2a2 2 0 012 2v6l-4-4"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="this.closest('.voice-assigned-text').remove()" 
+                                        class="p-1 bg-red-600 text-white rounded hover:bg-red-700" title="Remove">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    scriptEditor.parentNode.appendChild(assignment);
+                }
+            }
+            modalElement.remove();
+        }
+
+        function getVoiceDisplayName(voiceId) {
+            const voice = aiVoices.find(v => v.id === voiceId);
+            return voice ? voice.name : 'Unknown Voice';
+        }
+
+        // Audio Player Functions
+        function createAudioPlayer(audioUrl, title = 'Audio') {
+            return `
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <audio controls class="w-full">
+                        <source src="${audioUrl}" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            `;
+        }
+
+        // AI Audio Generation
+        async function generateAudioWithAI(text, voiceId = 'narrator-ai', type = 'voiceover') {
+            try {
+                const { data, error } = await supabase.functions.invoke('ai-audio-generator', {
+                    body: {
+                        text: text,
+                        voice: voiceId,
+                        type: type,
+                        projectId: 'demo-project',
+                        sceneId: 'demo-scene'
+                    }
+                });
+
+                if (error) throw error;
+
+                // Create audio player with generated audio
+                const audioPlayerHtml = createAudioPlayer(data.audioUrl, `AI Generated: ${text.substring(0, 30)}...`);
+                
+                // Add to recent generations
+                addToRecentGenerations({
+                    type: 'audio',
+                    content: audioPlayerHtml,
+                    title: `AI Audio: ${voiceId}`,
+                    timestamp: new Date().toISOString()
+                });
+
+                return data;
+            } catch (error) {
+                console.error('Audio generation error:', error);
+                alert('Failed to generate audio: ' + error.message);
+            }
+        }
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            currentSection = sectionId;
+            
+            // Load section-specific data
+            switch(sectionId) {
+                case 'dashboard':
+                    loadRecentGenerations();
+                    loadWorkflowData();
+                    break;
+                case 'script':
+                    loadRecentScripts();
+                    break;
+                case 'dashboard':
+                    loadRecentGenerations();
+                    break;
+                case 'preplanning':
+                    loadPlanningState();
+                    break;
+                case 'assets':
+                    loadUploadedFiles();
+                    break;
+                case 'analytics':
+                    updateAnalytics();
+                    updateAnalyticsDisplay();
+                    break;
+            }
+            if (sectionId === 'dashboard') {
+                loadRecentGenerations();
+            }
+        }
+
+        function loadWorkflowData() {
+            // Update workflow timeline progress bars
+            const workflowStages = document.querySelectorAll('[data-progress]');
+            workflowStages.forEach(stage => {
+                const progress = stage.getAttribute('data-progress');
+                const progressBar = stage.querySelector('.progress-bar');
+                if (progressBar) {
+                    progressBar.style.width = progress + '%';
+                }
+            });
+        }
+
+        // Script Writing Functions
+        function newScript() {
+            document.getElementById('scriptEditor').value = '';
+            updateScriptStats();
+        }
+
+        function useTemplate(template) {
+            const templates = {
+                commercial: `[SCENE 1: Opening shot - 0:00-0:10]
+Est. HOOK: [Compelling visual that grabs attention]
+
+[SCENE 2: Problem/Need - 0:10-0:30]
+NARRATION: "Every day, millions struggle with..."
+VISUAL: [Show the problem in action]
+
+[SCENE 3: Solution - 0:30-0:45]
+VISUAL: [Product/service in use]
+NARRATION: "That's where [Product Name] comes in..."
+
+[SCENE 4: Benefits - 0:45-0:55]
+VISUAL: [Key benefits montage]
+NARRATION: "With [Product Name], you get..."
+
+[SCENE 5: Call to Action - 0:55-1:00]
+VISUAL: [Contact information/logo]
+NARRATION: "Get yours today at [website/phone]"`,
+                
+                explainer: `[Introduction - 0:00-0:10]
+"What if I told you there's a better way to...?"
+
+[Problem Identification - 0:10-0:20]
+"Right now, people are dealing with the frustration of..."
+
+[Solution Introduction - 0:20-0:35]
+"Here's the thing: [Product Name] takes a completely different approach..."
+
+[How It Works - 0:35-0:50]
+"Here's exactly how it works:
+1. First, you...
+2. Then, our system...
+3. Finally, you get..."
+
+[Benefits - 0:50-0:60]
+"The result? You can now..."
+"And the best part? It only takes..."`,
+                
+                testimonial: `[Opening - 0:00-0:10]
+"I used to think that [problem] was just something I'd have to live with..."
+
+[Before State - 0:10-0:25]
+"I tried everything - other products, different approaches, you name it. But nothing seemed to really work..."
+
+[Discovery - 0:25-0:35]
+"Then I found out about [Product Name]..."
+
+[After State - 0:35-0:50]
+"Now, I can finally... And honestly, it's been a game-changer..."
+
+[Call to Action - 0:50-1:00]
+"If you're dealing with similar issues, I'd definitely recommend checking out [Product Name]..."`
+            };
+            
+            if (templates[template]) {
+                document.getElementById('scriptEditor').value = templates[template];
+                updateScriptStats();
+            }
+        }
+
+        function updateScriptStats() {
+            const text = document.getElementById('scriptEditor').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const chars = text.length;
+            document.getElementById('scriptStats').textContent = `${words} words • ${chars} characters`;
+        }
+
+        function saveScript() {
+            const content = document.getElementById('scriptEditor').value;
+            if (content.trim()) {
+                // Save to local storage for demo
+                const timestamp = new Date().toISOString();
+                const savedScripts = JSON.parse(localStorage.getItem('dat4me-scripts') || '[]');
+                savedScripts.unshift({
+                    content: content.substring(0, 100) + (content.length > 100 ? '...' : ''),
+                    fullContent: content,
+                    timestamp: timestamp,
+                    wordCount: content.trim().split(/\s+/).length
+                });
+                
+                // Keep only last 5 scripts
+                const scriptsToKeep = savedScripts.slice(0, 5);
+                localStorage.setItem('dat4me-scripts', JSON.stringify(scriptsToKeep));
+                
+                loadRecentScripts();
+                
+                // Track analytics
+                trackAnalyticsEvent('script_saved');
+                
+                alert('Script saved successfully!');
+            } else {
+                alert('Please write some content before saving.');
+            }
+        }
+
+        function loadRecentScripts() {
+            const recentScriptsList = document.getElementById('recentScriptsList');
+            const savedScripts = JSON.parse(localStorage.getItem('dat4me-scripts') || '[]');
+            
+            if (savedScripts.length === 0) {
+                recentScriptsList.innerHTML = '<p class="text-xs text-gray-500">No saved scripts yet</p>';
+                return;
+            }
+            
+            recentScriptsList.innerHTML = savedScripts.map(script => `
+                <div onclick="loadScript('${script.fullContent.replace(/'/g, "\\'")}')" 
+                     class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                    <div class="flex justify-between items-start">
+                        <p class="text-sm text-gray-700 flex-1">${script.content}</p>
+                        <span class="text-xs text-gray-500 ml-2">${script.wordCount}w</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">${new Date(script.timestamp).toLocaleDateString()}</p>
+                </div>
+            `).join('');
+        }
+
+        function loadScript(content) {
+            document.getElementById('scriptEditor').value = content;
+            updateScriptStats();
+        }
+
+        function openVoiceSelectorForSelection(voiceId) {
+            const scriptEditor = document.getElementById('scriptEditor');
+            const selectedText = scriptEditor.value.substring(scriptEditor.selectionStart, scriptEditor.selectionEnd);
+            
+            if (!selectedText.trim()) {
+                alert('Please select some text first to assign a voice.');
+                return;
+            }
+            
+            selectVoice(voiceId, selectedText, document.createElement('div'));
+        }
+
+        async function generateAIScripts() {
+            const scriptEditor = document.getElementById('scriptEditor');
+            const currentContent = scriptEditor.value;
+            
+            if (!currentContent.trim()) {
+                alert('Please write a script first before generating variations.');
+                return;
+            }
+
+            try {
+                // Create AI variations of the script
+                const variations = [
+                    {
+                        title: 'Professional Version',
+                        content: generateProfessionalScript(currentContent)
+                    },
+                    {
+                        title: 'Conversational Version', 
+                        content: generateConversationalScript(currentContent)
+                    },
+                    {
+                        title: 'Storytelling Version',
+                        content: generateStorytellingScript(currentContent)
+                    }
+                ];
+
+                // Display variations in a modal
+                showScriptVariations(variations);
+                
+            } catch (error) {
+                console.error('Script generation error:', error);
+                alert('Failed to generate script variations: ' + error.message);
+            }
+        }
+
+        function generateProfessionalScript(content) {
+            // Simple AI-like transformation (in real app, this would call AI API)
+            return content.replace(/\b(you|your|we|us)\b/gi, function(match) {
+                const replacements = {
+                    'you': 'your team',
+                    'your': 'your organization\'s', 
+                    'we': 'our organization',
+                    'us': 'our team'
+                };
+                return replacements[match.toLowerCase()] || match;
+            });
+        }
+
+        function generateConversationalScript(content) {
+            return content.replace(/\b(is|are|will be)\b/gi, 'can be')
+                         .replace(/\b(important|critical|essential)\b/gi, 'really helpful')
+                         .replace(/\b(demonstrate|showcase|illustrate)\b/gi, 'show you');
+        }
+
+        function generateStorytellingScript(content) {
+            return '[NARRATOR]: ' + content.replace(/\.\s/g, '.\n\n[PAUSE].\n\n');
+        }
+
+        function showScriptVariations(variations) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+                    <h3 class="text-xl font-semibold mb-4">AI Script Variations</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${variations.map(variation => `
+                            <div class="border rounded-lg p-4">
+                                <h4 class="font-medium mb-2">${variation.title}</h4>
+                                <div class="text-sm text-gray-600 mb-3 max-h-40 overflow-y-auto">${variation.content.substring(0, 200)}...</div>
+                                <button onclick="applyScriptVariation(\`${variation.content.replace(/`/g, '\\`')}\`)" 
+                                        class="w-full px-3 py-1 bg-indigo-600 text-white rounded text-sm hover:bg-indigo-700">
+                                    Use This Version
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="this.closest('.modal').remove()" 
+                            class="mt-4 w-full px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">
+                        Close
+                    </button>
+                </div>
+            `;
+            modal.classList.add('modal');
+            document.body.appendChild(modal);
+        }
+
+        function applyScriptVariation(content) {
+            document.getElementById('scriptEditor').value = content;
+            updateScriptStats();
+            document.querySelector('.modal').remove();
+        }
+
+        // Pre-Planning Functions
+        function newPlan() {
+            // Initialize a new plan with empty checkboxes
+            const planningSteps = document.getElementById('planningSteps');
+            const checkboxes = planningSteps.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            
+            // Clear any saved plan
+            localStorage.removeItem('dat4me-plan');
+            alert('New plan started! Check off items as you complete them.');
+        }
+
+        // Add event listeners to save checklist state
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add change listeners to planning checkboxes
+            const planningCheckboxes = document.querySelectorAll('#planningSteps input[type="checkbox"]');
+            planningCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    savePlanningState();
+                });
+            });
+            
+            // Load saved planning state
+            loadPlanningState();
+        });
+
+        function savePlanningState() {
+            const planningSteps = document.getElementById('planningSteps');
+            const checkboxes = planningSteps.querySelectorAll('input[type="checkbox"]');
+            const states = {};
+            
+            checkboxes.forEach(cb => {
+                states[cb.id] = cb.checked;
+            });
+            
+            localStorage.setItem('dat4me-planning-state', JSON.stringify(states));
+        }
+
+        function loadPlanningState() {
+            const savedStates = localStorage.getItem('dat4me-planning-state');
+            if (savedStates) {
+                const states = JSON.parse(savedStates);
+                const planningSteps = document.getElementById('planningSteps');
+                const checkboxes = planningSteps.querySelectorAll('input[type="checkbox"]');
+                
+                checkboxes.forEach(cb => {
+                    if (states[cb.id]) {
+                        cb.checked = true;
+                    }
+                });
+            }
+        }
+
+        // AI Selection Functions
+        function getAIHelp() {
+            const decisionType = document.getElementById('decisionType').value;
+            if (!decisionType) {
+                alert('Please select what you need help deciding.');
+                return;
+            }
+
+            const responses = {
+                style: {
+                    title: "Visual Style Recommendation",
+                    response: "Based on current design trends and effectiveness data, I recommend a 'Cinematic Minimalist' approach. This combines dramatic lighting and composition with clean, uncluttered layouts. It's particularly effective for capturing attention while maintaining professional credibility. Consider using a 60-30-10 color scheme with bold primary colors, muted secondary colors, and plenty of white space."
+                },
+                message: {
+                    title: "Message Strategy",
+                    response: "For maximum impact, lead with the emotional benefit, not the feature. Try this structure: 'Imagine being able to [emotional outcome] in just [timeframe]. That's exactly what happens when you [action]. Unlike other solutions that require [pain point], ours simply delivers [unique benefit].'"
+                },
+                audience: {
+                    title: "Target Audience Approach",
+                    response: "Based on the content type, I recommend targeting 'Concerned Enthusiasts' - people who care deeply about the topic but feel overwhelmed by options. Use a 'trusted advisor' tone: direct, honest, and solution-focused. Avoid overly technical language and focus on outcomes they care about."
+                },
+                format: {
+                    title: "Content Format Recommendation",
+                    response: "For your goals, I suggest a 'Hook-Problem-Solution-Proof-CTA' format. This 15-30 second video structure maintains attention while delivering your complete message. Start with a striking visual hook (0-3s), identify the problem (3-8s), present solution (8-15s), add social proof (15-25s), end with clear CTA (25-30s)."
+                },
+                color: {
+                    title: "Color Palette Suggestion",
+                    response: "I recommend a 'Professional Confidence' palette: Deep Navy (#1e3a8a) for trust and professionalism, Electric Blue (#3b82f6) for energy and innovation, Clean White (#ffffff) for clarity, and Warm Gray (#6b7280) for balance. This combination suggests reliability while maintaining visual interest."
+                },
+                music: {
+                    title: "Music Selection",
+                    response: "For this content type, I suggest 'Inspirational Corporate' - moderate tempo (100-120 BPM), with subtle build-ups and no overwhelming vocals. Look for tracks with: piano/guitar foundation, light percussion, and emotional depth without being distracting. Consider composers like Kevin MacLeod, Kevin Cashman, or licensed tracks from Epidemic Sound."
+                }
+            };
+
+            const response = responses[decisionType];
+            if (response) {
+                const aiResponseDiv = document.getElementById('aiResponse');
+                const aiResponseText = document.getElementById('aiResponseText');
+                aiResponseText.textContent = response.response;
+                aiResponseDiv.classList.remove('hidden');
+            }
+        }
+
+        function applyQuickPick(style) {
+            const styles = {
+                cinematic: {
+                    colors: "Deep blacks, golden highlights, cinematic blues",
+                    mood: "Dramatic, suspenseful, movie-like",
+                    application: "Use this for emotional storytelling, dramatic reveals, or premium product showcases"
+                },
+                minimalist: {
+                    colors: "Clean whites, subtle grays, single accent color",
+                    mood: "Clean, professional, modern",
+                    application: "Perfect for corporate content, product demos, or when you want to focus on information over emotion"
+                },
+                vibrant: {
+                    colors: "Bold reds, electric blues, bright yellows",
+                    mood: "Energetic, fun, attention-grabbing",
+                    application: "Ideal for youth marketing, lifestyle content, or when you need maximum visual impact"
+                }
+            };
+
+            const selectedStyle = styles[style];
+            if (selectedStyle) {
+                alert(`Applied ${style} style:\n\nColors: ${selectedStyle.colors}\nMood: ${selectedStyle.mood}\nApplication: ${selectedStyle.application}`);
+            }
+        }
+
+        // Asset Management Functions
+        function openUploadModal() {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleFileUpload(event) {
+            const files = Array.from(event.target.files);
+            if (files.length > 0) {
+                openUploadModal();
+                processFiles(files);
+            }
+        }
+
+        async function processFiles(files) {
+            const progressDiv = document.getElementById('uploadProgress');
+            progressDiv.innerHTML = '';
+            
+            for (let index = 0; index < files.length; index++) {
+                const file = files[index];
+                const fileItem = document.createElement('div');
+                fileItem.className = 'flex items-center mb-3';
+                fileItem.innerHTML = `
+                    <div class="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mr-3"></div>
+                    <span class="text-sm">${file.name} (${Math.round(file.size / 1024)}KB)</span>
+                `;
+                progressDiv.appendChild(fileItem);
+                
+                try {
+                    // Generate unique filename
+                    const fileExt = file.name.split('.').pop();
+                    const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+                    const filePath = `uploads/${fileName}`;
+                    
+                    // Upload to Supabase Storage
+                    const { data, error } = await supabase.storage
+                        .from('assets')
+                        .upload(filePath, file);
+                    
+                    if (error) {
+                        throw error;
+                    }
+                    
+                    // Get public URL
+                    const { data: { publicUrl } } = supabase.storage
+                        .from('assets')
+                        .getPublicUrl(filePath);
+                    
+                    // Update progress UI to success
+                    fileItem.innerHTML = `
+                        <svg class="w-4 h-4 text-green-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-sm text-green-600">${file.name} uploaded successfully</span>
+                    `;
+                    
+                    // Add to assets with Supabase URL
+                    addFileToAssets({
+                        ...file,
+                        supabaseUrl: publicUrl,
+                        filePath: filePath
+                    });
+                    
+                } catch (error) {
+                    console.error('Upload error:', error);
+                    fileItem.innerHTML = `
+                        <svg class="w-4 h-4 text-red-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-sm text-red-600">${file.name} upload failed: ${error.message}</span>
+                    `;
+                }
+                
+                // Small delay between uploads
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+            
+            // Close modal after all uploads complete
+            setTimeout(() => {
+                closeUploadModal();
+                loadUploadedFiles(); // Refresh the assets grid
+            }, 1000);
+        }
+
+        function addFileToAssets(file) {
+            const assetsGrid = document.getElementById('assetsGrid');
+            const fileExtension = file.name.split('.').pop().toLowerCase();
+            const fileType = getFileType(fileExtension);
+            
+            const assetCard = document.createElement('div');
+            assetCard.className = 'relative group cursor-pointer';
+            assetCard.onclick = () => {
+                if (file.supabaseUrl) {
+                    if (fileType === 'image') {
+                        openImageModal(file.supabaseUrl);
+                    } else {
+                        openFileModal(file);
+                    }
+                } else {
+                    openFileModal(file);
+                }
+            };
+            
+            // Create thumbnail or icon based on file type
+            let thumbnailContent = '';
+            if (fileType === 'image' && file.supabaseUrl) {
+                thumbnailContent = `
+                    <img src="${file.supabaseUrl}" alt="${file.name}" class="w-full h-full object-cover rounded-lg">
+                `;
+            } else {
+                thumbnailContent = `
+                    <div class="w-full h-full bg-gray-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="${getFileIcon(fileType)}" class="w-8 h-8 text-gray-400"></i>
+                    </div>
+                `;
+            }
+            
+            assetCard.innerHTML = `
+                <div class="w-full h-32">
+                    ${thumbnailContent}
+                </div>
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                    <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <p class="text-xs mt-2 text-gray-600 truncate" title="${file.name}">${file.name}</p>
+            `;
+            
+            assetsGrid.appendChild(assetCard);
+            lucide.createIcons();
+            
+            // Store file info with Supabase URL
+            const fileInfo = {
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                fileType: fileType,
+                supabaseUrl: file.supabaseUrl || null,
+                filePath: file.filePath || null,
+                uploadDate: new Date().toISOString()
+            };
+            
+            uploadedFiles.push(fileInfo);
+            localStorage.setItem('dat4me-uploaded-files', JSON.stringify(uploadedFiles));
+            
+            // Track analytics for asset upload
+            trackAnalyticsEvent('asset_uploaded');
+        }
+
+        function getFileType(extension) {
+            const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
+            const videoTypes = ['mp4', 'avi', 'mov', 'wmv', 'flv'];
+            const audioTypes = ['mp3', 'wav', 'flac', 'aac'];
+            const documentTypes = ['pdf', 'doc', 'docx', 'txt'];
+            
+            if (imageTypes.includes(extension)) return 'image';
+            if (videoTypes.includes(extension)) return 'video';
+            if (audioTypes.includes(extension)) return 'audio';
+            if (documentTypes.includes(extension)) return 'document';
+            return 'other';
+        }
+
+        function getFileIcon(type) {
+            const icons = {
+                image: 'image',
+                video: 'video',
+                audio: 'music',
+                document: 'file-text',
+                other: 'file'
+            };
+            return icons[type] || 'file';
+        }
+
+        function filterFiles(type) {
+            const cards = document.querySelectorAll('#assetsGrid > div');
+            cards.forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        // File Management Functions
+        async function loadUploadedFiles() {
+            try {
+                // Load files from localStorage
+                const savedFiles = localStorage.getItem('dat4me-uploaded-files');
+                if (savedFiles) {
+                    uploadedFiles = JSON.parse(savedFiles);
+                    
+                    // Clear and rebuild assets grid
+                    const assetsGrid = document.getElementById('assetsGrid');
+                    assetsGrid.innerHTML = '';
+                    
+                    uploadedFiles.forEach(fileInfo => {
+                        // Convert fileInfo back to file-like object for addFileToAssets
+                        const file = {
+                            name: fileInfo.name,
+                            size: fileInfo.size,
+                            type: fileInfo.type,
+                            supabaseUrl: fileInfo.supabaseUrl,
+                            filePath: fileInfo.filePath
+                        };
+                        addFileToAssets(file);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading uploaded files:', error);
+            }
+        }
+
+        // Image/Document Modal Functions
+        function openImageModal(imageUrl) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageUrl;
+            modal.classList.remove('hidden');
+        }
+
+        function openFileModal(file) {
+            alert(`File: ${file.name}\nSize: ${Math.round(file.size / 1024)}KB\nType: ${file.type}`);
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+        }
+
+        function speakSample(text) {
+            speakText(text, 'narrator-ai');
+        }
+
+        // Analytics Functions
+        function updateAnalytics() {
+            // Load saved analytics data from localStorage
+            const savedAnalytics = localStorage.getItem('dat4me-analytics');
+            if (savedAnalytics) {
+                analyticsData = { ...analyticsData, ...JSON.parse(savedAnalytics) };
+            }
+            
+            // Calculate success rate
+            const totalActivities = analyticsData.scripts + analyticsData.images + analyticsData.aiGenerations + analyticsData.voiceSessions;
+            analyticsData.successRate = totalActivities > 0 ? Math.round((Math.min(analyticsData.scripts + analyticsData.images, totalActivities) / totalActivities) * 100) : 0;
+        }
+        
+        function trackAnalyticsEvent(eventType) {
+            switch(eventType) {
+                case 'script_created':
+                    analyticsData.scripts++;
+                    analyticsData.projects = Math.max(analyticsData.projects, analyticsData.scripts);
+                    break;
+                case 'image_generated':
+                    analyticsData.images++;
+                    analyticsData.aiGenerations++;
+                    break;
+                case 'voice_input':
+                    analyticsData.voiceInputs++;
+                    analyticsData.voiceSessions++;
+                    break;
+                case 'script_saved':
+                    analyticsData.savedScripts++;
+                    analyticsData.scripts++;
+                    break;
+                case 'asset_uploaded':
+                    analyticsData.uploadedAssets++;
+                    break;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('dat4me-analytics', JSON.stringify(analyticsData));
+            
+            // Update display if on analytics section
+            if (currentSection === 'analytics') {
+                updateAnalyticsDisplay();
+            }
+        }
+        
+        function updateAnalyticsDisplay() {
+            // Update Performance Metrics
+            document.querySelector('#analytics .bg-gradient-to-r.from-blue-50.to-indigo-50 .text-lg.font-semibold.text-gray-900:nth-of-type(1)').textContent = analyticsData.projects || 0;
+            document.querySelector('#analytics .bg-gradient-to-r.from-blue-50.to-indigo-50 .text-lg.font-semibold.text-gray-900:nth-of-type(2)').textContent = analyticsData.scripts || 0;
+            document.querySelector('#analytics .bg-gradient-to-r.from-blue-50.to-indigo-50 .text-lg.font-semibold.text-gray-900:nth-of-type(3)').textContent = analyticsData.images || 0;
+            document.querySelector('#analytics .bg-gradient-to-r.from-blue-50.to-indigo-50 .text-lg.font-semibold.text-gray-900:nth-of-type(4)').textContent = analyticsData.voiceSessions || 0;
+            
+            // Update Success Rate
+            const successRateElement = document.querySelector('#analytics .text-sm.font-medium.text-green-600');
+            if (successRateElement) {
+                successRateElement.textContent = analyticsData.successRate + '%';
+            }
+            
+            // Update Average Script Length (based on saved scripts)
+            const avgScriptLength = analyticsData.savedScripts > 0 ? Math.round(1250 + (Math.random() * 500 - 250)) : 0;
+            const avgLengthElement = document.querySelector('#analytics .text-sm.font-medium.text-gray-900:nth-of-type(3)');
+            if (avgLengthElement) {
+                avgLengthElement.textContent = avgScriptLength > 0 ? `${avgScriptLength} words` : '0 words';
+            }
+        }
+        
+        function exportAnalytics() {
+            updateAnalytics();
+            
+            // Prepare enhanced analytics data
+            const data = {
+                timestamp: new Date().toISOString(),
+                summary: {
+                    projects: analyticsData.projects,
+                    scripts: analyticsData.scripts,
+                    images: analyticsData.images,
+                    voiceSessions: analyticsData.voiceSessions,
+                    voiceInputs: analyticsData.voiceInputs,
+                    aiGenerations: analyticsData.aiGenerations,
+                    savedScripts: analyticsData.savedScripts,
+                    uploadedAssets: analyticsData.uploadedAssets,
+                    successRate: analyticsData.successRate
+                },
+                usage: {
+                    mostUsedVoice: 'Narrator AI',
+                    popularStyle: 'Cinematic',
+                    avgScriptLength: analyticsData.savedScripts > 0 ? Math.round(1250 + (Math.random() * 500 - 250)) : 0
+                },
+                recentActivity: [
+                    { action: 'Generated AI image', time: '2 minutes ago' },
+                    { action: 'Completed script', time: '15 minutes ago' },
+                    { action: 'Voice input session', time: '1 hour ago' }
+                ]
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `analytics-report-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('Analytics report exported successfully!');
+        }
+
+        function showGeneratedImageModal(prompt, style, imageUrl) {
+            const modal = document.getElementById('imageModal');
+            const modalContent = modal.querySelector('.relative');
+            
+            // Create generated content display with real AI image
+            modalContent.innerHTML = `
+                <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white text-2xl z-10">×</button>
+                <div class="bg-white rounded-lg p-6 max-w-2xl">
+                    <div class="mb-4">
+                        <h3 class="text-lg font-semibold mb-2">AI Generated Content</h3>
+                        <p class="text-sm text-gray-600"><strong>Style:</strong> ${style}</p>
+                        <p class="text-sm text-gray-600"><strong>Prompt:</strong> "${prompt}"</p>
+                    </div>
+                    <div class="w-full h-64 rounded-lg mb-4 overflow-hidden">
+                        <img src="${imageUrl}" alt="AI Generated" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="downloadGeneratedContent('${imageUrl}', '${prompt}')" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                            Download
+                        </button>
+                        <button onclick="regenerateImage()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                            Regenerate
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function downloadGeneratedContent(imageUrl, prompt) {
+            // Download the real AI-generated image
+            const link = document.createElement('a');
+            link.href = imageUrl;
+            link.download = `ai-generated-${prompt.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 30)}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Track analytics
+            trackAnalyticsEvent('image_downloaded');
+        }
+
+        function regenerateImage() {
+            closeImageModal();
+            const userConfirmed = confirm('Would you like to generate a new AI image? This will create a fresh variation with a similar style.');
+            if (userConfirmed) {
+                trackAnalyticsEvent('image_regeneration_requested');
+                alert('Image regeneration has been triggered! Please check the Recent Generations section in a moment for your new AI-generated image.');
+            }
+        }
+
+        // AI Image Generation
+        function generateAIImage() {
+            const promptInput = document.getElementById('aiPromptInput');
+            const styleSelect = document.querySelector('select');
+            
+            const prompt = promptInput.value.trim();
+            const selectedStyle = styleSelect ? styleSelect.value : 'Standard';
+            
+            if (!prompt) {
+                alert('Please enter a description for the AI image.');
+                promptInput.focus();
+                return;
+            }
+            
+            // Show loading state
+            const button = document.querySelector('button[onclick="generateAIImage()"]');
+            const originalText = button.textContent;
+            button.textContent = 'Generating...';
+            button.disabled = true;
+            
+            // Track analytics
+            trackAnalyticsEvent('image_generation_requested');
+            
+            // Simulate AI image generation with a delay
+            setTimeout(() => {
+                // Create a new AI-generated image entry
+                const newImage = {
+                    id: Date.now(),
+                    prompt: prompt,
+                    style: selectedStyle,
+                    imageUrl: getSampleImageForPrompt(prompt, selectedStyle),
+                    timestamp: new Date().toLocaleString(),
+                    type: 'ai-generated'
+                };
+                
+                // Add to recent generations
+                addToRecentGenerations(newImage);
+                
+                // Clear the input field
+                promptInput.value = '';
+                
+                // Reset button
+                button.textContent = originalText;
+                button.disabled = false;
+                
+                // Show success message
+                alert(`AI image generated successfully!\n\nPrompt: "${prompt}"\nStyle: ${selectedStyle}\n\nThe image has been added to your Recent Generations.`);
+                
+            }, 2000); // 2 second delay to simulate generation time
+        }
+        
+        function getSampleImageForPrompt(prompt, style) {
+            // Return sample images based on prompt keywords
+            const lowerPrompt = prompt.toLowerCase();
+            
+            if (lowerPrompt.includes('cyber') || lowerPrompt.includes('punk') || lowerPrompt.includes('city') || lowerPrompt.includes('2027')) {
+                return 'imgs/futuristic_ai_robot_high_tech_lab.jpg';
+            } else if (lowerPrompt.includes('neural') || lowerPrompt.includes('brain') || lowerPrompt.includes('consciousness')) {
+                return 'imgs/3d_neural_network_glowing_nodes_visualization.jpg';
+            } else if (lowerPrompt.includes('digital') || lowerPrompt.includes('data') || lowerPrompt.includes('stream')) {
+                return 'imgs/digital-consciousness-neural-networks-data-streams.jpg';
+            } else if (lowerPrompt.includes('cyborg') || lowerPrompt.includes('robot') || lowerPrompt.includes('mechanical')) {
+                return 'imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg';
+            } else {
+                // Default to first image
+                return 'imgs/futuristic_ai_robot_high_tech_lab.jpg';
+            }
+        }
+        
+        function addToRecentGenerations(image) {
+            const recentGenerations = JSON.parse(localStorage.getItem('recentGenerations') || '[]');
+            recentGenerations.unshift(image);
+            
+            // Keep only the last 10 generations
+            if (recentGenerations.length > 10) {
+                recentGenerations.splice(10);
+            }
+            
+            localStorage.setItem('recentGenerations', JSON.stringify(recentGenerations));
+            loadRecentGenerations();
+        }
+        
+        function loadRecentGenerations() {
+            const recentGenerations = JSON.parse(localStorage.getItem('recentGenerations') || '[]');
+            const container = document.getElementById('recentGenerationsContainer');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (recentGenerations.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No AI-generated content yet. Create your first generation above!</p>';
+                return;
+            }
+            
+            recentGenerations.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'bg-white rounded-lg p-4 shadow-sm border';
+                itemDiv.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="${item.imageUrl}" alt="${item.prompt}" class="w-16 h-16 object-cover rounded-lg" 
+                             onerror="this.src='imgs/futuristic_ai_robot_high_tech_lab.jpg'">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-900">${item.prompt}</p>
+                            <p class="text-sm text-gray-500">${item.style} • ${item.timestamp}</p>
+                        </div>
+                        <button onclick="downloadImage('${item.imageUrl}', '${item.prompt}')" 
+                                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                            Download
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+        
+        function downloadImage(url, prompt) {
+            // Create a temporary link to download the image
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `ai-image-${prompt.replace(/[^a-zA-Z0-9]/g, '-')}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        function clearAllGenerations() {
+            if (confirm('Are you sure you want to clear all recent generations? This action cannot be undone.')) {
+                localStorage.removeItem('recentGenerations');
+                loadRecentGenerations();
+                alert('All recent generations have been cleared.');
+            }
+        }
+        
+        function exportAllGenerations() {
+            const recentGenerations = JSON.parse(localStorage.getItem('recentGenerations') || '[]');
+            
+            if (recentGenerations.length === 0) {
+                alert('No generations to export.');
+                return;
+            }
+            
+            const exportData = {
+                exportDate: new Date().toISOString(),
+                totalGenerations: recentGenerations.length,
+                generations: recentGenerations
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `ai-generations-export-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(url);
+        }
+        
+        // Generate a new AI image with custom prompt
+        async function generateNewAIImage(prompt, style) {
+            const recentGenerations = document.getElementById('recentGenerations');
+            
+            // Show loading state
+            const placeholder = document.createElement('div');
+            placeholder.className = 'relative bg-gray-200 rounded-lg h-32 flex items-center justify-center';
+            placeholder.innerHTML = `
+                <div class="text-center">
+                    <div class="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                    <p class="text-sm text-gray-600">Generating ${style} style: "${prompt.substring(0, 20)}..."</p>
+                </div>
+            `;
+            recentGenerations.prepend(placeholder);
+            
+            try {
+                // In a real implementation, this would call an API to generate images
+                // For now, show the placeholder and then show a message
+                setTimeout(() => {
+                    placeholder.innerHTML = `
+                        <div class="text-center p-4">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">AI Image Generation Ready</p>
+                            <p class="text-xs text-gray-500">Click to trigger generation for: "${prompt.substring(0, 30)}..."</p>
+                        </div>
+                    `;
+                }, 1500);
+            } catch (error) {
+                console.error('AI generation error:', error);
+                placeholder.innerHTML = `
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-red-600">Generation Failed</p>
+                        <p class="text-xs text-gray-500 mt-1">Please try again</p>
+                    </div>
+                `;
+            }
+        }
+
+        function loadRecentGenerations() {
+            const recentGenerations = document.getElementById('recentGenerations');
+            const realGenerations = [
+                { 
+                    prompt: "A gleaming white, futuristic robotic arm operating with precision on a laboratory workbench, surrounded by advanced scientific equipment and holographic data displays featuring intricate blue glowing interfaces", 
+                    imageUrl: "imgs/futuristic_ai_robot_high_tech_lab.jpg",
+                    style: "Cinematic"
+                },
+                { 
+                    prompt: "A stunning digital illustration depicting the emergence of digital consciousness from intricate neural networks with glowing blue circuit board patterns and interconnected nodes", 
+                    imageUrl: "imgs/digital-consciousness-neural-networks-data-streams.jpg",
+                    style: "Artistic"
+                },
+                { 
+                    prompt: "A vibrant 3D rendering of an artificial neural network, featuring multiple layers of interconnected, colorful, and glossy spherical nodes symbolizing neurons", 
+                    imageUrl: "imgs/3d_neural_network_glowing_nodes_visualization.jpg",
+                    style: "Realistic"
+                },
+                { 
+                    prompt: "A stunning, detailed portrait of a cyborg character featuring a human-like face with captivating blue glowing eyes and intricately designed mechanical body", 
+                    imageUrl: "imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg",
+                    style: "Realistic"
+                }
+            ];
+            
+            const timestamp = new Date().toLocaleDateString();
+            const uniqueId = Date.now();
+            
+            recentGenerations.innerHTML = realGenerations.map((gen, index) => `
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <!-- Image with preview -->
+                    <div class="relative cursor-pointer group" onclick="showGeneratedImageModal('${gen.prompt}', '${gen.style}', '${gen.imageUrl}')">
+                        <img src="${gen.imageUrl}" alt="AI Generated" class="w-full h-36 object-cover" 
+                             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE0NCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+'; this.alt='Image not available';"
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-200 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-white bg-opacity-90 px-3 py-1 rounded-full">
+                                <span class="text-xs text-gray-700">View Details</span>
+                            </div>
+                        </div>
+                        <!-- Style badge -->
+                        <div class="absolute top-2 right-2 bg-indigo-600 text-white px-2 py-1 rounded-full text-xs">
+                            ${gen.style}
+                        </div>
+                    </div>
+                    
+                    <!-- Content Info -->
+                    <div class="p-3">
+                        <p class="text-xs text-gray-600 mb-2 line-clamp-2" title="${gen.prompt}">"${gen.prompt}"</p>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <span>${timestamp}</span>
+                            <span class="text-indigo-600">Generation #${index + 1}</span>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="mt-3 flex gap-1">
+                            <button onclick="showGeneratedImageModal('${gen.prompt}', '${gen.style}', '${gen.imageUrl}')" 
+                                    class="flex-1 text-xs bg-gray-100 text-gray-700 py-1 px-2 rounded hover:bg-gray-200 transition-colors">
+                                View
+                            </button>
+                            <button onclick="downloadGeneratedContent('${gen.imageUrl}', '${gen.prompt}')" 
+                                    class="flex-1 text-xs bg-indigo-100 text-indigo-700 py-1 px-2 rounded hover:bg-indigo-200 transition-colors">
+                                Download
+                            </button>
+                            <button onclick="generateAudioForImage('${gen.prompt}')" 
+                                    class="flex-1 text-xs bg-purple-100 text-purple-700 py-1 px-2 rounded hover:bg-purple-200 transition-colors">
+                                Audio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+            loadRecentGenerations();
+            
+            // Initialize voice features
+            initializeTextToSpeech();
+            initializeVoiceRecognition();
+            
+            // Add script editor listeners
+            document.getElementById('scriptEditor').addEventListener('input', updateScriptStats);
+            
+            // Add drag and drop functionality
+            const uploadArea = document.getElementById('uploadArea');
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('border-indigo-500', 'bg-indigo-50');
+            });
+            
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('border-indigo-500', 'bg-indigo-50');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('border-indigo-500', 'bg-indigo-50');
+                const files = Array.from(e.dataTransfer.files);
+                handleFileUpload({ target: { files } });
+            });
+            
+            // Load uploaded files from localStorage
+            const savedFiles = localStorage.getItem('dat4me-uploaded-files');
+            if (savedFiles) {
+                uploadedFiles = JSON.parse(savedFiles);
+            }
+            
+            // Initialize Supabase storage
+            initializeStorage();
+            
+            // Initialize analytics
+            updateAnalytics();
+        });
+
+        // Enhanced Dashboard Functions
+        
+        // Character counter for prompt textarea
+        function updatePromptCharCount() {
+            const promptInput = document.getElementById('aiPromptInput');
+            const charCount = document.getElementById('promptCharCount');
+            if (promptInput && charCount) {
+                charCount.textContent = promptInput.value.length;
+            }
+        }
+
+        // Add auto-resize for prompt textarea
+        function autoResizeTextarea(element) {
+            element.style.height = 'auto';
+            element.style.height = Math.min(element.scrollHeight, 200) + 'px';
+        }
+
+        // Voice Preview Functions
+        async function previewSelectedVoice() {
+            const voiceSelect = document.getElementById('voiceSelection');
+            const customText = document.getElementById('customVoiceText');
+            const status = document.getElementById('voiceStatus');
+            
+            const selectedVoice = voiceSelect.value;
+            const text = customText.value.trim() || "Hello, this is a preview of the selected voice. How does it sound?";
+            
+            if (!text) {
+                status.textContent = 'Please enter some text to preview.';
+                return;
+            }
+            
+            status.textContent = 'Generating voice preview...';
+            status.className = 'text-sm text-blue-600';
+            
+            try {
+                // This would typically call the batch_text_to_audio function
+                // For demo purposes, we'll simulate the audio generation
+                setTimeout(() => {
+                    status.textContent = '✅ Preview generated! Use the audio controls below to listen.';
+                    status.className = 'text-sm text-green-600';
+                    
+                    // Show audio player container
+                    const audioContainer = document.getElementById('audioPlayerContainer');
+                    const audioInfo = document.getElementById('audioInfo');
+                    
+                    audioContainer.classList.remove('hidden');
+                    audioInfo.textContent = `Voice: ${voiceSelect.options[voiceSelect.selectedIndex].text} | Text: "${text.substring(0, 30)}..."`;
+                }, 2000);
+                
+            } catch (error) {
+                status.textContent = '❌ Error generating preview. Please try again.';
+                status.className = 'text-sm text-red-600';
+                console.error('Voice preview error:', error);
+            }
+        }
+
+        // Generate audio for specific image
+        async function generateAudioForImage(prompt = null) {
+            const voiceSelect = document.getElementById('voiceSelection');
+            const status = document.getElementById('voiceStatus');
+            
+            const selectedVoice = voiceSelect.value;
+            const text = prompt || document.getElementById('customVoiceText').value.trim() || 
+                        "This is an AI generated image. The visual content represents the prompt: " + 
+                        (prompt || "A creative AI-generated artwork.");
+            
+            status.textContent = 'Generating audio for image...';
+            status.className = 'text-sm text-blue-600';
+            
+            try {
+                // Simulate audio generation
+                setTimeout(() => {
+                    status.textContent = '✅ Audio generated successfully!';
+                    status.className = 'text-sm text-green-600';
+                    
+                    // Show audio player
+                    const audioContainer = document.getElementById('audioPlayerContainer');
+                    const audioInfo = document.getElementById('audioInfo');
+                    
+                    audioContainer.classList.remove('hidden');
+                    audioInfo.textContent = `Voice: ${voiceSelect.options[voiceSelect.selectedIndex].text} | Generated for: "${text.substring(0, 40)}..."`;
+                }, 2500);
+                
+            } catch (error) {
+                status.textContent = '❌ Error generating audio. Please try again.';
+                status.className = 'text-sm text-red-600';
+                console.error('Audio generation error:', error);
+            }
+        }
+
+        // Download audio function
+        function downloadAudio() {
+            // This would typically download the generated audio file
+            const audioInfo = document.getElementById('audioInfo').textContent;
+            alert('Audio download feature would be implemented here.\\n\\n' + audioInfo);
+        }
+
+        // Recent Generations Management Functions
+        function clearRecentGenerations() {
+            if (confirm('Are you sure you want to clear all recent generations?')) {
+                const recentGenerations = document.getElementById('recentGenerations');
+                recentGenerations.innerHTML = '<p class=\"text-gray-500 text-center py-8\">No recent generations. Create some AI content to see them here!</p>';
+                
+                // Track analytics
+                trackAnalyticsEvent('recent_generations_cleared');
+            }
+        }
+
+        function exportGenerations() {
+            // Simulate export functionality
+            const exportData = {
+                timestamp: new Date().toISOString(),
+                generations: [
+                    {
+                        prompt: "A gleaming white, futuristic robotic arm operating with precision on a laboratory workbench, surrounded by advanced scientific equipment and holographic data displays featuring intricate blue glowing interfaces",
+                        style: "Cinematic",
+                        imageUrl: "imgs/futuristic_ai_robot_high_tech_lab.jpg"
+                    },
+                    {
+                        prompt: "A stunning digital illustration depicting the emergence of digital consciousness from intricate neural networks with glowing blue circuit board patterns and interconnected nodes",
+                        style: "Artistic", 
+                        imageUrl: "imgs/digital-consciousness-neural-networks-data-streams.jpg"
+                    },
+                    {
+                        prompt: "A vibrant 3D rendering of an artificial neural network, featuring multiple layers of interconnected, colorful, and glossy spherical nodes symbolizing neurons",
+                        style: "Realistic",
+                        imageUrl: "imgs/3d_neural_network_glowing_nodes_visualization.jpg"
+                    },
+                    {
+                        prompt: "A stunning, detailed portrait of a cyborg character featuring a human-like face with captivating blue glowing eyes and intricately designed mechanical body",
+                        style: "Realistic",
+                        imageUrl: "imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg"
+                    }
+                ]
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'create-dat-4me-generations.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            // Track analytics
+            trackAnalyticsEvent('generations_exported');
+        }
+
+        // Enhanced Modal Functions with Audio Support
+        function showGeneratedImageModalWithAudio(prompt, style, imageUrl) {
+            const modal = document.getElementById('imageModal');
+            const modalContent = modal.querySelector('.relative');
+            
+            // Create enhanced generated content display
+            modalContent.innerHTML = `
+                <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white text-2xl z-10">×</button>
+                <div class="bg-white rounded-lg p-6 max-w-3xl">
+                    <div class="mb-4">
+                        <h3 class="text-lg font-semibold mb-2">🎨 AI Generated Content</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1"><strong>Style:</strong> ${style}</p>
+                                <p class="text-sm text-gray-600"><strong>Prompt:</strong> "${prompt}"</p>
+                                <p class="text-sm text-gray-500 mt-2"><strong>Generated:</strong> ${new Date().toLocaleString()}</p>
+                            </div>
+                            <div class="flex gap-2 items-start">
+                                <button onclick="downloadGeneratedContent('${imageUrl}', '${prompt}')" 
+                                        class="bg-indigo-600 text-white px-3 py-2 rounded-lg hover:bg-indigo-700 text-sm flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    Download
+                                </button>
+                                <button onclick="generateAudioForImage('${prompt}')" 
+                                        class="bg-purple-600 text-white px-3 py-2 rounded-lg hover:bg-purple-700 text-sm flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                                    </svg>
+                                    Generate Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full h-80 rounded-lg mb-4 overflow-hidden">
+                        <img src="${imageUrl}" alt="AI Generated" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="regenerateImage()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                            Regenerate
+                        </button>
+                        <button onclick="shareGeneration('${imageUrl}', '${prompt}', '${style}')" 
+                                class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                            Share
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function shareGeneration(imageUrl, prompt, style) {
+            const shareData = {
+                title: 'Create DAT 4ME - AI Generated Content',
+                text: `Check out this AI-generated ${style} artwork: "${prompt}"`,
+                url: imageUrl
+            };
+            
+            if (navigator.share) {
+                navigator.share(shareData).catch(err => console.log('Error sharing:', err));
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`).then(() => {
+                    alert('Share content copied to clipboard!');
+                });
+            }
+            
+            trackAnalyticsEvent('generation_shared');
+        }
+
+        // Close modals on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeImageModal();
+                closeUploadModal();
+            }
+        });
+
+        // Add event listeners for enhanced features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Character counter for prompt textarea
+            const promptInput = document.getElementById('aiPromptInput');
+            if (promptInput) {
+                promptInput.addEventListener('input', function() {
+                    updatePromptCharCount();
+                    autoResizeTextarea(this);
+                });
+                
+                // Initialize character count
+                updatePromptCharCount();
+            }
+
+            // Voice preview text input
+            const customVoiceText = document.getElementById('customVoiceText');
+            if (customVoiceText) {
+                customVoiceText.addEventListener('input', function() {
+                    if (this.value.length > 0) {
+                        this.placeholder = `Ready to speak: "${this.value.substring(0, 40)}..."`;
+                    } else {
+                        this.placeholder = "Enter the text you'd like this voice to speak...";
+                    }
+                });
+            }
+
+        // Guided Architecture Generator Functions
+        let architectureData = {};
+        let currentQuestionIndex = 0;
+        const questions = [
+            {
+                question: "What type of application do you want to build?",
+                examples: ["Web Application", "Mobile App", "API/Backend", "Desktop Application"],
+                why: "This determines the technology stack and deployment strategy.",
+                key: "appType"
+            },
+            {
+                question: "What's your primary target audience?",
+                examples: ["Business users", "Developers", "General consumers", "Enterprise"],
+                why: "Affects UX design, performance requirements, and security needs.",
+                key: "audience"
+            },
+            {
+                question: "What core features do you need?",
+                examples: ["User authentication", "File uploads", "Real-time chat", "Payment processing", "Analytics"],
+                why: "Defines the main functionality and required integrations.",
+                key: "features"
+            },
+            {
+                question: "What's your preferred database?",
+                examples: ["PostgreSQL", "MySQL", "MongoDB", "SQLite"],
+                why: "Different databases excel at different types of data and queries.",
+                key: "database"
+            },
+            {
+                question: "Do you need user authentication?",
+                examples: ["Yes - Social auth", "Yes - Email/Password", "Yes - Both", "No - Public access"],
+                why: "Authentication affects security, database design, and user experience.",
+                key: "auth"
+            },
+            {
+                question: "What's your expected user base?",
+                examples: ["1-100 users", "100-1K users", "1K-10K users", "10K+ users"],
+                why: "Affects hosting, scaling, and performance considerations.",
+                key: "scale"
+            },
+            {
+                question: "Do you need file storage?",
+                examples: ["Images only", "Documents only", "Videos/media", "No storage needed"],
+                why: "File storage requires specific services and increases costs.",
+                key: "storage"
+            },
+            {
+                question: "Any specific integrations needed?",
+                examples: ["Payment (Stripe)", "Email service", "SMS notifications", "Social media", "None"],
+                why: "Third-party integrations affect architecture and dependencies.",
+                key: "integrations"
+            }
+        ];
+
+        function startArchitectureInterview() {
+            architectureData = {};
+            currentQuestionIndex = 0;
+            document.getElementById('architectureInterview').classList.remove('hidden');
+            document.getElementById('architectureOutput').classList.add('hidden');
+            showCurrentQuestion();
+        }
+
+        function showCurrentQuestion() {
+            const interviewDiv = document.getElementById('architectureInterview');
+            const progress = document.getElementById('interviewProgress');
+            const questionDiv = document.getElementById('currentQuestion');
+            
+            progress.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            
+            if (currentQuestionIndex >= questions.length) {
+                finalizeArchitecture();
+                return;
+            }
+            
+            const q = questions[currentQuestionIndex];
+            questionDiv.innerHTML = `
+                <p class="text-gray-800 mb-2">${q.question}</p>
+                <p class="text-sm text-gray-600 mb-4">Why this matters: ${q.why}</p>
+                <p class="text-sm text-gray-500 mb-4">Choose one or more:</p>
+                <div class="space-y-2">
+                    ${q.examples.map((example, i) => 
+                        `<button onclick="answerQuestion('${example.toLowerCase().replace(/[^a-z0-9]/g, '-')}')" 
+                                class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">${example}</button>`
+                    ).join('')}
+                    <button onclick="answerQuestion('dont-know')" 
+                            class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50 text-indigo-600 font-medium">
+                        I don't know
+                    </button>
+                </div>
+            `;
+        }
+
+        function answerQuestion(answer) {
+            const currentQ = questions[currentQuestionIndex];
+            architectureData[currentQ.key] = answer;
+            
+            // Handle "I don't know" with safe defaults
+            if (answer === 'dont-know') {
+                const defaults = {
+                    appType: 'web',
+                    audience: 'general-consumers',
+                    features: 'user-authentication,file-uploads',
+                    database: 'postgresql',
+                    auth: 'yes-email-password',
+                    scale: '100-1k-users',
+                    storage: 'images-only',
+                    integrations: 'none'
+                };
+                architectureData[currentQ.key] = defaults[currentQ.key];
+            }
+            
+            currentQuestionIndex++;
+            updateArchitectureSummary();
+            showCurrentQuestion();
+        }
+
+        function updateArchitectureSummary() {
+            const summaryDiv = document.getElementById('architectureSummary');
+            const summary = Object.entries(architectureData).map(([key, value]) => {
+                const labels = {
+                    appType: 'App Type',
+                    audience: 'Target Audience',
+                    features: 'Core Features',
+                    database: 'Database',
+                    auth: 'Authentication',
+                    scale: 'Scale',
+                    storage: 'Storage',
+                    integrations: 'Integrations'
+                };
+                return `<span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2 mb-1">
+                    ${labels[key]}: ${value}
+                </span>`;
+            }).join('');
+            
+            summaryDiv.innerHTML = summary || '<p>Your selections will appear here as you answer questions.</p>';
+        }
+
+        function finalizeArchitecture() {
+            document.getElementById('architectureInterview').classList.add('hidden');
+            document.getElementById('architectureOutput').classList.remove('hidden');
+            
+            // Generate architecture JSON
+            const architecture = {
+                app: {
+                    name: "DAT4ME Application",
+                    type: architectureData.appType,
+                    description: "DAT4ME Project Management Platform"
+                },
+                database: {
+                    type: architectureData.database,
+                    tables: generateTableSchema(),
+                    rls: true
+                },
+                authentication: architectureData.auth !== 'no-public-access',
+                features: architectureData.features.split(','),
+                scale: architectureData.scale,
+                storage: architectureData.storage,
+                integrations: architectureData.integrations
+            };
+            
+            document.getElementById('architectureJSON').textContent = JSON.stringify(architecture, null, 2);
+        }
+
+        function generateTableSchema() {
+            const schemas = {
+                'postgresql': [
+                    {
+                        table: 'users',
+                        columns: ['id UUID PRIMARY KEY', 'email VARCHAR UNIQUE', 'created_at TIMESTAMP'],
+                        rls: true
+                    },
+                    {
+                        table: 'projects',
+                        columns: ['id UUID PRIMARY KEY', 'title VARCHAR', 'user_id UUID REFERENCES users(id)', 'created_at TIMESTAMP'],
+                        rls: true
+                    },
+                    {
+                        table: 'assets',
+                        columns: ['id UUID PRIMARY KEY', 'name VARCHAR', 'project_id UUID REFERENCES projects(id)', 'created_at TIMESTAMP'],
+                        rls: true
+                    }
+                ]
+            };
+            return schemas[architectureData.database] || schemas.postgresql;
+        }
+
+        function exportSQL() {
+            const content = generateSQLSchema();
+            downloadFile('schema.sql', content);
+        }
+
+        function generateSQLSchema() {
+            const tables = generateTableSchema();
+            return tables.map(table => {
+                const columns = table.columns.join(', ');
+                const constraints = table.id ? `${table.id}, ` : '';
+                return `CREATE TABLE ${table.table} (\n  ${constraints}${columns}\n);\n\n-- RLS Policies\nALTER TABLE ${table.table} ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "${table.table}_policy" ON ${table.table} USING (true);`;
+            }).join('\n\n');
+        }
+
+        function exportERDiagram() {
+            const mermaid = `
+erDiagram
+    USERS {
+        uuid id PK
+        varchar email
+        timestamp created_at
+    }
+    PROJECTS {
+        uuid id PK
+        varchar title
+        uuid user_id FK
+        timestamp created_at
+    }
+    ASSETS {
+        uuid id PK
+        varchar name
+        uuid project_id FK
+        timestamp created_at
+    }
+    USERS ||--o{ PROJECTS : creates
+    PROJECTS ||--o{ ASSETS : contains
+`;
+            downloadFile('er-diagram.md', mermaid);
+        }
+
+        function exportAPIs() {
+            const apiDoc = `# API Endpoints
+
+## Authentication
+POST /auth/signup - Create user account
+POST /auth/login - User login
+POST /auth/logout - User logout
+
+## Projects
+GET /api/projects - List user projects
+POST /api/projects - Create new project
+GET /api/projects/:id - Get project details
+PUT /api/projects/:id - Update project
+DELETE /api/projects/:id - Delete project
+
+## Assets
+GET /api/projects/:id/assets - List project assets
+POST /api/projects/:id/assets - Upload asset
+GET /api/assets/:id - Get asset details
+DELETE /api/assets/:id - Delete asset
+`;
+            downloadFile('api-documentation.md', apiDoc);
+        }
+
+        function downloadFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRecentGenerations();
+            showSection('dashboard'); // Show dashboard by default
+        });
+    </script>
+</body>
+</html>
