@@ -18,6 +18,8 @@ export function AIContentGenerator() {
   ]
 
   async function handleGenerate() {
+    console.log('🚀 AI Generation started:', { type: activeTab, prompt })
+    
     if (!prompt.trim()) {
       setError('Please enter a prompt')
       return
@@ -26,21 +28,27 @@ export function AIContentGenerator() {
     setGenerating(true)
     setError(null)
     setResult(null)
+    console.log('📋 Generation parameters:', { type: activeTab, prompt, style: 'standard' })
 
     try {
+      console.log('🔄 Calling API generateContent...')
       const generation = await api.generateContent(activeTab, prompt, 'standard')
+      console.log('✅ API response received:', generation)
       
       if (generation.result_url) {
         setResult({ url: generation.result_url, type: activeTab })
         setPrompt('')
+        console.log('🎯 Generation successful! Result URL:', generation.result_url)
       } else {
+        console.error('❌ Generation failed: No result URL in response')
         setError('Generation completed but no result URL')
       }
     } catch (err: any) {
-      console.error('Generation error:', err)
+      console.error('💥 Generation error:', err)
       setError(err.message || 'Failed to generate content')
     } finally {
       setGenerating(false)
+      console.log('🏁 Generation process completed')
     }
   }
 
@@ -60,7 +68,10 @@ export function AIContentGenerator() {
       {/* Tabs */}
       <div className="flex space-x-2 mb-6 border-b border-gray-200 dark:border-gray-700">
         <button
-          onClick={() => setActiveTab('image')}
+          onClick={() => {
+            console.log('🎨 Tab switched to: Image')
+            setActiveTab('image')
+          }}
           className={`flex items-center space-x-2 px-4 py-2 border-b-2 transition-colors ${
             activeTab === 'image'
               ? 'border-indigo-600 text-indigo-600'
@@ -71,7 +82,10 @@ export function AIContentGenerator() {
           <span className="font-medium">Image</span>
         </button>
         <button
-          onClick={() => setActiveTab('video')}
+          onClick={() => {
+            console.log('🎥 Tab switched to: Video')
+            setActiveTab('video')
+          }}
           className={`flex items-center space-x-2 px-4 py-2 border-b-2 transition-colors ${
             activeTab === 'video'
               ? 'border-indigo-600 text-indigo-600'
@@ -82,7 +96,10 @@ export function AIContentGenerator() {
           <span className="font-medium">Video</span>
         </button>
         <button
-          onClick={() => setActiveTab('audio')}
+          onClick={() => {
+            console.log('🎵 Tab switched to: Audio')
+            setActiveTab('audio')
+          }}
           className={`flex items-center space-x-2 px-4 py-2 border-b-2 transition-colors ${
             activeTab === 'audio'
               ? 'border-indigo-600 text-indigo-600'
