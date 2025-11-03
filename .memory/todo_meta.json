@@ -3,80 +3,45 @@
     "Coordinator": {
       "1": {
         "id": "1",
-        "content": "Comprehensive Application Testing & Bug Fixing",
-        "details": "Test every section, button, link, form, and functionality in the Create DAT 4ME app. Fix all issues found. Continue until AI image generation actually produces a real generated image.",
-        "status": "completed",
+        "content": "Implement Dashboard Corrections and Enhancements",
+        "details": "Based on user feedback image, implement specific dashboard improvements:\n1. Add tooltips/labels to clarify change indicators in summary stats\n2. Convert AI prompt input to multi-line textarea\n3. Replace generic 'AI Generated' cards with actual content previews\n4. Add interactive voice preview with play buttons and voice selection\n5. Improve visual hierarchy and space utilization",
+        "status": "pending",
         "priority": "high"
       },
       "2": {
         "id": "2",
-        "content": "Test Basic Navigation & UI Structure",
-        "details": "1. Test all navigation buttons (Dashboard, Pre-Planning, AI Selection, Script Writing, Assets, Analytics) 2. Check section visibility/hiding 3. Test responsive design 4. Fix any broken navigation",
-        "status": "completed",
+        "content": "Enhance Summary Statistics Cards",
+        "details": "- Add clear labels or tooltips for change indicators (+2, -2, etc.)\n- Specify time periods (Today, Last 7 days, etc.)\n- Improve visual indicators for pending reviews reduction\n- Make the statistics more meaningful and actionable",
+        "status": "pending",
         "priority": "high"
       },
       "3": {
         "id": "3",
-        "content": "Test AI Content Generator Section",
-        "details": "1. Test Style dropdown 2. Test AI Prompt input field 3. Test voice input button 4. Test Generate with AI button 5. Test Recent Generations display 6. Test Voice Preview section 7. Fix all broken functionality",
-        "status": "completed",
+        "content": "Improve AI Prompt Input Interface",
+        "details": "- Convert single-line input to multi-line textarea\n- Add dynamic resizing as user types\n- Improve prompt crafting experience\n- Better visual feedback for prompt length and complexity",
+        "status": "pending",
         "priority": "high"
       },
       "4": {
         "id": "4",
-        "content": "Test Script Writing Studio",
-        "details": "1. Test script editor functionality 2. Test voice input button 3. Test script templates 4. Test word/character counting 5. Test save functionality 6. Test recent scripts display 7. Fix any issues",
-        "status": "completed",
+        "content": "Enhance Recent Generations Section",
+        "details": "- Replace generic 'AI Generated' cards with actual content previews\n- Add content snippets, thumbnails, or audio previews\n- Include timestamp, style used, and generation parameters\n- Add action buttons (View Full, Edit, Download, Delete)\n- Make cards more informative and actionable",
+        "status": "pending",
         "priority": "high"
       },
       "5": {
         "id": "5",
-        "content": "Test Pre-Planning Workspace",
-        "details": "1. Test planning checklist checkboxes 2. Test project timeline display 3. Test New Plan button 4. Fix any broken functionality",
-        "status": "completed",
-        "priority": "medium"
+        "content": "Implement Interactive Voice Preview",
+        "details": "- Add play button functionality for voice testing\n- Create voice selection dropdown with different AI voices\n- Add text input field for custom voice preview\n- Integrate actual voice generation capabilities\n- Provide audio controls (play, pause, volume)",
+        "status": "pending",
+        "priority": "high"
       },
       "6": {
         "id": "6",
-        "content": "Test AI Selection Assistant",
-        "details": "1. Test decision type dropdown 2. Test AI helper responses 3. Test recommendations display 4. Fix any issues",
-        "status": "completed",
+        "content": "Test and Validate Dashboard Improvements",
+        "details": "- Test all new interactive elements\n- Verify mobile responsiveness\n- Ensure accessibility compliance\n- Validate that all corrections from user feedback are implemented\n- Final quality assurance and deployment",
+        "status": "pending",
         "priority": "medium"
-      },
-      "7": {
-        "id": "7",
-        "content": "Test Assets Section",
-        "details": "1. ✅ Test drag and drop upload - Working perfectly with Supabase integration 2. ✅ Test file filtering - Implemented with proper filtering logic 3. ✅ Test image grid display - Real images display from Supabase storage 4. ✅ Test modal previews - Image modal shows actual uploaded images 5. ✅ Test Supabase integration - Real file upload to 'assets' bucket with public URLs 6. ✅ Fix upload/display issues - Replaced simulated uploads with actual Supabase storage uploads, images display correctly, upload progress shows real-time updates",
-        "status": "completed",
-        "priority": "high"
-      },
-      "8": {
-        "id": "8",
-        "content": "Test Analytics Section",
-        "details": "1. ✅ Test analytics display - Enhanced with dynamic data tracking and real-time updates 2. ✅ Test charts and metrics - Implemented performance metrics and usage statistics with live data 3. ✅ Fix any broken analytics - Added comprehensive analytics tracking system with localStorage persistence, dynamic display updates, and enhanced export functionality with detailed reporting",
-        "status": "completed",
-        "priority": "medium"
-      },
-      "9": {
-        "id": "9",
-        "content": "Fix Voice Recognition System",
-        "details": "1. ✅ Test speech-to-text in all input fields - Enhanced with better browser compatibility checks and automatic button hiding for unsupported browsers 2. ✅ Test text-to-speech functionality - Improved with comprehensive error handling and permission checks 3. ✅ Test AI voice preview buttons - Enhanced with better browser compatibility and fallback handling 4. ✅ Fix voice recognition errors - Added comprehensive error handling for different error types (not-allowed, network, audio-capture, etc.) with user-friendly messages 5. ✅ Ensure smooth voice interactions - Added microphone permission checks, better status updates, and improved user guidance for troubleshooting",
-        "status": "completed",
-        "priority": "high"
-      },
-      "10": {
-        "id": "10",
-        "content": "Implement Real AI Image Generation",
-        "details": "1. Integrate with actual AI image generation API 2. Test image generation with real prompts 3. Fix loading states and error handling 4. Ensure generated images display properly 5. Test all image generation workflows",
-        "status": "completed",
-        "priority": "high"
-      },
-      "11": {
-        "id": "11",
-        "content": "Final Testing & Quality Assurance",
-        "details": "1. Test complete user workflows end-to-end 2. Check for console errors 3. Test all buttons and links 4. Verify all data persistence 5. Test responsive design on different screen sizes 6. Only ask user to test after everything works perfectly",
-        "status": "completed",
-        "priority": "high"
       }
     }
   }
