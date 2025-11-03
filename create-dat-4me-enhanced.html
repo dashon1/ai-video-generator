@@ -20,6 +20,7 @@
                     <button onclick="showSection('dashboard')" class="text-sm text-gray-700 hover:text-indigo-600">Dashboard</button>
                     <button onclick="showSection('script')" class="text-sm text-gray-700 hover:text-indigo-600">Script Writing</button>
                     <button onclick="showSection('preplanning')" class="text-sm text-gray-700 hover:text-indigo-600">Pre-Planning</button>
+                    <button onclick="showSection('guided-architecture')" class="text-sm text-gray-700 hover:text-indigo-600">Guided Architecture Generator</button>
                     <button onclick="showSection('ai-selection')" class="text-sm text-gray-700 hover:text-indigo-600">AI Selection</button>
                     <button onclick="showSection('assets')" class="text-sm text-gray-700 hover:text-indigo-600">Assets</button>
                     <button onclick="showSection('analytics')" class="text-sm text-gray-700 hover:text-indigo-600">Analytics</button>
@@ -703,6 +704,80 @@
                         <div class="flex items-center justify-between py-2">
                             <span class="text-sm text-gray-700">Voice input session completed</span>
                             <span class="text-xs text-gray-500">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guided Architecture Generator Section -->
+        <section id="guided-architecture" class="section hidden">
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Guided Architecture Generator</h2>
+                        <button onclick="startArchitectureInterview()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
+                            Start Interview
+                        </button>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-blue-800">About Architecture Generator</h3>
+                                <div class="mt-2 text-sm text-blue-700">
+                                    <p>Let AI interview you to create a complete application architecture. We'll ask one question at a time and fill a template, then generate production-ready outputs when you say "Finalize".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interview Interface -->
+                    <div id="architectureInterview" class="hidden">
+                        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Architecture Interview</h3>
+                                <span class="text-sm text-gray-500" id="interviewProgress">Question 1 of 8</span>
+                            </div>
+                            
+                            <div id="currentQuestion" class="mb-4">
+                                <p class="text-gray-800 mb-2">Welcome! Let's build your app architecture together.</p>
+                                <p class="text-sm text-gray-600 mb-4">What type of application do you want to build?</p>
+                                <div class="space-y-2">
+                                    <button onclick="answerQuestion('web')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">Web Application</button>
+                                    <button onclick="answerQuestion('mobile')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">Mobile App</button>
+                                    <button onclick="answerQuestion('api')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">API/Backend</button>
+                                    <button onclick="answerQuestion('dont-know')" class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50 text-indigo-600 font-medium">I don't know</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Memory/Progress Summary -->
+                        <div class="bg-white border rounded-lg p-4">
+                            <h4 class="font-medium text-gray-900 mb-2">Current Architecture Summary</h4>
+                            <div id="architectureSummary" class="text-sm text-gray-600">
+                                <p>Your selections will appear here as you answer questions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Architecture Output -->
+                    <div id="architectureOutput" class="hidden">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-green-800">Generated Architecture</h3>
+                                <div class="space-x-2">
+                                    <button onclick="exportSQL()" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">Export SQL</button>
+                                    <button onclick="exportERDiagram()" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">ER Diagram</button>
+                                    <button onclick="exportAPIs()" class="bg-purple-600 text-white px-3 py-1 rounded text-sm hover:bg-purple-700">API Docs</button>
+                                </div>
+                            </div>
+                            <pre id="architectureJSON" class="bg-white border rounded p-4 text-sm overflow-auto max-h-96"></pre>
                         </div>
                     </div>
                 </div>
@@ -2557,6 +2632,266 @@ NARRATION: "Get yours today at [website/phone]"`,
                     }
                 });
             }
+
+        // Guided Architecture Generator Functions
+        let architectureData = {};
+        let currentQuestionIndex = 0;
+        const questions = [
+            {
+                question: "What type of application do you want to build?",
+                examples: ["Web Application", "Mobile App", "API/Backend", "Desktop Application"],
+                why: "This determines the technology stack and deployment strategy.",
+                key: "appType"
+            },
+            {
+                question: "What's your primary target audience?",
+                examples: ["Business users", "Developers", "General consumers", "Enterprise"],
+                why: "Affects UX design, performance requirements, and security needs.",
+                key: "audience"
+            },
+            {
+                question: "What core features do you need?",
+                examples: ["User authentication", "File uploads", "Real-time chat", "Payment processing", "Analytics"],
+                why: "Defines the main functionality and required integrations.",
+                key: "features"
+            },
+            {
+                question: "What's your preferred database?",
+                examples: ["PostgreSQL", "MySQL", "MongoDB", "SQLite"],
+                why: "Different databases excel at different types of data and queries.",
+                key: "database"
+            },
+            {
+                question: "Do you need user authentication?",
+                examples: ["Yes - Social auth", "Yes - Email/Password", "Yes - Both", "No - Public access"],
+                why: "Authentication affects security, database design, and user experience.",
+                key: "auth"
+            },
+            {
+                question: "What's your expected user base?",
+                examples: ["1-100 users", "100-1K users", "1K-10K users", "10K+ users"],
+                why: "Affects hosting, scaling, and performance considerations.",
+                key: "scale"
+            },
+            {
+                question: "Do you need file storage?",
+                examples: ["Images only", "Documents only", "Videos/media", "No storage needed"],
+                why: "File storage requires specific services and increases costs.",
+                key: "storage"
+            },
+            {
+                question: "Any specific integrations needed?",
+                examples: ["Payment (Stripe)", "Email service", "SMS notifications", "Social media", "None"],
+                why: "Third-party integrations affect architecture and dependencies.",
+                key: "integrations"
+            }
+        ];
+
+        function startArchitectureInterview() {
+            architectureData = {};
+            currentQuestionIndex = 0;
+            document.getElementById('architectureInterview').classList.remove('hidden');
+            document.getElementById('architectureOutput').classList.add('hidden');
+            showCurrentQuestion();
+        }
+
+        function showCurrentQuestion() {
+            const interviewDiv = document.getElementById('architectureInterview');
+            const progress = document.getElementById('interviewProgress');
+            const questionDiv = document.getElementById('currentQuestion');
+            
+            progress.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            
+            if (currentQuestionIndex >= questions.length) {
+                finalizeArchitecture();
+                return;
+            }
+            
+            const q = questions[currentQuestionIndex];
+            questionDiv.innerHTML = `
+                <p class="text-gray-800 mb-2">${q.question}</p>
+                <p class="text-sm text-gray-600 mb-4">Why this matters: ${q.why}</p>
+                <p class="text-sm text-gray-500 mb-4">Choose one or more:</p>
+                <div class="space-y-2">
+                    ${q.examples.map((example, i) => 
+                        `<button onclick="answerQuestion('${example.toLowerCase().replace(/[^a-z0-9]/g, '-')}')" 
+                                class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50">${example}</button>`
+                    ).join('')}
+                    <button onclick="answerQuestion('dont-know')" 
+                            class="w-full text-left p-3 bg-white border rounded-lg hover:bg-gray-50 text-indigo-600 font-medium">
+                        I don't know
+                    </button>
+                </div>
+            `;
+        }
+
+        function answerQuestion(answer) {
+            const currentQ = questions[currentQuestionIndex];
+            architectureData[currentQ.key] = answer;
+            
+            // Handle "I don't know" with safe defaults
+            if (answer === 'dont-know') {
+                const defaults = {
+                    appType: 'web',
+                    audience: 'general-consumers',
+                    features: 'user-authentication,file-uploads',
+                    database: 'postgresql',
+                    auth: 'yes-email-password',
+                    scale: '100-1k-users',
+                    storage: 'images-only',
+                    integrations: 'none'
+                };
+                architectureData[currentQ.key] = defaults[currentQ.key];
+            }
+            
+            currentQuestionIndex++;
+            updateArchitectureSummary();
+            showCurrentQuestion();
+        }
+
+        function updateArchitectureSummary() {
+            const summaryDiv = document.getElementById('architectureSummary');
+            const summary = Object.entries(architectureData).map(([key, value]) => {
+                const labels = {
+                    appType: 'App Type',
+                    audience: 'Target Audience',
+                    features: 'Core Features',
+                    database: 'Database',
+                    auth: 'Authentication',
+                    scale: 'Scale',
+                    storage: 'Storage',
+                    integrations: 'Integrations'
+                };
+                return `<span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2 mb-1">
+                    ${labels[key]}: ${value}
+                </span>`;
+            }).join('');
+            
+            summaryDiv.innerHTML = summary || '<p>Your selections will appear here as you answer questions.</p>';
+        }
+
+        function finalizeArchitecture() {
+            document.getElementById('architectureInterview').classList.add('hidden');
+            document.getElementById('architectureOutput').classList.remove('hidden');
+            
+            // Generate architecture JSON
+            const architecture = {
+                app: {
+                    name: "DAT4ME Application",
+                    type: architectureData.appType,
+                    description: "DAT4ME Project Management Platform"
+                },
+                database: {
+                    type: architectureData.database,
+                    tables: generateTableSchema(),
+                    rls: true
+                },
+                authentication: architectureData.auth !== 'no-public-access',
+                features: architectureData.features.split(','),
+                scale: architectureData.scale,
+                storage: architectureData.storage,
+                integrations: architectureData.integrations
+            };
+            
+            document.getElementById('architectureJSON').textContent = JSON.stringify(architecture, null, 2);
+        }
+
+        function generateTableSchema() {
+            const schemas = {
+                'postgresql': [
+                    {
+                        table: 'users',
+                        columns: ['id UUID PRIMARY KEY', 'email VARCHAR UNIQUE', 'created_at TIMESTAMP'],
+                        rls: true
+                    },
+                    {
+                        table: 'projects',
+                        columns: ['id UUID PRIMARY KEY', 'title VARCHAR', 'user_id UUID REFERENCES users(id)', 'created_at TIMESTAMP'],
+                        rls: true
+                    },
+                    {
+                        table: 'assets',
+                        columns: ['id UUID PRIMARY KEY', 'name VARCHAR', 'project_id UUID REFERENCES projects(id)', 'created_at TIMESTAMP'],
+                        rls: true
+                    }
+                ]
+            };
+            return schemas[architectureData.database] || schemas.postgresql;
+        }
+
+        function exportSQL() {
+            const content = generateSQLSchema();
+            downloadFile('schema.sql', content);
+        }
+
+        function generateSQLSchema() {
+            const tables = generateTableSchema();
+            return tables.map(table => {
+                const columns = table.columns.join(', ');
+                const constraints = table.id ? `${table.id}, ` : '';
+                return `CREATE TABLE ${table.table} (\n  ${constraints}${columns}\n);\n\n-- RLS Policies\nALTER TABLE ${table.table} ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "${table.table}_policy" ON ${table.table} USING (true);`;
+            }).join('\n\n');
+        }
+
+        function exportERDiagram() {
+            const mermaid = `
+erDiagram
+    USERS {
+        uuid id PK
+        varchar email
+        timestamp created_at
+    }
+    PROJECTS {
+        uuid id PK
+        varchar title
+        uuid user_id FK
+        timestamp created_at
+    }
+    ASSETS {
+        uuid id PK
+        varchar name
+        uuid project_id FK
+        timestamp created_at
+    }
+    USERS ||--o{ PROJECTS : creates
+    PROJECTS ||--o{ ASSETS : contains
+`;
+            downloadFile('er-diagram.md', mermaid);
+        }
+
+        function exportAPIs() {
+            const apiDoc = `# API Endpoints
+
+## Authentication
+POST /auth/signup - Create user account
+POST /auth/login - User login
+POST /auth/logout - User logout
+
+## Projects
+GET /api/projects - List user projects
+POST /api/projects - Create new project
+GET /api/projects/:id - Get project details
+PUT /api/projects/:id - Update project
+DELETE /api/projects/:id - Delete project
+
+## Assets
+GET /api/projects/:id/assets - List project assets
+POST /api/projects/:id/assets - Upload asset
+GET /api/assets/:id - Get asset details
+DELETE /api/assets/:id - Delete asset
+`;
+            downloadFile('api-documentation.md', apiDoc);
+        }
+
+        function downloadFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
     </script>
 </body>
 </html>
