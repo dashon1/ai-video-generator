@@ -20,8 +20,9 @@
                     <button onclick="showSection('dashboard')" class="text-sm text-gray-700 hover:text-indigo-600">Dashboard</button>
                     <button onclick="showSection('script')" class="text-sm text-gray-700 hover:text-indigo-600">Script Writing</button>
                     <button onclick="showSection('preplanning')" class="text-sm text-gray-700 hover:text-indigo-600">Pre-Planning</button>
+                    <button onclick="showSection('ai-selection')" class="text-sm text-gray-700 hover:text-indigo-600">AI Selection</button>
                     <button onclick="showSection('assets')" class="text-sm text-gray-700 hover:text-indigo-600">Assets</button>
-                    <button onclick="showSection('ai-selection')" class="text-sm text-gray-700 hover:text-indigo-600">AI Assistant</button>
+                    <button onclick="showSection('analytics')" class="text-sm text-gray-700 hover:text-indigo-600">Analytics</button>
                 </div>
             </div>
         </div>
@@ -268,7 +269,7 @@
                                 placeholder="Start writing your script here..."></textarea>
                             
                             <!-- Voice Input Button -->
-                            <button data-voice-btn onclick="startVoiceInput()" 
+                            <button onclick="startVoiceInput('scriptEditor')" 
                                     class="absolute bottom-4 right-4 p-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full transition-all"
                                     title="Voice Input">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -313,6 +314,14 @@
                             <button onclick="saveScript()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
                                 Save Script
                             </button>
+                        </div>
+                        
+                        <!-- Recent Scripts -->
+                        <div class="mt-6">
+                            <h4 class="text-sm font-medium text-gray-700 mb-3">Recent Scripts</h4>
+                            <div class="space-y-2" id="recentScriptsList">
+                                <!-- Recent scripts will appear here -->
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -531,6 +540,86 @@
                             <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
                         <p class="text-xs mt-2 text-gray-600 truncate">cyborg-portrait-1.png</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section hidden">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Analytics</h2>
+                    <button onclick="exportAnalytics()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                        Export Report
+                    </button>
+                </div>
+                
+                <!-- Analytics Dashboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Performance Metrics -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Performance Metrics</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Total Projects</span>
+                                <span class="text-lg font-semibold text-gray-900">12</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Completed Scripts</span>
+                                <span class="text-lg font-semibold text-gray-900">8</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Generated Images</span>
+                                <span class="text-lg font-semibold text-gray-900">24</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Voice Sessions</span>
+                                <span class="text-lg font-semibold text-gray-900">15</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Usage Statistics -->
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Usage Statistics</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Most Used Voice</span>
+                                <span class="text-sm font-medium text-gray-900">Narrator AI</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Popular Style</span>
+                                <span class="text-sm font-medium text-gray-900">Cinematic</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Avg. Script Length</span>
+                                <span class="text-sm font-medium text-gray-900">1,250 words</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Success Rate</span>
+                                <span class="text-sm font-medium text-green-600">94%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="mt-6 bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between py-2 border-b border-gray-200">
+                            <span class="text-sm text-gray-700">Generated AI image for "Product showcase video"</span>
+                            <span class="text-xs text-gray-500">2 minutes ago</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-gray-200">
+                            <span class="text-sm text-gray-700">Completed script for "Testimonial video"</span>
+                            <span class="text-xs text-gray-500">15 minutes ago</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-sm text-gray-700">Voice input session completed</span>
+                            <span class="text-xs text-gray-500">1 hour ago</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1046,6 +1135,17 @@
             currentSection = sectionId;
             
             // Load section-specific data
+            switch(sectionId) {
+                case 'script':
+                    loadRecentScripts();
+                    break;
+                case 'dashboard':
+                    loadRecentGenerations();
+                    break;
+                case 'preplanning':
+                    loadPlanningState();
+                    break;
+            }
             if (sectionId === 'dashboard') {
                 loadRecentGenerations();
             }
@@ -1130,11 +1230,50 @@ NARRATION: "Get yours today at [website/phone]"`,
             const content = document.getElementById('scriptEditor').value;
             if (content.trim()) {
                 // Save to local storage for demo
-                localStorage.setItem('dat4me-script', content);
+                const timestamp = new Date().toISOString();
+                const savedScripts = JSON.parse(localStorage.getItem('dat4me-scripts') || '[]');
+                savedScripts.unshift({
+                    content: content.substring(0, 100) + (content.length > 100 ? '...' : ''),
+                    fullContent: content,
+                    timestamp: timestamp,
+                    wordCount: content.trim().split(/\s+/).length
+                });
+                
+                // Keep only last 5 scripts
+                const scriptsToKeep = savedScripts.slice(0, 5);
+                localStorage.setItem('dat4me-scripts', JSON.stringify(scriptsToKeep));
+                
+                loadRecentScripts();
                 alert('Script saved successfully!');
             } else {
                 alert('Please write some content before saving.');
             }
+        }
+
+        function loadRecentScripts() {
+            const recentScriptsList = document.getElementById('recentScriptsList');
+            const savedScripts = JSON.parse(localStorage.getItem('dat4me-scripts') || '[]');
+            
+            if (savedScripts.length === 0) {
+                recentScriptsList.innerHTML = '<p class="text-xs text-gray-500">No saved scripts yet</p>';
+                return;
+            }
+            
+            recentScriptsList.innerHTML = savedScripts.map(script => `
+                <div onclick="loadScript('${script.fullContent.replace(/'/g, "\\'")}')" 
+                     class="p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                    <div class="flex justify-between items-start">
+                        <p class="text-sm text-gray-700 flex-1">${script.content}</p>
+                        <span class="text-xs text-gray-500 ml-2">${script.wordCount}w</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">${new Date(script.timestamp).toLocaleDateString()}</p>
+                </div>
+            `).join('');
+        }
+
+        function loadScript(content) {
+            document.getElementById('scriptEditor').value = content;
+            updateScriptStats();
         }
 
         function openVoiceSelectorForSelection(voiceId) {
@@ -1243,11 +1382,54 @@ NARRATION: "Get yours today at [website/phone]"`,
 
         // Pre-Planning Functions
         function newPlan() {
-            // Load saved plan or initialize new one
-            const savedPlan = localStorage.getItem('dat4me-plan');
-            if (savedPlan) {
-                const plan = JSON.parse(savedPlan);
-                document.getElementById('planningSteps').innerHTML = plan.stepsHTML;
+            // Initialize a new plan with empty checkboxes
+            const planningSteps = document.getElementById('planningSteps');
+            const checkboxes = planningSteps.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            
+            // Clear any saved plan
+            localStorage.removeItem('dat4me-plan');
+            alert('New plan started! Check off items as you complete them.');
+        }
+
+        // Add event listeners to save checklist state
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add change listeners to planning checkboxes
+            const planningCheckboxes = document.querySelectorAll('#planningSteps input[type="checkbox"]');
+            planningCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    savePlanningState();
+                });
+            });
+            
+            // Load saved planning state
+            loadPlanningState();
+        });
+
+        function savePlanningState() {
+            const planningSteps = document.getElementById('planningSteps');
+            const checkboxes = planningSteps.querySelectorAll('input[type="checkbox"]');
+            const states = {};
+            
+            checkboxes.forEach(cb => {
+                states[cb.id] = cb.checked;
+            });
+            
+            localStorage.setItem('dat4me-planning-state', JSON.stringify(states));
+        }
+
+        function loadPlanningState() {
+            const savedStates = localStorage.getItem('dat4me-planning-state');
+            if (savedStates) {
+                const states = JSON.parse(savedStates);
+                const planningSteps = document.getElementById('planningSteps');
+                const checkboxes = planningSteps.querySelectorAll('input[type="checkbox"]');
+                
+                checkboxes.forEach(cb => {
+                    if (states[cb.id]) {
+                        cb.checked = true;
+                    }
+                });
             }
         }
 
@@ -1442,13 +1624,89 @@ NARRATION: "Get yours today at [website/phone]"`,
             speakText(text, 'narrator-ai');
         }
 
+        // Analytics Functions
+        function exportAnalytics() {
+            // Simulate analytics export
+            const data = {
+                timestamp: new Date().toISOString(),
+                projects: 12,
+                scripts: 8,
+                images: 24,
+                voiceSessions: 15,
+                successRate: 94
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'analytics-report.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('Analytics report exported successfully!');
+        }
+
+        function showGeneratedImageModal(prompt, style) {
+            const modal = document.getElementById('imageModal');
+            const modalContent = modal.querySelector('.relative');
+            
+            // Create generated content display
+            modalContent.innerHTML = `
+                <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white text-2xl z-10">×</button>
+                <div class="bg-white rounded-lg p-6 max-w-2xl">
+                    <div class="mb-4">
+                        <h3 class="text-lg font-semibold mb-2">Generated Content</h3>
+                        <p class="text-sm text-gray-600"><strong>Style:</strong> ${style}</p>
+                        <p class="text-sm text-gray-600"><strong>Prompt:</strong> "${prompt}"</p>
+                    </div>
+                    <div class="w-full h-64 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <p class="text-lg font-medium mb-2">AI Generated Image</p>
+                            <p class="text-sm">${style} style: ${prompt}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="downloadGeneratedContent()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                            Download
+                        </button>
+                        <button onclick="regenerateImage()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                            Regenerate
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function downloadGeneratedContent() {
+            // Simulate download
+            alert('Download functionality would save the generated image here.');
+        }
+
+        function regenerateImage() {
+            closeImageModal();
+            // Could trigger regeneration logic here
+            alert('Regeneration would create a new variation of the image.');
+        }
+
         // AI Image Generation
         function generateAIImage() {
-            const prompt = document.querySelector('input[placeholder="Describe what you want to create..."]').value;
+            const promptInput = document.getElementById('aiPromptInput');
+            const styleSelect = document.querySelector('select');
+            
+            const prompt = promptInput.value.trim();
+            const selectedStyle = styleSelect ? styleSelect.value : 'Standard';
+            
             if (!prompt) {
                 alert('Please enter a description for the AI image.');
+                promptInput.focus();
                 return;
             }
+            
+            // Combine style with prompt for better generation
+            const fullPrompt = `${selectedStyle} style: ${prompt}`;
             
             // Simulate AI generation
             const recentGenerations = document.getElementById('recentGenerations');
@@ -1457,7 +1715,7 @@ NARRATION: "Get yours today at [website/phone]"`,
             placeholder.innerHTML = `
                 <div class="text-center">
                     <div class="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                    <p class="text-sm text-gray-600">Generating: "${prompt.substring(0, 20)}..."</p>
+                    <p class="text-sm text-gray-600">Generating ${selectedStyle} style: "${prompt.substring(0, 20)}..."</p>
                 </div>
             `;
             recentGenerations.prepend(placeholder);
@@ -1465,9 +1723,9 @@ NARRATION: "Get yours today at [website/phone]"`,
             // Simulate successful generation
             setTimeout(() => {
                 placeholder.innerHTML = `
-                    <div class="relative">
-                        <div class="w-full h-32 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
-                            <p class="text-white font-medium">AI Generated</p>
+                    <div class="relative cursor-pointer" onclick="showGeneratedImageModal('${prompt}', '${selectedStyle}')">
+                        <div class="w-full h-32 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center hover:from-blue-500 hover:to-purple-600 transition-all">
+                            <p class="text-white font-medium">AI Generated<br><span class="text-xs">${selectedStyle} Style</span></p>
                         </div>
                         <p class="text-xs mt-1 text-gray-600 max-w-full truncate" title="${prompt}">"${prompt}"</p>
                     </div>
