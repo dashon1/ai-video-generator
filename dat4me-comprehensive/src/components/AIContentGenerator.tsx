@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Wand2, Image as ImageIcon, Video, Music, Loader2 } from 'lucide-react'
 import { api } from '../lib/supabase'
+import { SafeImage } from './SafeImage'
 
 export function AIContentGenerator() {
   const [activeTab, setActiveTab] = useState<'image' | 'video' | 'audio'>('video')
@@ -140,10 +141,13 @@ export function AIContentGenerator() {
               Generation complete!
             </p>
             {result.type === 'image' && (
-              <img
+              <SafeImage
                 src={result.url}
                 alt="Generated content"
                 className="w-full h-48 object-cover rounded-lg"
+                fallbackText="Generated content"
+                width={400}
+                height={192}
               />
             )}
             {result.type === 'audio' && (

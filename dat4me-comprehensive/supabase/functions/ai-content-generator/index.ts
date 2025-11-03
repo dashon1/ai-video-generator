@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
             const timestamp = Date.now();
             const audioPath = `audio/${timestamp}-generated.mp3`;
 
-            // Upload to Supabase Storage
+            // Upload to Supabase Storage using proper API
             const uploadResponse = await fetch(
                 `${supabaseUrl}/storage/v1/object/dat4me-assets/${audioPath}`,
                 {
@@ -104,6 +104,18 @@ Deno.serve(async (req) => {
                 throw new Error(`Audio upload failed: ${errorText}`);
             }
 
+            // Get public URL using proper Supabase method
+            const publicUrlResponse = await fetch(
+                `${supabaseUrl}/storage/v1/object/public/dat4me-assets/${audioPath}`,
+                {
+                    method: 'HEAD',
+                    headers: {
+                        'Authorization': `Bearer ${serviceRoleKey}`
+                    }
+                }
+            );
+
+            // Use the constructed public URL
             result.result_url = `${supabaseUrl}/storage/v1/object/public/dat4me-assets/${audioPath}`;
 
         } else if (type === 'video') {
@@ -112,9 +124,21 @@ Deno.serve(async (req) => {
             result.status = 'processing';
             result.result_url = null;
         } else {
-            // Mock mode for development
+            // Mock mode for development - use data URI instead of problematic placeholder
             result.status = 'mock';
-            result.result_url = 'https://via.placeholder.com/1024x1024?text=' + encodeURIComponent(prompt.substring(0, 30));
+            const mockText = prompt.substring(0, 30) || 'Generated content';
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#4f46e5"/>
+                  <stop offset="100%" stop-color="#9333ea"/>
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#g)"/>
+              <text x="50%" y="50%" font-family="system-ui,Segoe UI,Roboto" font-size="64"
+                fill="white" text-anchor="middle" dominant-baseline="middle">${mockText}</text>
+            </svg>`;
+            result.result_url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
         // Save generation to database

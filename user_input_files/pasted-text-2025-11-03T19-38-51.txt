@@ -1,0 +1,297 @@
+agent.minimax.io/:1 <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes">
+/chat?id=329738813423746:1 <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes">
+ Scrollbar test exception: TypeError: Cannot read properties of null (reading 'appendChild')
+(anonymous) @ main.71e389b5.js:926
+ Initializing VNC connection
+ RFB constructor type: undefined
+ RFB is not a function. Type: undefined
+initVNC @ /vnc/?host=172.17.14…329738813423746:152
+ Link interceptor injected successfully
+/chat?id=329674356351204:1 <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes">
+ Scrollbar test exception: TypeError: Cannot read properties of null (reading 'appendChild')
+(anonymous) @ main.71e389b5.js:926
+ Initializing VNC connection
+ RFB constructor type: undefined
+ RFB is not a function. Type: undefined
+initVNC @ /vnc/?host=172.17.14…329674356351204:152
+ Link interceptor injected successfully
+ Scrollbar test exception: TypeError: Cannot read properties of null (reading 'appendChild')
+(anonymous) @ main.71e389b5.js:926
+ Initializing VNC connection
+ RFB constructor type: undefined
+ RFB is not a function. Type: undefined
+initVNC @ /vnc/?host=172.17.14…330156657266935:152
+ Link interceptor injected successfully
+chat?id=330156657266935:1 <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes">
+ Iframe 高亮脚本已加载
+ Enabling highlight
+ Received message from parent: [object Object]
+ Highlight toggle: false
+ Disabling highlight
+ Scrollbar test exception: TypeError: Cannot read properties of null (reading 'appendChild')
+(anonymous) @ main.71e389b5.js:926
+ Initializing VNC connection
+ RFB constructor type: function
+ Link interceptor injected successfully
+ WebSocket connection to 'wss://agent-internal.minimax.io/ws?host=172.17.150.206&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDM0ODYsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.bnnDOKufW5rw9rn_nfzPTKXJXTzdyZE6qjQ1zCs2u7s&chat_id=330156657266935' failed: 
+open @ main.71e389b5.js:4537
+ WebSocket on-error event
+_socketError @ main.71e389b5.js:13754
+ Failed when connecting: Connection closed (code: 1006)
+_fail @ main.71e389b5.js:14034
+t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://64k60tngkcx5.space.minimax.io&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2MTQ3NjUsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.eEgqCBa4GWnruqPPXaTHMXklxe8qQHujdQrFhnZQzrs&user_id=401093546773143555&device_id=67864007 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+feature_collector.js:23 using deprecated parameters for the initialization function; pass a single object instead
+H @ feature_collector.js:23
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=27161008 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 TypeError: V.slice is not a function
+    at 2110-036eb51750707415.js:8:1248
+    at aW (1dd3208c-6fbbf9e01dcb1c66.js:1:73242)
+    at oe (1dd3208c-6fbbf9e01dcb1c66.js:1:84683)
+    at ol (1dd3208c-6fbbf9e01dcb1c66.js:1:85321)
+    at or (1dd3208c-6fbbf9e01dcb1c66.js:1:85205)
+    at ol (1dd3208c-6fbbf9e01dcb1c66.js:1:86266)
+    at or (1dd3208c-6fbbf9e01dcb1c66.js:1:85205)
+    at ol (1dd3208c-6fbbf9e01dcb1c66.js:1:86266)
+    at or (1dd3208c-6fbbf9e01dcb1c66.js:1:85205)
+    at ol (1dd3208c-6fbbf9e01dcb1c66.js:1:86266)
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=57531927 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://62ylrs40wyt5.space.minimax.io&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=28368667 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://8drsu5f8yo9c.space.minimax.io&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://8drsu5f8yo9c.space.minimax.io/team&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://5w1c8kj8ttf4.space.minimax.io&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://8drsu5f8yo9c.space.minimax.io/projects&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://8drsu5f8yo9c.space.minimax.io/assets&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://8drsu5f8yo9c.space.minimax.io/analytics&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://8drsu5f8yo9c.space.minimax.io/settings&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=48354420 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=51233081 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=70748561 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=73695636 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://o212t2k6nhm1.space.minimax.io&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://o212t2k6nhm1.space.minimax.io/team&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://o212t2k6nhm1.space.minimax.io/analytics&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=82368212 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=47780160 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=26303897 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=76736129 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=47144225 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=86853355 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=77809783 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=14711442 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=61136997 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=29036327 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=33321585 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+main.71e389b5.js:926 Scrollbar test exception: TypeError: Cannot read properties of null (reading 'appendChild')
+(anonymous) @ main.71e389b5.js:926
+vnc/?host=172.17.155.139&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&chat_id=330156657266935:87 Initializing VNC connection
+vnc/?host=172.17.155.139&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&chat_id=330156657266935:134 RFB constructor type: undefined
+vnc/?host=172.17.155.139&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&chat_id=330156657266935:152 RFB is not a function. Type: undefined
+initVNC @ vnc/?host=172.17.155.139&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&chat_id=330156657266935:152
+VM1183366:39 Link interceptor injected successfully
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+errors.ts:21 Uncaught Error: TextModel got disposed before DiffEditorWidget model got reset
+
+Error: TextModel got disposed before DiffEditorWidget model got reset
+    at c.value (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:695:47270)
+    at u._deliver (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:910)
+    at u._deliverQueue (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1001)
+    at u.fire (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:71:1336)
+    at H.dispose (https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.js:679:14059)
+    at https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/401-4e034f95c73129fd.js:8:776990
+    at aQ (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:72865)
+    at aj (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:73071)
+    at od (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:88652)
+    at oc (https://cdn.hailuo.ai/mmx-agent/prod-web-va-0.1.568/_next/static/chunks/1dd3208c-6fbbf9e01dcb1c66.js:1:87930)
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=11588011 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://bgjmcg9a38ne.space.minimax.io&size=64:1  Failed to load resource: the server responded with a status of 404 ()
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=12880101 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=23889651 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=65815866 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=96830337 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=65807917 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=48495164 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=17764448 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=98383800 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=64958876 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=70271332 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=31892345 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=59124834 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
+1528-77d68c59cd131ec5.js:1 WebSocket 网络连接失败 wss://agent.minimax.io/connection/ws?app_id=3001&biz_id=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjU2NDY3MTIsInVzZXIiOnsiaWQiOiI0MDA5NDE2MzI5MzI2NDY5MjAiLCJuYW1lIjoiRGEgbWFjayIsImF2YXRhciI6Imh0dHBzOi8vY2RuLmhhaWx1b2FpLnZpZGVvL21vc3MvcHJvZC8yMDI1LTA3LTE0LTA3L3VzZXIvdXNlcl9hdmF0YXIvMTc1MjQ0ODA3OTA4NTIyODM0Ni1hdmF0YXJfNDAwOTQxNjMyOTMyNjQ2OTIwIiwiZGV2aWNlSUQiOiIzNDE4MzAyNSIsImlzQW5vbnltb3VzIjpmYWxzZX19.NuaH9Nw5MRhTTwnDYQyFUet5ArO2xRsHPsn7nhpAlOg&user_id=401093546773143555&device_id=75632685 CloseEvent
+window.console.error @ 1528-77d68c59cd131ec5.js:1
