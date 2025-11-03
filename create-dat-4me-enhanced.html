@@ -587,9 +587,9 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="assetsGrid">
                     <!-- Fixed demo images from Supabase -->
                     <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/ai-awakening-1.png')">
-                        <img src="https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/images/ai-generated/ai-awakening-1.png" 
+                        <img src="imgs/futuristic_ai_robot_high_tech_lab.jpg" 
                              alt="AI Awakening" 
-                             class="w-full h-32 object-cover rounded-lg">
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
                             <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
@@ -597,9 +597,9 @@
                     </div>
                     
                     <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/neural-consciousness-1.png')">
-                        <img src="https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/images/ai-generated/neural-consciousness-1.png" 
+                        <img src="imgs/3d_neural_network_glowing_nodes_visualization.jpg" 
                              alt="Neural Consciousness" 
-                             class="w-full h-32 object-cover rounded-lg">
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
                             <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
@@ -607,9 +607,9 @@
                     </div>
                     
                     <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/digital-consciousness-1.png')">
-                        <img src="https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/images/ai-generated/digital-consciousness-1.png" 
+                        <img src="imgs/digital-consciousness-neural-networks-data-streams.jpg" 
                              alt="Digital Consciousness" 
-                             class="w-full h-32 object-cover rounded-lg">
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
                             <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
@@ -617,9 +617,9 @@
                     </div>
                     
                     <div class="relative group cursor-pointer" onclick="openImageModal('ai-generated/cyborg-portrait-1.png')">
-                        <img src="https://kcnczikreywcnyxjsriu.supabase.co/storage/v1/object/public/images/ai-generated/cyborg-portrait-1.png" 
+                        <img src="imgs/detailed_cyborg_character_portrait_mechanical_enhancements_blue_eyes.jpg" 
                              alt="Cyborg Portrait" 
-                             class="w-full h-32 object-cover rounded-lg">
+                             class="w-full h-32 object-cover rounded-lg" onerror="this.style.display='none'">
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
                             <i data-lucide="eye" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
                         </div>
@@ -2215,7 +2215,8 @@ NARRATION: "Get yours today at [website/phone]"`,
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
                     <!-- Image with preview -->
                     <div class="relative cursor-pointer group" onclick="showGeneratedImageModal('${gen.prompt}', '${gen.style}', '${gen.imageUrl}')">
-                        <img src="${gen.imageUrl}" alt="AI Generated" class="w-full h-36 object-cover">
+                        <img src="${gen.imageUrl}" alt="AI Generated" class="w-full h-36 object-cover" 
+                             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE0NCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+'; this.alt='Image not available';"
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-200 flex items-center justify-center">
                             <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-white bg-opacity-90 px-3 py-1 rounded-full">
                                 <span class="text-xs text-gray-700">View Details</span>
