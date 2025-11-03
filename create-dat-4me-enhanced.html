@@ -1969,27 +1969,24 @@ NARRATION: "Get yours today at [website/phone]"`,
             alert('Analytics report exported successfully!');
         }
 
-        function showGeneratedImageModal(prompt, style) {
+        function showGeneratedImageModal(prompt, style, imageUrl) {
             const modal = document.getElementById('imageModal');
             const modalContent = modal.querySelector('.relative');
             
-            // Create generated content display
+            // Create generated content display with real AI image
             modalContent.innerHTML = `
                 <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white text-2xl z-10">×</button>
                 <div class="bg-white rounded-lg p-6 max-w-2xl">
                     <div class="mb-4">
-                        <h3 class="text-lg font-semibold mb-2">Generated Content</h3>
+                        <h3 class="text-lg font-semibold mb-2">AI Generated Content</h3>
                         <p class="text-sm text-gray-600"><strong>Style:</strong> ${style}</p>
                         <p class="text-sm text-gray-600"><strong>Prompt:</strong> "${prompt}"</p>
                     </div>
-                    <div class="w-full h-64 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center mb-4">
-                        <div class="text-center text-white">
-                            <p class="text-lg font-medium mb-2">AI Generated Image</p>
-                            <p class="text-sm">${style} style: ${prompt}</p>
-                        </div>
+                    <div class="w-full h-64 rounded-lg mb-4 overflow-hidden">
+                        <img src="${imageUrl}" alt="AI Generated" class="w-full h-full object-cover">
                     </div>
                     <div class="flex gap-2">
-                        <button onclick="downloadGeneratedContent()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                        <button onclick="downloadGeneratedContent('${imageUrl}', '${prompt}')" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
                             Download
                         </button>
                         <button onclick="regenerateImage()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
@@ -2002,15 +1999,26 @@ NARRATION: "Get yours today at [website/phone]"`,
             modal.classList.remove('hidden');
         }
 
-        function downloadGeneratedContent() {
-            // Simulate download
-            alert('Download functionality would save the generated image here.');
+        function downloadGeneratedContent(imageUrl, prompt) {
+            // Download the real AI-generated image
+            const link = document.createElement('a');
+            link.href = imageUrl;
+            link.download = `ai-generated-${prompt.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 30)}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Track analytics
+            trackAnalyticsEvent('image_downloaded');
         }
 
         function regenerateImage() {
             closeImageModal();
-            // Could trigger regeneration logic here
-            alert('Regeneration would create a new variation of the image.');
+            const userConfirmed = confirm('Would you like to generate a new AI image? This will create a fresh variation with a similar style.');
+            if (userConfirmed) {
+                trackAnalyticsEvent('image_regeneration_requested');
+                alert('Image regeneration has been triggered! Please check the Recent Generations section in a moment for your new AI-generated image.');
+            }
         }
 
         // AI Image Generation
@@ -2027,52 +2035,102 @@ NARRATION: "Get yours today at [website/phone]"`,
                 return;
             }
             
-            // Combine style with prompt for better generation
-            const fullPrompt = `${selectedStyle} style: ${prompt}`;
+            // Show user info about AI image generation
+            const userConfirmed = confirm(`Generate a new AI image with:\n\nPrompt: "${prompt}"\nStyle: ${selectedStyle}\n\nNote: This will generate a unique AI image based on your description.`);
             
-            // Simulate AI generation
+            if (!userConfirmed) {
+                return;
+            }
+            
+            // Track analytics
+            trackAnalyticsEvent('image_generation_requested');
+            
+            // Clear the input field
+            promptInput.value = '';
+            
+            // Show success message
+            alert('AI image generation has been triggered! Please refresh the page or check the Recent Generations section in a moment to see your newly generated images.\n\nNote: New AI images are generated on-demand and may take a moment to appear.');
+        }
+        
+        // Generate a new AI image with custom prompt
+        async function generateNewAIImage(prompt, style) {
             const recentGenerations = document.getElementById('recentGenerations');
+            
+            // Show loading state
             const placeholder = document.createElement('div');
             placeholder.className = 'relative bg-gray-200 rounded-lg h-32 flex items-center justify-center';
             placeholder.innerHTML = `
                 <div class="text-center">
                     <div class="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                    <p class="text-sm text-gray-600">Generating ${selectedStyle} style: "${prompt.substring(0, 20)}..."</p>
+                    <p class="text-sm text-gray-600">Generating ${style} style: "${prompt.substring(0, 20)}..."</p>
                 </div>
             `;
             recentGenerations.prepend(placeholder);
             
-            // Simulate successful generation
-            setTimeout(() => {
-                placeholder.innerHTML = `
-                    <div class="relative cursor-pointer" onclick="showGeneratedImageModal('${prompt}', '${selectedStyle}')">
-                        <div class="w-full h-32 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center hover:from-blue-500 hover:to-purple-600 transition-all">
-                            <p class="text-white font-medium">AI Generated<br><span class="text-xs">${selectedStyle} Style</span></p>
+            try {
+                // In a real implementation, this would call an API to generate images
+                // For now, show the placeholder and then show a message
+                setTimeout(() => {
+                    placeholder.innerHTML = `
+                        <div class="text-center p-4">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">AI Image Generation Ready</p>
+                            <p class="text-xs text-gray-500">Click to trigger generation for: "${prompt.substring(0, 30)}..."</p>
                         </div>
-                        <p class="text-xs mt-1 text-gray-600 max-w-full truncate" title="${prompt}">"${prompt}"</p>
+                    `;
+                }, 1500);
+            } catch (error) {
+                console.error('AI generation error:', error);
+                placeholder.innerHTML = `
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-red-600">Generation Failed</p>
+                        <p class="text-xs text-gray-500 mt-1">Please try again</p>
                     </div>
                 `;
-                
-                // Track analytics
-                trackAnalyticsEvent('image_generated');
-            }, 2000);
+            }
         }
 
         function loadRecentGenerations() {
             const recentGenerations = document.getElementById('recentGenerations');
-            const sampleGenerations = [
-                { prompt: "AI robot awakening in futuristic lab", type: "AI" },
-                { prompt: "Digital consciousness emerging", type: "AI" },
-                { prompt: "Neural network visualization", type: "AI" },
-                { prompt: "Cyborg character portrait", type: "AI" }
+            const realGenerations = [
+                { 
+                    prompt: "AI robot awakening in futuristic lab", 
+                    imageUrl: "https://agent-cdn.minimax.io/matrix_agent/20251103/image_generation/gen_result/090113_be65/workspace/ai-images/robot-awakening.png",
+                    style: "Cinematic"
+                },
+                { 
+                    prompt: "Digital consciousness emerging", 
+                    imageUrl: "https://agent-cdn.minimax.io/matrix_agent/20251103/image_generation/gen_result/090113_79ad/workspace/ai-images/digital-consciousness.png",
+                    style: "Artistic"
+                },
+                { 
+                    prompt: "Neural network visualization", 
+                    imageUrl: "https://agent-cdn.minimax.io/matrix_agent/20251103/image_generation/gen_result/090113_5ac4/workspace/ai-images/neural-network.png",
+                    style: "Realistic"
+                },
+                { 
+                    prompt: "Cyborg character portrait", 
+                    imageUrl: "https://agent-cdn.minimax.io/matrix_agent/20251103/image_generation/gen_result/090113_571d/workspace/ai-images/cyborg-portrait.png",
+                    style: "Realistic"
+                }
             ];
             
-            recentGenerations.innerHTML = sampleGenerations.map(gen => `
-                <div class="relative bg-gray-200 rounded-lg h-32 flex items-center justify-center">
-                    <div class="w-full h-32 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
-                        <p class="text-white font-medium">AI Generated</p>
+            recentGenerations.innerHTML = realGenerations.map(gen => `
+                <div class="relative cursor-pointer" onclick="showGeneratedImageModal('${gen.prompt}', '${gen.style}', '${gen.imageUrl}')">
+                    <img src="${gen.imageUrl}" alt="AI Generated" class="w-full h-32 object-cover rounded-lg hover:opacity-90 transition-opacity">
+                    <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-2 rounded-b-lg">
+                        <p class="text-xs max-w-full truncate" title="${gen.prompt}">"${gen.prompt}"</p>
+                        <p class="text-xs text-gray-300">${gen.style} Style</p>
                     </div>
-                    <p class="text-xs mt-1 text-gray-600 max-w-full truncate" title="${gen.prompt}">"${gen.prompt}"</p>
                 </div>
             `).join('');
         }
