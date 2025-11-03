@@ -68,7 +68,7 @@
         "id": "10",
         "content": "Implement Real AI Image Generation",
         "details": "1. Integrate with actual AI image generation API 2. Test image generation with real prompts 3. Fix loading states and error handling 4. Ensure generated images display properly 5. Test all image generation workflows",
-        "status": "pending",
+        "status": "in_progress",
         "priority": "high"
       },
       "11": {
