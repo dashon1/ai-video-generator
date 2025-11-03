@@ -60,6 +60,12 @@ export function Sidebar({ darkMode }: SidebarProps) {
           <span className="font-medium">Settings</span>
         </NavLink>
         <button
+          onClick={() => {
+            // Clear any stored auth data
+            localStorage.removeItem('auth-token')
+            // Redirect to login or refresh page
+            window.location.reload()
+          }}
           className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
             darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'
           }`}

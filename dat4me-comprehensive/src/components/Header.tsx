@@ -6,11 +6,27 @@ interface HeaderProps {
 }
 
 export function Header({ darkMode, onToggleDarkMode }: HeaderProps) {
+  const handleRefresh = () => {
+    window.location.reload()
+  }
+
+  const handleNotifications = () => {
+    alert('Notifications feature coming soon!')
+  }
+
+  const handleGetStarted = () => {
+    // Could open a modal, navigate to setup, etc.
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <header className={`${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} border-b px-8 py-4`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <button className="text-indigo-600 hover:text-indigo-700 font-medium">
+          <button 
+            onClick={handleGetStarted}
+            className="text-indigo-600 hover:text-indigo-700 font-medium transition-colors"
+          >
             Get Started
           </button>
         </div>
@@ -21,25 +37,30 @@ export function Header({ darkMode, onToggleDarkMode }: HeaderProps) {
             className={`p-2 rounded-lg transition-colors ${
               darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'
             }`}
+            title="Toggle dark mode"
           >
             {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
 
           <button
+            onClick={handleRefresh}
             className={`p-2 rounded-lg transition-colors relative ${
               darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'
             }`}
+            title="Refresh page"
           >
             <RefreshCw className="w-5 h-5" />
           </button>
 
           <button
+            onClick={handleNotifications}
             className={`p-2 rounded-lg transition-colors relative ${
               darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'
             }`}
+            title="Notifications"
           >
             <Bell className="w-5 h-5" />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
           </button>
 
           <div className="flex items-center space-x-3">
