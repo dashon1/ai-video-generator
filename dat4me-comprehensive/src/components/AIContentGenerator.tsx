@@ -9,6 +9,16 @@ export function AIContentGenerator() {
   const [generating, setGenerating] = useState(false)
   const [result, setResult] = useState<{ url: string; type: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [openaiApiKey, setOpenaiApiKey] = useState<string>(() => {
+    // Load from localStorage on component mount
+    return localStorage.getItem('openai_api_key') || ''
+  })
+
+  // Save API key to localStorage whenever it changes
+  const handleApiKeyChange = (value: string) => {
+    setOpenaiApiKey(value)
+    localStorage.setItem('openai_api_key', value)
+  }
 
   const quickSuggestions = [
     'Intro animation',
@@ -32,7 +42,7 @@ export function AIContentGenerator() {
 
     try {
       console.log('🔄 Calling API generateContent...')
-      const generation = await api.generateContent(activeTab, prompt, 'standard')
+      const generation = await api.generateContent(activeTab, prompt, 'standard', openaiApiKey)
       console.log('✅ API response received:', generation)
       
       if (generation.result_url) {
@@ -109,6 +119,23 @@ export function AIContentGenerator() {
           <Music className="w-4 h-4" />
           <span className="font-medium">Audio</span>
         </button>
+      </div>
+
+      {/* OpenAI API Key Input */}
+      <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+        <label className="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">
+          OpenAI API Key (Optional)
+        </label>
+        <input
+          type="password"
+          value={openaiApiKey}
+          onChange={(e) => handleApiKeyChange(e.target.value)}
+          placeholder="sk-... (leave empty for mock generation)"
+          className="w-full px-3 py-2 border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent dark:bg-blue-900/30 dark:text-white text-sm"
+        />
+        <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+          {openaiApiKey ? '✅ Real AI generation enabled' : '⚠️ Using mock generation (SVG placeholders)'}
+        </p>
       </div>
 
       {/* Prompt Input */}
