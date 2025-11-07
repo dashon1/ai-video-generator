@@ -1,0 +1,24 @@
+📄 Extracted from page: DAT 4ME - AI Content Dashboard
+URL: https://210r3d6w3wk6.space.minimax.io/dashboard
+
+Extracted content:
+```json
+{
+  "title": "DAT 4ME - AI Content Dashboard",
+  "url": "https://210r3d6w3wk6.space.minimax.io/dashboard",
+  "summary": "This section of the DAT 4ME AI Content Dashboard displays the result of a video generation task. The generation was completed using an AI prompt related to a 'beautiful sunset over mountains'. All configured video providers were operating in 'Mock Mode' during this generation, indicating that real API keys were not provided. The output is a generated video, presented with a placeholder and a link to an SVG representation of the result.",
+  "key_points": [
+    "Video generation was completed successfully.",
+    "The AI prompt used for generation appears to be 'A beautiful sunset over mountains', inferred from the generated SVG content.",
+    "All video providers (Kie.ai, Fal.AI, RunwayML, Google Veo) were in 'Mock Mode' during generation, as API keys were not provided.",
+    "Real AI generation is enabled on the system.",
+    "The generated output is a video, with an embedded placeholder noting 'Your browser does not support the video tag.'",
+    "A 'View full result' link points to a data URI containing an SVG that represents the generated video's content, specifically displaying the text 'A beautiful sunset over mounta'.",
+    "Generation settings used: Video Provider: Auto, Duration: 4 seconds, Quality: Standard (Faster), Resolution: 720p HD."
+  ],
+  "relevant_links": [
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234f46e5%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239333ea%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22f%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%224%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ffilter%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22360%22%20r%3D%22100%22%20fill%3D%22rgba(255%2C255%2C255%2C0.2)%22%20filter%3D%22url(%23f)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22360%22%20r%3D%2280%22%20fill%3D%22rgba(255%2C255%2C255%2C0.15)%22%20filter%3D%22url(%23f)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22600%22%20cy%3D%22360%22%20r%3D%2260%22%20fill%3D%22rgba(255%2C255%2C255%2C0.1)%22%20filter%3D%22url(%23f)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-family%3D%22system-ui%2CSegoe%20UI%2CRoboto%22%20font-size%3D%2248%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fill%3D%22white%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EA%20beautiful%20sunset%20over%20mounta%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"
+  ],
+  "file_name": "video_generation_result.json"
+}
+```

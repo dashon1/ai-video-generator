@@ -1,0 +1,24 @@
+📄 Extracted from page: DAT 4ME - AI Content Dashboard
+URL: https://210r3d6w3wk6.space.minimax.io/dashboard
+
+Extracted content:
+```json
+{
+  "title": "DAT 4ME - AI Content Dashboard",
+  "url": "https://210r3d6w3wk6.space.minimax.io/dashboard",
+  "summary": "The DAT 4ME AI Content Dashboard provides tools for generating various media types, including video. Users can select from multiple AI video providers (Kie.ai, Fal.AI, RunwayML, Google Veo 3, and upcoming OpenAI Sora), set video duration (4 or 8 seconds), quality (Standard, Medium, High), and resolution (720p HD, 1080p Full HD). API keys enable real AI generation, but currently, all providers are in 'Mock Mode'. In this mock mode, instead of a playable video, a static SVG image is displayed as a placeholder, visually representing a generated video.",
+  "key_points": [
+    "The AI Content Generator section supports Image, Video, and Audio generation.",
+    "Video generation settings allow choosing from providers like Kie.ai, Fal.AI, RunwayML, Google Veo 3, and OpenAI Sora (expected Q2 2026).",
+    "Configurable video parameters include duration (4 or 8 seconds), quality (Standard, Medium, High), and resolution (720p HD, 1080p Full HD).",
+    "Real AI generation is enabled by providing API keys for specific video providers; otherwise, the system defaults to 'mock mode'.",
+    "All current video providers (Kie.ai, Fal.AI, RunwayML, Google Veo) are explicitly noted as being in 'Mock Mode'.",
+    "The page uses a placeholder for the video player, stating 'Your browser does not support the video tag.'",
+    "The mock video output is a static SVG image, not a playable video file.",
+    "The mock video content is a 1280x720 pixel SVG image featuring a purple/magenta linear gradient background, with three blurred white circular elements, and white text prominently displayed, reading: 'A beautiful sunset over mounta' (implying 'mountains').",
+    "This SVG serves as a visual representation of a generated video result in mock mode."
+  ],
+  "relevant_links": [],
+  "file_name": "dashboard_video_content_extraction.json"
+}
+```
