@@ -7,17 +7,57 @@ export function AIContentGenerator() {
   const [activeTab, setActiveTab] = useState<'image' | 'video' | 'audio'>('video')
   const [prompt, setPrompt] = useState('')
   const [generating, setGenerating] = useState(false)
-  const [result, setResult] = useState<{ url: string; type: string } | null>(null)
+  const [result, setResult] = useState<{ url: string; type: string; provider?: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [openaiApiKey, setOpenaiApiKey] = useState<string>(() => {
-    // Load from localStorage on component mount
     return localStorage.getItem('openai_api_key') || ''
   })
+  
+  // Video-specific state
+  const [videoProvider, setVideoProvider] = useState<string>('auto')
+  const [videoDuration, setVideoDuration] = useState<number>(8)
+  const [videoQuality, setVideoQuality] = useState<'low' | 'medium' | 'high'>('medium')
+  const [videoResolution, setVideoResolution] = useState<'720p' | '1080p'>('1080p')
+  const [kieAiApiKey, setKieAiApiKey] = useState<string>(() => {
+    return localStorage.getItem('kie_ai_api_key') || ''
+  })
+  const [falAiApiKey, setFalAiApiKey] = useState<string>(() => {
+    return localStorage.getItem('fal_ai_api_key') || ''
+  })
+  const [runwayApiKey, setRunwayApiKey] = useState<string>(() => {
+    return localStorage.getItem('runway_api_key') || ''
+  })
+  const [googleVeoApiKey, setGoogleVeoApiKey] = useState<string>(() => {
+    return localStorage.getItem('google_veo_api_key') || ''
+  })
+  const [openaiSoraApiKey, setOpenaiSoraApiKey] = useState<string>(() => {
+    return localStorage.getItem('openai_sora_api_key') || ''
+  })
 
-  // Save API key to localStorage whenever it changes
-  const handleApiKeyChange = (value: string) => {
-    setOpenaiApiKey(value)
-    localStorage.setItem('openai_api_key', value)
+  // Save API keys to localStorage
+  const handleKieAiKeyChange = (value: string) => {
+    setKieAiApiKey(value)
+    localStorage.setItem('kie_ai_api_key', value)
+  }
+  
+  const handleFalAiKeyChange = (value: string) => {
+    setFalAiApiKey(value)
+    localStorage.setItem('fal_ai_api_key', value)
+  }
+  
+  const handleRunwayKeyChange = (value: string) => {
+    setRunwayApiKey(value)
+    localStorage.setItem('runway_api_key', value)
+  }
+  
+  const handleGoogleVeoKeyChange = (value: string) => {
+    setGoogleVeoApiKey(value)
+    localStorage.setItem('google_veo_api_key', value)
+  }
+  
+  const handleOpenaiSoraKeyChange = (value: string) => {
+    setOpenaiSoraApiKey(value)
+    localStorage.setItem('openai_sora_api_key', value)
   }
 
   const quickSuggestions = [
@@ -42,8 +82,43 @@ export function AIContentGenerator() {
 
     try {
       console.log('🔄 Calling API generateContent...')
-      const generation = await api.generateContent(activeTab, prompt, 'standard', openaiApiKey)
+      
+      let generation
+      if (activeTab === 'video') {
+        // Video generation with provider options
+        generation = await api.generateContent(
+          activeTab, 
+          prompt, 
+          'standard', 
+          openaiApiKey, 
+          {
+            provider: videoProvider,
+            duration: videoDuration,
+            quality: videoQuality,
+            resolution: videoResolution,
+            kieAiApiKey: kieAiApiKey || undefined,
+            falAiApiKey: falAiApiKey || undefined,
+            runwayApiKey: runwayApiKey || undefined,
+            googleVeoApiKey: googleVeoApiKey || undefined,
+            openaiSoraApiKey: openaiSoraApiKey || undefined
+          }
+        )
+      } else {
+        // Image/Audio generation
+        generation = await api.generateContent(activeTab, prompt, 'standard', openaiApiKey)
+      }
+      
       console.log('✅ API response received:', generation)
+      
+      if (generation.provider) {
+        setResult({ 
+          url: generation.result_url, 
+          type: activeTab, 
+          provider: generation.provider 
+        })
+      } else {
+        setResult({ url: generation.result_url, type: activeTab })
+      }
       
       if (generation.result_url) {
         setResult({ url: generation.result_url, type: activeTab })
@@ -121,6 +196,80 @@ export function AIContentGenerator() {
         </button>
       </div>
 
+      {/* Video Generation Controls */}
+      {activeTab === 'video' && (
+        <div className="mb-6 p-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+          <h3 className="text-lg font-semibold text-purple-700 dark:text-purple-300 mb-4">
+            Video Generation Settings
+          </h3>
+          
+          {/* Provider Selection */}
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-purple-700 dark:text-purple-300 mb-2">
+              Video Provider
+            </label>
+            <select
+              value={videoProvider}
+              onChange={(e) => setVideoProvider(e.target.value)}
+              className="w-full px-3 py-2 border border-purple-300 dark:border-purple-600 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent dark:bg-purple-900/30 dark:text-white"
+            >
+              <option value="auto">Auto (Try All Available)</option>
+              <option value="kie-ai">Kie.ai (Fast & Affordable)</option>
+              <option value="fal-ai">Fal.AI (Premium Quality)</option>
+              <option value="runway">RunwayML (Creative Control)</option>
+              <option value="google-veo">Google Veo 3 (Cinematic)</option>
+              <option value="openai-sora">OpenAI Sora (Coming Soon)</option>
+            </select>
+          </div>
+          
+          {/* Video Quality and Duration */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label className="block text-sm font-medium text-purple-700 dark:text-purple-300 mb-2">
+                Duration (seconds)
+              </label>
+              <select
+                value={videoDuration}
+                onChange={(e) => setVideoDuration(Number(e.target.value))}
+                className="w-full px-3 py-2 border border-purple-300 dark:border-purple-600 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent dark:bg-purple-900/30 dark:text-white"
+              >
+                <option value={4}>4 seconds</option>
+                <option value={8}>8 seconds</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-purple-700 dark:text-purple-300 mb-2">
+                Quality
+              </label>
+              <select
+                value={videoQuality}
+                onChange={(e) => setVideoQuality(e.target.value as 'low' | 'medium' | 'high')}
+                className="w-full px-3 py-2 border border-purple-300 dark:border-purple-600 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent dark:bg-purple-900/30 dark:text-white"
+              >
+                <option value="low">Standard (Faster)</option>
+                <option value="medium">Medium</option>
+                <option value="high">High Quality (Slower)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-purple-700 dark:text-purple-300 mb-2">
+              Resolution
+            </label>
+            <select
+              value={videoResolution}
+              onChange={(e) => setVideoResolution(e.target.value as '720p' | '1080p')}
+              className="w-full px-3 py-2 border border-purple-300 dark:border-purple-600 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent dark:bg-purple-900/30 dark:text-white"
+            >
+              <option value="720p">720p HD</option>
+              <option value="1080p">1080p Full HD</option>
+            </select>
+          </div>
+        </div>
+      )}
+
       {/* OpenAI API Key Input */}
       <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
         <label className="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">
@@ -129,7 +278,10 @@ export function AIContentGenerator() {
         <input
           type="password"
           value={openaiApiKey}
-          onChange={(e) => handleApiKeyChange(e.target.value)}
+          onChange={(e) => {
+            setOpenaiApiKey(e.target.value)
+            localStorage.setItem('openai_api_key', e.target.value)
+          }}
           placeholder="sk-... (leave empty for mock generation)"
           className="w-full px-3 py-2 border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent dark:bg-blue-900/30 dark:text-white text-sm"
         />
@@ -137,6 +289,116 @@ export function AIContentGenerator() {
           {openaiApiKey ? '✅ Real AI generation enabled' : '⚠️ Using mock generation (SVG placeholders)'}
         </p>
       </div>
+
+      {/* Video Provider API Keys */}
+      {activeTab === 'video' && (
+        <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+          <h3 className="text-lg font-semibold text-green-700 dark:text-green-300 mb-4">
+            Video Provider API Keys
+          </h3>
+          <p className="text-sm text-green-600 dark:text-green-400 mb-4">
+            Add your API keys to enable real video generation. Leave blank to use mock mode.
+          </p>
+          
+          <div className="space-y-4">
+            {/* Kie.ai API Key */}
+            <div>
+              <label className="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">
+                Kie.ai API Key
+              </label>
+              <input
+                type="password"
+                value={kieAiApiKey}
+                onChange={(e) => handleKieAiKeyChange(e.target.value)}
+                placeholder="kie-... (Fast & affordable: $0.005/credit)"
+                className="w-full px-3 py-2 border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent dark:bg-green-900/30 dark:text-white text-sm"
+              />
+            </div>
+            
+            {/* Fal.AI API Key */}
+            <div>
+              <label className="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">
+                Fal.AI API Key
+              </label>
+              <input
+                type="password"
+                value={falAiApiKey}
+                onChange={(e) => handleFalAiKeyChange(e.target.value)}
+                placeholder="fal-... (600+ models, $0.05-$0.40/video)"
+                className="w-full px-3 py-2 border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent dark:bg-green-900/30 dark:text-white text-sm"
+              />
+            </div>
+            
+            {/* RunwayML API Key */}
+            <div>
+              <label className="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">
+                RunwayML API Key
+              </label>
+              <input
+                type="password"
+                value={runwayApiKey}
+                onChange={(e) => handleRunwayKeyChange(e.target.value)}
+                placeholder="runway-... (13 models, credit-based)"
+                className="w-full px-3 py-2 border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent dark:bg-green-900/30 dark:text-white text-sm"
+              />
+            </div>
+            
+            {/* Google Veo API Key */}
+            <div>
+              <label className="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">
+                Google Veo API Key
+              </label>
+              <input
+                type="password"
+                value={googleVeoApiKey}
+                onChange={(e) => handleGoogleVeoKeyChange(e.target.value)}
+                placeholder="AIza... (Cinematic quality, $0.15-$0.40/sec)"
+                className="w-full px-3 py-2 border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent dark:bg-green-900/30 dark:text-white text-sm"
+              />
+            </div>
+            
+            {/* OpenAI Sora API Key (Coming Soon) */}
+            <div>
+              <label className="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">
+                OpenAI Sora API Key
+              </label>
+              <input
+                type="password"
+                value={openaiSoraApiKey}
+                onChange={(e) => handleOpenaiSoraKeyChange(e.target.value)}
+                placeholder="sk-... (Coming Q2 2026)"
+                className="w-full px-3 py-2 border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent dark:bg-green-900/30 dark:text-white text-sm"
+              />
+              <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+                🔮 Sora coming Q2 2026 - leave blank for now
+              </p>
+            </div>
+          </div>
+          
+          {/* Provider Status Indicator */}
+          <div className="mt-4 p-3 bg-white dark:bg-green-800/30 border border-green-300 dark:border-green-600 rounded-lg">
+            <p className="text-sm font-medium text-green-800 dark:text-green-200 mb-2">Provider Status:</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+              <div className={`flex items-center space-x-2 ${kieAiApiKey ? 'text-green-600' : 'text-gray-500'}`}>
+                <span className={`w-2 h-2 rounded-full ${kieAiApiKey ? 'bg-green-500' : 'bg-gray-300'}`}></span>
+                <span>Kie.ai: {kieAiApiKey ? 'Ready' : 'Mock Mode'}</span>
+              </div>
+              <div className={`flex items-center space-x-2 ${falAiApiKey ? 'text-green-600' : 'text-gray-500'}`}>
+                <span className={`w-2 h-2 rounded-full ${falAiApiKey ? 'bg-green-500' : 'bg-gray-300'}`}></span>
+                <span>Fal.AI: {falAiApiKey ? 'Ready' : 'Mock Mode'}</span>
+              </div>
+              <div className={`flex items-center space-x-2 ${runwayApiKey ? 'text-green-600' : 'text-gray-500'}`}>
+                <span className={`w-2 h-2 rounded-full ${runwayApiKey ? 'bg-green-500' : 'bg-gray-300'}`}></span>
+                <span>RunwayML: {runwayApiKey ? 'Ready' : 'Mock Mode'}</span>
+              </div>
+              <div className={`flex items-center space-x-2 ${googleVeoApiKey ? 'text-green-600' : 'text-gray-500'}`}>
+                <span className={`w-2 h-2 rounded-full ${googleVeoApiKey ? 'bg-green-500' : 'bg-gray-300'}`}></span>
+                <span>Google Veo: {googleVeoApiKey ? 'Ready' : 'Mock Mode'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Prompt Input */}
       <div className="space-y-4">
@@ -181,9 +443,17 @@ export function AIContentGenerator() {
         {/* Result */}
         {result && (
           <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-            <p className="text-sm font-medium text-green-800 dark:text-green-300 mb-2">
-              Generation complete!
-            </p>
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm font-medium text-green-800 dark:text-green-300">
+                Generation complete!
+              </p>
+              {result.provider && (
+                <span className="px-2 py-1 bg-green-100 dark:bg-green-800 text-green-700 dark:text-green-300 text-xs rounded-full">
+                  {result.provider}
+                </span>
+              )}
+            </div>
+            
             {result.type === 'image' && (
               <SafeImage
                 src={result.url}
@@ -194,11 +464,24 @@ export function AIContentGenerator() {
                 height={192}
               />
             )}
+            
             {result.type === 'audio' && (
               <audio controls className="w-full">
                 <source src={result.url} type="audio/mpeg" />
               </audio>
             )}
+            
+            {result.type === 'video' && (
+              <video 
+                controls 
+                className="w-full h-48 object-cover rounded-lg bg-gray-100"
+                poster=""
+              >
+                <source src={result.url} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            )}
+            
             <a
               href={result.url}
               target="_blank"

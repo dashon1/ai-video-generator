@@ -1,0 +1,286 @@
+{
+  "_source_id": 39,
+  "sources": {
+    "RunwayML Video Generation API Analysis": {
+      "https://runwayml.com/api": {
+        "id": 1,
+        "publisher": "Runway Research Inc.",
+        "url": "https://runwayml.com/api",
+        "title": "AI Video Generation API for Developers",
+        "info": "Official RunwayML API overview including available models (Gen-4 Turbo, Gen-4 Images), access plans (Build and Enterprise), and basic API features for developers"
+      },
+      "https://docs.dev.runwayml.com/": {
+        "id": 2,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/",
+        "title": "Runway API Documentation",
+        "info": "Main comprehensive API documentation covering all RunwayML models including Gen-4 Aleph, Veo 3.1, Gen-4 Image, and text-to-speech, with SDK examples and integration guides"
+      },
+      "https://docs.dev.runwayml.com/api": {
+        "id": 3,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/api",
+        "title": "API Reference",
+        "info": "Detailed API endpoints, parameters, authentication methods, and technical specifications for all video generation tasks including text-to-video, image-to-video, and video-to-video"
+      },
+      "https://docs.dev.runwayml.com/guides/using-the-api/": {
+        "id": 4,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/guides/using-the-api/",
+        "title": "API Getting Started Guide",
+        "info": "Step-by-step integration guide with code examples for Node.js, Python, and cURL, including authentication setup, SDK installation, and base64 image handling"
+      },
+      "https://docs.dev.runwayml.com/usage/tiers/": {
+        "id": 5,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/usage/tiers/",
+        "title": "API Usage Tiers & Limits",
+        "info": "Detailed usage tiers with max concurrency limits, daily generation limits, monthly spend limits, and tier upgrade criteria ranging from $100 to $100,000 monthly spend"
+      },
+      "https://docs.dev.runwayml.com/guides/pricing/": {
+        "id": 6,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/guides/pricing/",
+        "title": "API Pricing & Costs",
+        "info": "Detailed API pricing structure with $0.01 per credit cost, model-specific credit consumption rates (Gen-4: 5-40 credits/sec, Gen-4 Image: 5-8 credits per image, Gen-4 Aleph: 15 credits/sec)"
+      },
+      "https://docs.dev.runwayml.com/guides/models": {
+        "id": 7,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/guides/models",
+        "title": "Available AI Models",
+        "info": "Comprehensive list of available AI models categorized by generation type: video (Gen-4, Gen-3, Veo 3.1), images (Gen-4 Image), and audio (ElevenLabs) with their capabilities and credit costs"
+      },
+      "https://docs.dev.runwayml.com/guides/go-live/": {
+        "id": 8,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/guides/go-live/",
+        "title": "Production Launch Checklist",
+        "info": "Production launch checklist covering usage management, integration testing, security practices, API key management, and monitoring best practices for API integration"
+      },
+      "https://docs.dev.runwayml.com/errors/troubleshooting/": {
+        "id": 9,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/errors/troubleshooting/",
+        "title": "API Troubleshooting Guide",
+        "info": "Troubleshooting guide for API integration issues including asset submission errors, data URI validation, URL requirements, and content-type restrictions with specific solutions"
+      },
+      "https://docs.dev.runwayml.com/errors/errors/": {
+        "id": 10,
+        "publisher": "Runway Research Inc.",
+        "url": "https://docs.dev.runwayml.com/errors/errors/",
+        "title": "HTTP Error Codes",
+        "info": "HTTP error codes reference covering 400, 401, 404, 405, 429, 502, 503, and 504 errors with retry guidance and exponential backoff recommendations"
+      }
+    },
+    "Google Veo 3 Video Generation API Analysis": {
+      "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/veo-video-generation": {
+        "id": 11,
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/veo-video-generation",
+        "title": "Veo on Vertex AI video generation API - Technical Documentation",
+        "info": "Comprehensive technical documentation for Veo API including endpoints, authentication, request/response formats, parameters, and code examples for Vertex AI implementation"
+      },
+      "https://ai.google.dev/gemini-api/docs/video": {
+        "id": 12,
+        "publisher": "Google AI for Developers",
+        "url": "https://ai.google.dev/gemini-api/docs/video",
+        "title": "Generate videos with Veo 3.1 in Gemini API",
+        "info": "Official documentation for Veo 3.1 in Gemini API with detailed model specifications, parameters, authentication methods, and implementation examples"
+      },
+      "https://aistudio.google.com/models/veo-3": {
+        "id": 13,
+        "publisher": "Google AI Studio",
+        "url": "https://aistudio.google.com/models/veo-3",
+        "title": "Veo 3 Model Information",
+        "info": "Official model page detailing Veo 3 capabilities, features, and access requirements for developers"
+      },
+      "https://developers.googleblog.com/en/veo-3-and-veo-3-fast-new-pricing-new-configurations-and-better-resolution/": {
+        "id": 14,
+        "publisher": "Google Developers Blog",
+        "url": "https://developers.googleblog.com/en/veo-3-and-veo-3-fast-new-pricing-new-configurations-and-better-resolution/",
+        "title": "Veo 3 and Veo 3 Fast: New Pricing and Features",
+        "info": "Official announcement of pricing reductions and new features including 9:16 aspect ratio, 1080p HD output, and updated pricing structure"
+      },
+      "https://docs.cloud.google.com/vertex-ai/generative-ai/pricing": {
+        "id": 15,
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/pricing",
+        "title": "Vertex AI Pricing - Generative AI",
+        "info": "Official pricing documentation showing per-second costs for Veo 3 and Veo 3 Fast models with video and video+audio options"
+      },
+      "https://ai.google.dev/gemini-api/docs/pricing": {
+        "id": 16,
+        "publisher": "Google AI for Developers",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "title": "Gemini API Pricing",
+        "info": "Current pricing structure for Veo 3.1 and Veo 3 models in Gemini API, showing per-second costs and billing details"
+      },
+      "https://ai.google.dev/gemini-api/docs/rate-limits": {
+        "id": 17,
+        "publisher": "Google AI for Developers",
+        "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "title": "Gemini API Rate Limits",
+        "info": "Comprehensive rate limits documentation showing RPM, TPM, and RPD limits for different usage tiers and model variants"
+      },
+      "https://discuss.google.dev/t/veo-3-allowlist/190558": {
+        "id": 18,
+        "publisher": "Google Developer Forums",
+        "url": "https://discuss.google.dev/t/veo-3-allowlist/190558",
+        "title": "Veo 3 Allowlist Process",
+        "info": "Community discussion detailing the allowlist application process for Veo 3 access and alternative access methods"
+      },
+      "https://github.com/google-gemini/veo-3-nano-banana-gemini-api-quickstart": {
+        "id": 19,
+        "publisher": "Google Gemini (GitHub)",
+        "url": "https://github.com/google-gemini/veo-3-nano-banana-gemini-api-quickstart",
+        "title": "Veo 3 Gemini API Quickstart Repository",
+        "info": "Official GitHub repository providing a Next.js application with complete implementation examples for Veo 3 video generation"
+      },
+      "https://skywork.ai/blog/ai-video/veo-3-1-api-tutorial-for-developers/": {
+        "id": 20,
+        "publisher": "Skywork.ai",
+        "url": "https://skywork.ai/blog/ai-video/veo-3-1-api-tutorial-for-developers/",
+        "title": "Veo 3.1 API Tutorial for Developers",
+        "info": "Comprehensive developer tutorial covering API workflow, parameters, error handling, and implementation best practices"
+      },
+      "https://apidog.com/blog/veo-3-1-api/": {
+        "id": 21,
+        "publisher": "Apidog",
+        "url": "https://apidog.com/blog/veo-3-1-api/",
+        "title": "How to Use Veo 3.1 API",
+        "info": "Detailed implementation guide with code examples for Veo 3.1 including authentication, endpoints, and best practices"
+      }
+    },
+    "Fal.AI Video Generation API Research": {
+      "https://docs.fal.ai/": {
+        "id": 22,
+        "publisher": "Fal.AI",
+        "url": "https://docs.fal.ai/",
+        "title": "Fal.AI Official Documentation",
+        "info": "Platform overview, model APIs, and general capabilities. 600+ generative media models, serverless GPU scaling, 10x performance claims."
+      },
+      "https://fal.ai/video": {
+        "id": 23,
+        "publisher": "Fal.AI",
+        "url": "https://fal.ai/video",
+        "title": "AI Video APIs for Developers",
+        "info": "Comprehensive video model catalog including Veo 3, MiniMax, Mochi 1, Hunyuan Video, Luma Dream Machine, Kling, and Pixverse with capabilities and technical specifications."
+      },
+      "https://fal.ai/pricing": {
+        "id": 24,
+        "publisher": "Fal.AI",
+        "url": "https://fal.ai/pricing",
+        "title": "Fal.AI Pricing",
+        "info": "Pay-per-use pricing model, GPU hourly rates (H100: $1.89/h, H200: $2.10/h, A100: $0.99/h), video model pricing ($0.05-$0.4 per output unit)."
+      },
+      "https://docs.fal.ai/model-apis/quickstart": {
+        "id": 25,
+        "publisher": "Fal.AI",
+        "url": "https://docs.fal.ai/model-apis/quickstart",
+        "title": "Quickstart Guide",
+        "info": "API key creation, authentication setup, and basic integration steps for developers using JavaScript examples."
+      },
+      "https://docs.fal.ai/model-apis/model-endpoints": {
+        "id": 26,
+        "publisher": "Fal.AI",
+        "url": "https://docs.fal.ai/model-apis/model-endpoints",
+        "title": "Model Endpoints API",
+        "info": "Three primary endpoint methods: Queue API (queue.fal.run), Synchronous Execution (fal.run), and WebSockets (ws.fal.run)."
+      },
+      "https://fal.ai/models/fal-ai/veo3/api": {
+        "id": 27,
+        "publisher": "Fal.AI",
+        "url": "https://fal.ai/models/fal-ai/veo3/api",
+        "title": "Google Veo 3 API",
+        "info": "Input parameters, request format, and API details for Google's Veo 3 text-to-video model with audio support and 720p/1080p output."
+      },
+      "https://fal.ai/models/fal-ai/wan-t2v": {
+        "id": 28,
+        "publisher": "Fal.AI",
+        "url": "https://fal.ai/models/fal-ai/wan-t2v",
+        "title": "Wan-2.1 Text-to-Video Model",
+        "info": "Input parameters, response structure, and integration methods for Wan-2.1 text-to-video model supporting 5-6 second clips at 480p-720p."
+      },
+      "https://docs.fal.ai/model-apis/client": {
+        "id": 29,
+        "publisher": "Fal.AI",
+        "url": "https://docs.fal.ai/model-apis/client",
+        "title": "Client Libraries",
+        "info": "Client libraries for JavaScript/TypeScript, Python, Swift, Java, Kotlin, and Dart with code examples for queue management, streaming, and real-time communication."
+      },
+      "https://fal.ai/models/fal-ai/pixverse/v3.5/image-to-video": {
+        "id": 30,
+        "publisher": "Fal.AI",
+        "url": "https://fal.ai/models/fal-ai/pixverse/v3.5/image-to-video",
+        "title": "PixVerse v3.5 Image-to-Video",
+        "info": "Input parameters, output formats, resolution support (360p-1080p), and pricing ($0.15-$0.40 per video) for Pixverse v3.5 image-to-video model."
+      },
+      "https://github.com/fal-ai-community/video-generator-demo": {
+        "id": 31,
+        "publisher": "Fal.AI Community",
+        "url": "https://github.com/fal-ai-community/video-generator-demo",
+        "title": "Video Generator Demo",
+        "info": "Next.js demonstration project showing queue management, proxy setup, and implementation patterns for video generation from static images."
+      }
+    },
+    "Kie.ai Video Generation API Research": {
+      "https://kie.ai/": {
+        "id": 32,
+        "publisher": "Kie.ai",
+        "url": "https://kie.ai/",
+        "title": "Kie.ai Official Website - AI API Platform",
+        "info": "Company overview, service descriptions, available models (Google Veo 3.1, Runway, Suno), features, and statistics including 99.9% uptime and 25.2s response time"
+      },
+      "https://docs.kie.ai/": {
+        "id": 33,
+        "publisher": "Kie.ai",
+        "url": "https://docs.kie.ai/",
+        "title": "Kie.ai API Documentation Overview",
+        "info": "API categories overview, authentication methods (API key), quickstart guides, and documentation structure for video, audio, image, and utility APIs"
+      },
+      "https://old-docs.kie.ai/authentication/": {
+        "id": 34,
+        "publisher": "Kie.ai",
+        "url": "https://old-docs.kie.ai/authentication/",
+        "title": "Kie.ai Authentication Documentation",
+        "info": "Detailed authentication process using Bearer Token, API key setup from dashboard, security requirements, error handling, and code examples in curl, JavaScript, and Python"
+      },
+      "https://docs.kie.ai/veo3-api/quickstart": {
+        "id": 35,
+        "publisher": "Kie.ai",
+        "url": "https://docs.kie.ai/veo3-api/quickstart",
+        "title": "Veo3.1 API Quickstart Guide",
+        "info": "Complete API guide including authentication, endpoints, parameters, code examples in Node.js and Python, callback handling, and best practices for video generation"
+      },
+      "https://docs.kie.ai/runway-api/generate-ai-video": {
+        "id": 36,
+        "publisher": "Kie.ai",
+        "url": "https://docs.kie.ai/runway-api/generate-ai-video",
+        "title": "Runway API Video Generation",
+        "info": "Technical specifications for video generation API supporting 5-10 second videos, 720p/1080p resolution, multiple aspect ratios, and asynchronous task completion via callbacks"
+      },
+      "https://kie.ai/v3-api-pricing": {
+        "id": 37,
+        "publisher": "Kie.ai",
+        "url": "https://kie.ai/v3-api-pricing",
+        "title": "Veo 3 API Pricing Information",
+        "info": "Detailed pricing: Veo 3 Fast at $0.40/8s video (80 credits), Veo 3 Quality at $2.00/8s video (400 credits), credit rate of $0.005 per credit, and 60% savings vs competitors"
+      },
+      "https://docs.kie.ai/common-api/get-account-credits": {
+        "id": 38,
+        "publisher": "Kie.ai",
+        "url": "https://docs.kie.ai/common-api/get-account-credits",
+        "title": "Credit System API Documentation",
+        "info": "Credit-based billing system documentation, API endpoint for checking balance, error codes for insufficient credits, and credit consumption details"
+      },
+      "https://skywork.ai/skypage/en/Kie.ai-API:-A-Developer's-Deep-Dive-into-Unified,-Affordable-AI/1976113187525816320": {
+        "id": 39,
+        "publisher": "Skywork.ai",
+        "url": "https://skywork.ai/skypage/en/Kie.ai-API:-A-Developer's-Deep-Dive-into-Unified,-Affordable-AI/1976113187525816320",
+        "title": "Kie.ai Developer Deep Dive Analysis",
+        "info": "Comprehensive analysis of Kie.ai as unified API aggregator, pricing structure, technical specifications, supported models, and competitive advantages"
+      }
+    }
+  }
+}
