@@ -3,24 +3,45 @@
     "Coordinator": {
       "1": {
         "id": "1",
-        "content": "Analyze original DAT 4ME dashboard screenshots and extract all features",
-        "details": "Review all screenshots to identify comprehensive feature set:\n- Rich dashboard with 4 metric cards with trend indicators\n- Workflow timeline with 6 stages and progress tracking\n- Team collaboration live activity feed\n- AI Content Generator (Image/Video/Audio)\n- Team management page with status indicators\n- Left sidebar navigation\n- User profile and notifications",
-        "status": "completed",
+        "content": "Research and analyze video generation APIs",
+        "details": "1. Research OpenAI Sora API capabilities and requirements\n2. Analyze Google Veo3 API integration\n3. Study Kei AI API documentation and endpoints\n4. Review Fal.AI video generation API\n5. Investigate RunwayML API integration\n6. Document API key requirements, rate limits, and pricing",
+        "status": "pending",
         "priority": "high"
       },
       "2": {
         "id": "2",
-        "content": "Build comprehensive DAT 4ME dashboard application",
-        "details": "Create full-featured web application with:\n1. Rich dashboard with metrics cards and trend indicators\n2. Workflow timeline with progress visualization\n3. Team collaboration live feed\n4. AI Content Generator with multiple content types\n5. Team management interface\n6. Comprehensive navigation and user management\n7. Real-time status updates and notifications",
-        "status": "completed",
+        "content": "Design multi-provider architecture for edge function",
+        "details": "1. Modify ai-content-generator edge function to support video generation\n2. Create provider abstraction layer for different video APIs\n3. Implement error handling and fallback mechanisms\n4. Add video-specific storage handling\n5. Support multiple API keys and provider switching",
+        "status": "pending",
         "priority": "high"
       },
       "3": {
         "id": "3",
-        "content": "Deploy and test the comprehensive dashboard",
-        "details": "Deploy the restored comprehensive dashboard and verify all features work:\n- Navigation between all sections\n- Dashboard metrics and workflow tracking\n- AI content generation functionality\n- Team management and status indicators\n- User interactions and data updates",
-        "status": "completed",
+        "content": "Implement video generation in edge function",
+        "details": "1. Add OpenAI Sora integration if available\n2. Implement Google Veo3 API calls\n3. Add Kei AI video generation\n4. Integrate Fal.AI video API\n5. Add RunwayML video generation\n6. Implement video upload to Supabase storage",
+        "status": "pending",
         "priority": "high"
+      },
+      "4": {
+        "id": "4",
+        "content": "Update frontend for video generation",
+        "details": "1. Add video provider selection UI\n2. Create video-specific input fields (duration, style, etc.)\n3. Add video preview and download functionality\n4. Implement provider API key management\n5. Update generation workflow for video content",
+        "status": "pending",
+        "priority": "medium"
+      },
+      "5": {
+        "id": "5",
+        "content": "Test and validate all video generation providers",
+        "details": "1. Test each video generation API individually\n2. Verify video storage and retrieval\n3. Test error handling and fallbacks\n4. Validate frontend integration\n5. Performance testing and optimization",
+        "status": "pending",
+        "priority": "medium"
+      },
+      "6": {
+        "id": "6",
+        "content": "Deploy and document the complete system",
+        "details": "1. Deploy updated edge function with video generation\n2. Deploy updated frontend with video capabilities\n3. Update deployment documentation\n4. Create user guide for video generation\n5. Update API key setup instructions",
+        "status": "pending",
+        "priority": "medium"
       }
     }
   }
