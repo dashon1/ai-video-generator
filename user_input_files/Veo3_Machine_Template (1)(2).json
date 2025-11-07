@@ -1,0 +1,1016 @@
+{
+  "name": "Veo3 Machine Template",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4",
+          "mode": "list",
+          "cachedResultName": "Veo3 Content Ideas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Posted?",
+              "lookupValue": "No"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -300,
+        -420
+      ],
+      "id": "8b888ece-9c16-4b9b-93a0-93fe3df6a763",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SPeLParCd4gVrjfu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Ideas }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You will be given a user's idea for a short form video. You have three tasks. Your first and most important job is to turn that video idea into a proper text to video prompt. These will be ASMR \"glass fruit\" cutting videos. Use the descriptions below as guidance. Your second job is to create a short title for the video. Your third job is to create a short description that will be used for the video, think a Tiktok and Instragram style description.\n\n\n***Text to Video Prompt Guidance and Examples***\n\nA hyper-realistic, cinematic close-up of a whole, full-shaped object (such as an orange, apple, or even a television) made entirely of shiny, transparent glass. The object is placed on a smooth surface, illuminated with soft, studio lighting to highlight its intricate reflections and fragile transparency. A human hand slowly and deliberately slices through the glass object with a sharp knife, filmed with a macro lens on a stationary tripod. Capture ultra-detailed textures, the crisp, satisfying sound of glass being cut, gentle cracking, and subtle vibrations. The video focuses on slow, intentional movements to maximize ASMR triggers—only the hand, the knife, and the glass object are visible. No talking, no music—just the pure, immersive sounds of glass manipulation and cutting. Ultra-sharp focus, shallow depth of field, and cinematic lighting for a visually and sonically satisfying experience.\n\nExample (Glass Fruit):\n\nA hyper-realistic cinematic close-up of a whole, full-shaped orange made of transparent glass with a soft light-colored outer hue. Under gentle studio lighting, a hand slowly slices through the glass orange with a sharp knife, producing crisp, satisfying cutting sounds. The camera captures every detail—the reflections, the smoothness, the delicate cracking, and the tiny shards as the glass is cut. No background music or talking, just the pure ASMR of glass slicing, filmed with a macro lens for maximum detail and immersion.\n\nTips for Customization:\n\nSwap the object (e.g., glass strawberry, glass TV, glass bar).\n\nAdjust lighting description for mood (e.g., warm, cool, dramatic).\n\nSpecify the type of cut (straight, curved, sectioned).\n\nEmphasize sensory details: reflections, fragility, sound variations.\n\nThis prompt is ideal for AI video generators or scriptwriters aiming to create visually stunning and sonically immersive ASMR glass cutting content\n\n***Example Output***\n\n{\n\t\"prompt\": \"A hyper-realistic, cinematic close-up of a whole, full-shaped strawberry made entirely of shiny, transparent glass with subtle red and pink hues reflecting softly under gentle studio lighting. The glass strawberry rests on a smooth surface that mirrors its delicate translucency. A human hand slowly and deliberately slices through the glass strawberry with a sharp knife, filmed with a macro lens on a stationary tripod. Capture ultra-detailed textures—the smooth glass surface, intricate light reflections, gentle cracking sounds, crisp slicing noises, and tiny shimmering shards. The video focuses on slow, intentional movements to maximize ASMR triggers—only the hand, knife, and glass strawberry are visible. No talking or music; just the pure, immersive sounds of glass cutting and manipulation. Ultra-sharp focus, shallow depth of field, and soft, warm lighting create a visually and sonically satisfying ASMR experience.\",\n\t\"title\": \"Glass Strawberry ASMR\",\n\t\"caption\": \"Is this the most satisfying sound on the internet right now? My brain says yes. What do you think?\"\n}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -140,
+        -420
+      ],
+      "id": "9b7a6713-156b-4a38-b96e-0a1a4987d77b",
+      "name": "Prompt Generator"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -200,
+        -220
+      ],
+      "id": "3483f72b-a535-4b81-bbde-a15313374a15",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "HjO9JPYrLMoDERIs",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://kieai.erweima.ai/api/v1/veo/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.output.prompt }}\",\n  \"model\": \"veo3_fast\" \n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        -420
+      ],
+      "id": "19ba86d2-e775-493c-9a27-39f4d7fd9094",
+      "name": "Generate Video",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "EXAJ92wh05CxzSNh",
+          "name": "Kie.AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://kieai.erweima.ai/api/v1/veo/record-info",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{ $json.data.taskId }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        -420
+      ],
+      "id": "7a9ed9cd-4a8f-4bf9-9c20-902d4bf04e59",
+      "name": "Check Status",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "EXAJ92wh05CxzSNh",
+          "name": "Kie.AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9788e3cd-e818-49aa-aa21-dc14998fe05b",
+              "leftValue": "={{ $json.data.successFlag }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        -420
+      ],
+      "id": "3b1089c1-f1a3-46a7-8502-2c0c264ddb40",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        -320
+      ],
+      "id": "25339175-8b73-4a34-b589-8c738acfdc97",
+      "name": "Wait",
+      "webhookId": "c07be75e-6659-4b2f-bb5e-69041dca4e1a"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.URL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        -600
+      ],
+      "id": "afeb6817-e70b-41d8-82b0-84fb47fe768a",
+      "name": "Download Video"
+    },
+    {
+      "parameters": {
+        "content": "## Upload-post.com",
+        "height": 440,
+        "width": 300,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        -540
+      ],
+      "id": "76a04ca7-3ee2-43f4-84b8-882134f6d6a2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload_photos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Apikey YOUR-API-KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $json.caption }}"
+            },
+            {
+              "name": "user",
+              "value": "YOUR-USERNAME-HERE"
+            },
+            {
+              "name": "platform[]",
+              "value": "tiktok"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6a6c7030-aa01-4f2e-9a6d-254ea182d7f4",
+      "name": "Post to TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2000,
+        -300
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload_photos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Apikey YOUR-API-KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $json.caption }}"
+            },
+            {
+              "name": "user",
+              "value": "YOUR-USERNAME-HERE"
+            },
+            {
+              "name": "platform[]",
+              "value": "instagram"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "57f59df6-40a7-4909-b4fb-2db1f6cf37f7",
+      "name": "Post to IG",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2000,
+        -480
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"prompt\": \"A hyper-realistic, cinematic close-up of a whole, full-shaped strawberry made entirely of shiny, transparent glass with subtle red and pink hues reflecting softly under gentle studio lighting. The glass strawberry rests on a smooth surface that mirrors its delicate translucency. A human hand slowly and deliberately slices through the glass strawberry with a sharp knife, filmed with a macro lens on a stationary tripod. Capture ultra-detailed textures—the smooth glass surface, intricate light reflections, gentle cracking sounds, crisp slicing noises, and tiny shimmering shards. The video focuses on slow, intentional movements to maximize ASMR triggers—only the hand, knife, and glass strawberry are visible. No talking or music; just the pure, immersive sounds of glass cutting and manipulation. Ultra-sharp focus, shallow depth of field, and soft, warm lighting create a visually and sonically satisfying ASMR experience.\",\n\t\"title\": \"Glass Strawberry ASMR\",\n\t\"caption\": \"Is this the most satisfying sound on the internet right now? My brain says yes. What do you think?\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -220
+      ],
+      "id": "1d7ed257-7419-4677-9ec0-c0b676a3717b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4",
+          "mode": "list",
+          "cachedResultName": "Veo3 Content Ideas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Google Sheets').item.json.ID }}",
+            "URL": "={{ $json.data.response.resultUrls[0] }}",
+            "Title": "={{ $('Prompt Generator').item.json.output.title }}",
+            "Caption": "={{ $('Prompt Generator').item.json.output.caption }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ideas",
+              "displayName": "Ideas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posted?",
+              "displayName": "Posted?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Caption",
+              "displayName": "Caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        880,
+        -440
+      ],
+      "id": "6f4678ad-cdf1-4336-8e35-77d646716d08",
+      "name": "Update Sheets with URL",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SPeLParCd4gVrjfu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $now.toFormat('MM-dd') }}-AI-Video.mp4",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1420,
+        -600
+      ],
+      "id": "516d27dd-a039-46d6-be5f-6bc9d650ada8",
+      "name": "Upload to Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "23vqsA4L4gSiGV6d",
+          "name": "Google Drive account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.URL }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        -260
+      ],
+      "id": "a7fb70a7-f297-43d0-a283-d09b930cd6f4",
+      "name": "Ready Video in Blotato",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Ud46BpDwxrtMboOK",
+          "name": "Blotato"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"target\": {\n      \"targetType\": \"instagram\"\n    },\n    \"content\": {\n      \"text\": \"{{ $('Update Sheets with URL').item.json.Caption }}\",\n      \"platform\": \"instagram\",\n      \"mediaUrls\": [\"{{ $json.url }}\"]\n    },\n    \"accountId\": \"2574\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        -260
+      ],
+      "id": "1197513c-1c95-454f-bc10-4b9531fdab24",
+      "name": "Instagram",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Ud46BpDwxrtMboOK",
+          "name": "Blotato"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"target\": {\n      \"targetType\": \"tiktok\",\n      \"isYourBrand\": false,\n      \"disabledDuet\": false,\n      \"privacyLevel\": \"PUBLIC_TO_EVERYONE\",\n      \"isAiGenerated\": true,\n      \"disabledStitch\": false,\n      \"disabledComments\": false,\n      \"isBrandedContent\": false\n    },\n    \"content\": {\n      \"text\": \"{{ $('Update Sheets with URL').item.json.Caption }}\",\n      \"platform\": \"tiktok\",\n      \"mediaUrls\": [\"{{ $json.url }}\"]\n    },\n    \"accountId\": \"3121\"\n  }\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        -80
+      ],
+      "id": "7ca4a1ca-cf7e-4392-8601-54dd50c60fc6",
+      "name": "TikTok",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Ud46BpDwxrtMboOK",
+          "name": "Blotato"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"target\": {\n      \"targetType\": \"youtube\",\n      \"title\": \"{{ $('Update Sheets with URL').item.json.Title }}\",\n      \"privacyStatus\": \"unlisted\",\n      \"shouldNotifySubscribers\":false\n    },\n    \"content\": {\n      \"text\": \"{{ $('Update Sheets with URL').item.json.Caption }}\",\n      \"platform\": \"youtube\",\n      \"mediaUrls\": [\"{{ $json.url }}\"]\n    },\n    \"accountId\": \"???\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        -420
+      ],
+      "id": "eb824a7b-5927-41a7-b849-0df85f9691c7",
+      "name": "YouTube",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Ud46BpDwxrtMboOK",
+          "name": "Blotato"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -460,
+        -420
+      ],
+      "id": "bacb8106-9ca1-4571-9d58-847adf8d5221",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4",
+          "mode": "list",
+          "cachedResultName": "Veo3 Content Ideas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xjhQjRS4F8zNrqkfqytEX_tgAbeztvBjCK7hb2NtLP4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Posted?": "Yes",
+            "ID": "={{ $('Update Sheets with URL').item.json.ID }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ideas",
+              "displayName": "Ideas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posted?",
+              "displayName": "Posted?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Caption",
+              "displayName": "Caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1680,
+        -260
+      ],
+      "id": "c0d4c3e9-b49a-4237-8d64-e57c3fdae751",
+      "name": "Final Update",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SPeLParCd4gVrjfu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Video Generation",
+        "height": 460,
+        "width": 860,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -520
+      ],
+      "id": "15c8f12f-cea1-4824-bd73-6d508ba8227a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Prompt Creation",
+        "height": 460,
+        "width": 680,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -500,
+        -520
+      ],
+      "id": "7bde3906-eb69-48c0-8229-b267a4a950bb",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 520,
+        "width": 800,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        1020
+      ],
+      "id": "9a0ed207-cac6-4ff8-bc7b-291a211a4aeb",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Social Media Posting",
+        "height": 800,
+        "width": 840,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -700
+      ],
+      "id": "11be6b28-d193-43b6-a56c-5ad00f8de419",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# Veo3_Fast Content System\n\n## How it Works\n### - Pulls data from google sheets\n### - Create prompt, sends request to Kie.AI\n### - Auto posts generated video to socials\n\n## APIs Needed\n### - OpenAI\n### - Kie.AI\n### - Blotato*\n### - UploadPost*\n\n## Costs\n### - $0.80 per video\n",
+        "height": 600,
+        "width": 540,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1080,
+        -580
+      ],
+      "id": "8771a678-5bbe-4bd0-a389-1ba33c6fa17d",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Prompt Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Prompt Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt Generator": {
+      "main": [
+        [
+          {
+            "node": "Generate Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Video": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update Sheets with URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Prompt Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheets with URL": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ready Video in Blotato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready Video in Blotato": {
+      "main": [
+        [
+          {
+            "node": "YouTube",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Instagram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube": {
+      "main": [
+        [
+          {
+            "node": "Final Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram": {
+      "main": [
+        [
+          {
+            "node": "Final Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok": {
+      "main": [
+        [
+          {
+            "node": "Final Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aad1d83a-fed6-419c-851a-a2a191911a09",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "df6cf1b4513c9af8b266d70dc0dd0afc5fc1f00598ab40f22fddd931457ec92d"
+  },
+  "id": "32vjjjS24yvvhTLi",
+  "tags": []
+}
