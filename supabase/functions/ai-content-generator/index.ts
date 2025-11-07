@@ -12,20 +12,22 @@ Deno.serve(async (req) => {
     }
 
     try {
-        const { type, prompt, style } = await req.json();
-        console.log('AI Generation Request:', { type, prompt, style });
+        const { type, prompt, style, openaiApiKey: providedApiKey } = await req.json();
+        console.log('AI Generation Request:', { type, prompt, style, hasProvidedApiKey: !!providedApiKey });
 
         if (!type || !prompt) {
             throw new Error('Type and prompt are required');
         }
 
-        // Get API keys from environment
-        const openaiApiKey = Deno.env.get('OPENAI_API_KEY');
+        // Get API keys from environment or request parameters
+        const openaiApiKey = providedApiKey || Deno.env.get('OPENAI_API_KEY');
         const supabaseUrl = Deno.env.get('SUPABASE_URL');
         const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 
-        console.log('Environment check:', { 
-            hasOpenAI: !!openaiApiKey, 
+        console.log('API Key check:', { 
+            providedApiKey: !!providedApiKey,
+            envApiKey: !!Deno.env.get('OPENAI_API_KEY'),
+            finalOpenAIKey: !!openaiApiKey, 
             hasSupabase: !!supabaseUrl, 
             hasServiceKey: !!serviceRoleKey 
         });
